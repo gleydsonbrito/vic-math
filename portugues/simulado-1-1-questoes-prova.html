@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulado 1.1 — Caderno de Prova (Bloco 1: Questões 01–20 de 40)</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #526071;
+      --border: #d9e2ec;
+      --primary: #1b3b6f;
+      --primary-hover: #142c54;
+      --primary-soft: #e8effa;
+      --accent: #0f766e;
+      --accent-soft: #e6f6f4;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --strike-color: #94a3b8;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --font-scale: 1;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-soft: rgba(96, 165, 250, 0.14);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.13);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --strike-color: #64748b;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: calc(16px * var(--font-scale));
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* ====== TOPBAR FIXA ====== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    [data-theme="dark"] .brand-badge {
+      color: #0f172a;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ====== CRONÔMETRO ====== */
+    .timer-widget {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      flex-wrap: wrap;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      min-width: 82px;
+      text-align: center;
+      color: var(--primary);
+    }
+
+    .timer-display.warning {
+      color: var(--danger);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .timer-select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ====== BOTÕES ====== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.78rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary:hover {
+      color: #0f172a;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-accent {
+      color: #0f172a;
+    }
+
+    .btn-accent:hover {
+      opacity: 0.92;
+      color: #ffffff;
+    }
+
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: var(--border);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* ====== LAYOUT PRINCIPAL ====== */
+    .container {
+      max-width: 1280px;
+      margin: 22px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static !important;
+        order: -1;
+      }
+    }
+
+    /* ====== HERO / INSTRUÇÕES ====== */
+    .exam-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exam-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .exam-banner h1 {
+      margin: 0 0 4px;
+      font-size: 1.38rem;
+      color: var(--primary);
+    }
+
+    .exam-banner p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .block-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .tab-btn.active {
+      color: #0f172a;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* ====== PAINEL DE RESULTADO ====== */
+    .result-panel {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .result-panel.visible {
+      display: block;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .stat-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .result-bar-track {
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 16px;
+    }
+
+    .result-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+
+    .discipline-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .disc-chip {
+      font-size: 0.78rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* ====== CARD DE QUESTÃO ====== */
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 86px;
+    }
+
+    .question-card.is-correct {
+      border-left: 5px solid var(--accent);
+    }
+
+    .question-card.is-wrong {
+      border-left: 5px solid var(--danger);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-number {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 11px;
+      border-radius: 8px;
+    }
+
+    .q-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .q-tag-genre {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: transparent;
+    }
+
+    .btn-flag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+    }
+
+    .btn-flag.flagged {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    /* ====== TEXTOS VARIADOS ====== */
+    .q-passage {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .q-passage.tipo-literario {
+      font-family: Georgia, 'Cambria', 'Times New Roman', serif;
+      border-left: 4px solid var(--primary);
+    }
+
+    .q-passage.tipo-poema {
+      font-family: Georgia, 'Cambria', serif;
+      border-left: 4px solid var(--accent);
+    }
+
+    .poema-estrofe {
+      margin-bottom: 14px;
+      padding-left: 12px;
+      line-height: 1.75;
+    }
+
+    .poema-estrofe:last-child {
+      margin-bottom: 0;
+    }
+
+    .q-passage.tipo-normativo {
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      border-left: 4px solid #64748b;
+      font-size: 0.95em;
+    }
+
+    .q-passage-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+
+    .q-passage p {
+      margin: 0 0 10px;
+    }
+
+    .q-passage p:last-child {
+      margin-bottom: 0;
+    }
+
+    .q-source {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: right;
+      font-family: 'Inter', -apple-system, sans-serif;
+    }
+
+    /* Cartaz institucional */
+    .cartaz-box {
+      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 20px 22px;
+      text-align: center;
+      font-family: 'Inter', -apple-system, sans-serif;
+    }
+
+    .cartaz-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+
+    .cartaz-headline {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .cartaz-body {
+      font-size: 0.92rem;
+      max-width: 520px;
+      margin: 0 auto 14px !important;
+      opacity: 0.95;
+    }
+
+    .cartaz-cta {
+      display: inline-block;
+      background: #ffffff;
+      color: #991b1b;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Charge */
+    .charge-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 10px !important;
+      line-height: 1.45;
+    }
+
+    /* Tabela */
+    .sim-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--surface);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .sim-table th, .sim-table td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: center;
+    }
+
+    .sim-table th:first-child, .sim-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .sim-table thead th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .sim-table thead th {
+      color: #0f172a;
+    }
+
+    .table-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px !important;
+    }
+
+    /* Diálogo teatral */
+    .dialogo-box p {
+      margin-bottom: 8px;
+      padding-left: 10px;
+      border-left: 2px solid var(--border);
+    }
+
+    /* ====== ENUNCIADO ====== */
+    .q-stem {
+      font-weight: 600;
+      font-size: 1.01rem;
+      margin: 0 0 16px;
+      color: var(--text);
+    }
+
+    /* ====== ALTERNATIVAS (A–E) + BOTÃO DE RISCAR ====== */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .option-btn {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .option-btn.selected .option-letter {
+      color: #0f172a;
+    }
+
+    /* Estado riscado (eliminado) */
+    .option-row.eliminated .option-btn {
+      opacity: 0.52;
+      background: var(--surface-alt);
+      border-style: dashed;
+    }
+
+    .option-row.eliminated .option-text {
+      text-decoration: line-through;
+      color: var(--strike-color);
+    }
+
+    /* Estados após correção */
+    .option-btn.correct-highlight {
+      border-color: var(--accent) !important;
+      background: var(--accent-soft) !important;
+      opacity: 1 !important;
+    }
+
+    .option-btn.correct-highlight .option-letter {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #ffffff !important;
+    }
+
+    .option-btn.wrong-highlight {
+      border-color: var(--danger) !important;
+      background: var(--danger-soft) !important;
+    }
+
+    .option-btn.wrong-highlight .option-letter {
+      background: var(--danger) !important;
+      border-color: var(--danger) !important;
+      color: #ffffff !important;
+    }
+
+    /* Botão de riscar alternativa */
+    .strike-btn {
+      flex-shrink: 0;
+      width: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .strike-btn:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .option-row.eliminated .strike-btn {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* ====== RODAPÉ DA QUESTÃO E GABARITO COMENTADO ====== */
+    .q-footer {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-status-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .commentary-box {
+      display: none;
+      margin-top: 16px;
+      border-top: 1px dashed var(--border);
+      padding-top: 16px;
+    }
+
+    .commentary-box.open {
+      display: block;
+    }
+
+    .commentary-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .commentary-key {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 0.94rem;
+    }
+
+    .commentary-user-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-ok {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .badge-err {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .badge-blank {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .commentary-sintese {
+      font-size: 0.89rem;
+      color: var(--text);
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .commentary-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .commentary-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .commentary-item.is-key {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .c-letter {
+      display: inline-block;
+      font-weight: 800;
+      margin-right: 6px;
+      min-width: 22px;
+    }
+
+    .commentary-item.is-key .c-letter {
+      color: var(--accent);
+    }
+
+    /* ====== PLACEHOLDER DO BLOCO 2 ====== */
+    .block2-placeholder {
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .block2-placeholder h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .block2-placeholder p {
+      margin: 0 auto 12px;
+      max-width: 620px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .code-hint {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: var(--primary);
+    }
+
+    /* ====== SIDEBAR / CARTÃO-RESPOSTA ====== */
+    .sidebar {
+      position: sticky;
+      top: 82px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-title {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .sidebar-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+
+    .nav-section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 12px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .nav-cell {
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .nav-cell:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-cell.answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .nav-cell.answered {
+      color: #0f172a;
+    }
+
+    .nav-cell.correct {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .nav-cell.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .nav-cell.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    .nav-cell.pending-slot {
+      border-style: dashed;
+      opacity: 0.45;
+      cursor: not-allowed;
+      font-weight: 600;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 14px 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .progress-mini {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* ====== IMPRESSÃO ====== */
+    @media print {
+      .topbar, .sidebar, .filter-bar, .block-tabs, .strike-btn, .btn-flag, .q-footer, .block2-placeholder {
+        display: none !important;
+      }
+      .container {
+        display: block;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .question-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOPBAR FIXA -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">SIMULADO 1.1</span>
+        <div>
+          <h2 class="brand-title">Caderno de Prova Interativo</h2>
+          <div class="brand-sub" id="topbarSubtitle">Bloco 1 (Questões 01–20 de 40) • Pronto para Bloco 2</div>
+        </div>
+      </div>
+
+      <!-- CRONÔMETRO -->
+      <div class="timer-widget" aria-label="Cronômetro da prova">
+        <span class="timer-display" id="timerDisplay">00:00:00</span>
+        <button class="btn btn-sm btn-primary" id="btnTimerToggle" type="button">Iniciar</button>
+        <button class="btn btn-sm" id="btnTimerReset" type="button" title="Zerar cronômetro">Zerar</button>
+        <select class="timer-select" id="timerMode" aria-label="Modo do cronômetro">
+          <option value="up">Progressivo</option>
+          <option value="down60">Regressivo (1h — Bloco 1)</option>
+          <option value="down120">Regressivo (2h — 40 Q)</option>
+        </select>
+      </div>
+
+      <!-- CONTROLES DE LEITURA -->
+      <div class="topbar-controls">
+        <button class="btn btn-sm" id="btnFontDec" type="button" title="Diminuir fonte">A-</button>
+        <button class="btn btn-sm" id="btnFontInc" type="button" title="Aumentar fonte">A+</button>
+        <button class="btn btn-sm" id="btnTheme" type="button" title="Alternar tema claro/escuro">Tema</button>
+        <button class="btn btn-sm btn-accent" id="btnFinishTop" type="button">Corrigir Bloco</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- COLUNA PRINCIPAL -->
+    <section class="main-col">
+      <!-- BANNER DE INSTRUÇÕES -->
+      <div class="exam-banner">
+        <div class="exam-banner-top">
+          <div>
+            <h1>Simulado 1.1 — Linguagens, Interpretação e Análise Textual</h1>
+            <p>5 alternativas (A–E) por questão, textos de gêneros variados, botão lateral <strong>✂</strong> para riscar alternativas eliminadas e <strong>gabarito comentado item por item</strong>. Suas marcações ficam salvas automaticamente neste navegador.</p>
+          </div>
+        </div>
+        <div class="block-tabs" role="tablist" aria-label="Blocos do simulado">
+          <button class="tab-btn active" data-block-tab="1" type="button">Bloco 1: Questões 01–20 (Ativo)</button>
+          <button class="tab-btn" data-block-tab="2" type="button" id="tabBlock2">Bloco 2: Questões 21–40 (Aguardando)</button>
+          <button class="tab-btn" data-block-tab="all" type="button">Visão Geral (01–40)</button>
+        </div>
+      </div>
+
+      <!-- PAINEL DE RESULTADO APÓS CORREÇÃO -->
+      <div class="result-panel" id="resultPanel" aria-live="polite">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <h2 style="margin:0;font-size:1.2rem;color:var(--primary);">Desempenho no Simulado</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="btnExpandAllFromResult" type="button">Abrir todos os comentários</button>
+            <button class="btn btn-sm btn-danger-outline" id="btnRetake" type="button">Refazer Simulado</button>
+          </div>
+        </div>
+        <div class="result-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="resScore">0 / 20</div>
+            <div class="stat-label">Acertos no Bloco</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="resPercent">0%</div>
+            <div class="stat-label">Aproveitamento</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="resWrong">0</div>
+            <div class="stat-label">Erros</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="resBlank">0</div>
+            <div class="stat-label">Em branco</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="resTime">00:00:00</div>
+            <div class="stat-label">Tempo decorrido</div>
+          </div>
+        </div>
+        <div class="result-bar-track"><div class="result-bar-fill" id="resBarFill" style="width:0%"></div></div>
+        <div class="discipline-breakdown" id="resDisciplineBreakdown"></div>
+      </div>
+
+      <!-- BARRA DE FILTROS -->
+      <div class="filter-bar">
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-filter="all" type="button">Todas</button>
+          <button class="pill" data-filter="unanswered" type="button">Não respondidas</button>
+          <button class="pill" data-filter="flagged" type="button">Marcadas p/ revisão</button>
+          <button class="pill" data-filter="wrong" type="button" id="pillWrong" style="display:none;">Erradas</button>
+        </div>
+        <span style="font-size:0.82rem;color:var(--text-muted);" id="visibleCountLabel">Exibindo 20 questões</span>
+      </div>
+
+      <!-- CONTAINER DAS QUESTÕES -->
+      <div id="questionsContainer"></div>
+
+      <!-- ESPAÇO RESERVADO PARA O BLOCO 2 -->
+      <div class="block2-placeholder" id="block2Placeholder">
+        <h2>Bloco 2 (Questões 21 a 40 de 40) — Estrutura Pronta</h2>
+        <p>Este caderno já está configurado para operar com <strong>40 questões completas</strong> (mapa de navegação 01–40, cronômetro, filtros, gabarito comentado item por item e cálculo automático de desempenho). Basta inserir os 20 objetos do Bloco 2 no array <code>QUESTOES_BLOCO_2</code> no script abaixo.</p>
+        <div class="code-hint">const QUESTOES_BLOCO_2 = [ /* Questões 21 a 40 */ ];</div>
+      </div>
+    </section>
+
+    <!-- SIDEBAR: CARTÃO-RESPOSTA E MAPA 01–40 -->
+    <aside class="sidebar" aria-label="Cartão-resposta e navegação">
+      <h3 class="sidebar-title">Cartão-Resposta</h3>
+      <p class="sidebar-sub" id="sidebarSub">Bloco 1 ativo • 20 de 40 questões carregadas</p>
+
+      <div class="progress-mini">
+        <span>Progresso (carregadas)</span>
+        <span id="progressText">0 / 20</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="nav-section-label">
+        <span>Bloco 1 (01–20)</span>
+        <span id="navBlock1Count">0/20</span>
+      </div>
+      <div class="nav-grid" id="navGridBlock1"></div>
+
+      <div class="nav-section-label">
+        <span>Bloco 2 (21–40)</span>
+        <span id="navBlock2Count">Aguardando</span>
+      </div>
+      <div class="nav-grid" id="navGridBlock2"></div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:var(--primary)"></span>Respondida</div>
+        <div class="legend-item"><span class="dot" style="background:var(--warning);border-radius:50%"></span>Revisão</div>
+        <div class="legend-item"><span class="dot" style="background:var(--accent)"></span>Acertou</div>
+        <div class="legend-item"><span class="dot" style="background:var(--danger)"></span>Errou</div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="btn btn-primary" id="btnFinishSide" type="button">Finalizar e Corrigir</button>
+        <button class="btn" id="btnToggleAllComm" type="button">Expandir / Recolher Gabaritos</button>
+        <button class="btn btn-danger-outline" id="btnResetAll" type="button">Limpar Marcações</button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO GERAL DO SIMULADO 1.1 (ESTRUTURA PARA 40 QUESTÕES)
+    // =========================================================================
+    const TOTAL_QUESTOES_PROVA = 40;
+    const STORAGE_KEY = 'simulado_1_1_questoes_prova_v1';
+
+    // === BLOCO 1 (QUESTÕES 01 A 20) ===
+    const QUESTOES_BLOCO_1 = [
+  {
+    "id": 1,
+    "bloco": 1,
+    "disciplina": "Interpretação de Texto",
+    "assunto": "Inferência e sentidos implícitos",
+    "genero": "Crônica",
+    "tipoTexto": "literario",
+    "tituloTexto": "O relógio da praça",
+    "textoHtml": "\n            <p>Há quase dez anos o grande relógio da praça central parou exatamente às quatro e vinte. A prefeitura prometeu consertá-lo em três gestões diferentes; técnicos vieram, fotografaram as engrenagens, balançaram a cabeça com ar grave e foram embora. Com o tempo, os moradores deixaram de reclamar.</p>\n            <p>Curiosamente, ninguém mais combina encontros dizendo “às quatro” ou “ao meio-dia”. As pessoas dizem “perto do relógio parado”, como se a imobilidade dos ponteiros tivesse se tornado um endereço mais confiável do que a própria passagem das horas. No banco logo abaixo, seu Antenor lê o jornal devagar, sem pressa alguma. Outro dia comentou comigo: “No celular o tempo corre atrás da gente; aqui, pelo menos, ele resolveu descansar um pouco”.</p>\n        ",
+    "fonte": "Texto autoral elaborado para o Simulado 1.1.",
+    "enunciado": "A partir da leitura da crônica, a fala final de seu Antenor revela uma percepção segundo a qual o relógio parado da praça",
+    "alternativas": {
+      "A": "evidencia o descaso administrativo que impede os moradores de organizar sua rotina diária.",
+      "B": "substituiu completamente o uso de dispositivos digitais pelos frequentadores do espaço público.",
+      "C": "simboliza um refúgio simbólico contra a aceleração constante do tempo na vida contemporânea.",
+      "D": "provocou desorientação coletiva, obrigando os habitantes a adotar novos horários de convivência.",
+      "E": "demonstra nostalgia por um passado em que os serviços públicos funcionavam com eficiência."
+    },
+    "gabarito": "C",
+    "sintese": "A crônica transforma uma falha urbana cotidiana em metáfora poética sobre a desaceleração diante da pressa digital.",
+    "comentarios": {
+      "A": "Incorreta. Embora o primeiro parágrafo mencione promessas não cumpridas da prefeitura, a fala de seu Antenor não expressa indignação com a rotina prejudicada, e sim acolhimento diante da pausa simbólica.",
+      "B": "Incorreta. O texto não afirma que as pessoas abandonaram o celular; ao contrário, seu Antenor menciona o celular justamente como contraste com a sensação de calma na praça.",
+      "C": "Correta. Ao opor o tempo que 'corre atrás da gente' no celular ao tempo que 'resolveu descansar um pouco' na praça, a personagem atribui ao relógio parado o valor afetivo de pausa e refúgio frente à pressa moderna.",
+      "D": "Incorreta. Não há desorientação coletiva; o relógio parado tornou-se até um ponto de referência confiável ('endereço mais confiável').",
+      "E": "Incorreta. A fala final não trata da eficiência dos serviços públicos no passado, mas da relação subjetiva das pessoas com a velocidade do tempo."
+    }
+  },
+  {
+    "id": 2,
+    "bloco": 1,
+    "disciplina": "Coesão e Coerência",
+    "assunto": "Coesão referencial e relações semânticas",
+    "genero": "Divulgação Científica",
+    "tipoTexto": "cientifico",
+    "tituloTexto": "A faxina silenciosa do cérebro durante o sono",
+    "textoHtml": "\n            <p>Durante o sono profundo, o cérebro humano não entra em estado de inatividade passiva. Pesquisas em neurociência demonstram que, nesse período, ocorre a ativação intensificada do sistema glinfático, uma rede de canais perivasculares responsável por remover resíduos metabólicos acumulados ao longo da vigília — entre eles, proteínas associadas a processos neurodegenerativos.</p>\n            <p><strong>Esse mecanismo</strong>, no entanto, depende diretamente da arquitetura regular do descanso. Quando o sono é fragmentado por estímulos luminosos noturnos ou horários irregulares, a depuração celular perde eficiência. Assim, dormir bem deixa de ser um luxo comportamental e passa a constituir uma condição fisiológica de manutenção cognitiva.</p>\n        ",
+    "fonte": "Texto de divulgação científica adaptado para fins didáticos — Simulado 1.1.",
+    "enunciado": "No início do segundo parágrafo, a expressão destacada <strong>“Esse mecanismo”</strong> retoma, no texto, a ideia de",
+    "alternativas": {
+      "A": "remoção de resíduos metabólicos promovida pelo sistema glinfático durante o sono profundo.",
+      "B": "inatividade passiva experimentada pelo cérebro humano nos momentos de repouso noturno.",
+      "C": "acúmulo inevitável de proteínas neurodegenerativas ao longo do período de vigília.",
+      "D": "fragmentação do descanso causada pela exposição excessiva a estímulos luminosos.",
+      "E": "adoção de hábitos comportamentais voltados ao aumento da produtividade diária."
+    },
+    "gabarito": "A",
+    "sintese": "O pronome demonstrativo anafórico 'esse' encapsula o processo descrito imediatamente antes no primeiro parágrafo.",
+    "comentarios": {
+      "A": "Correta. 'Esse mecanismo' funciona como expressão anafórica encapsuladora que retoma a ação do sistema glinfático de remover resíduos metabólicos durante o sono profundo.",
+      "B": "Incorreta. O texto nega explicitamente que o cérebro entre em inatividade passiva ('não entra em estado de inatividade passiva').",
+      "C": "Incorreta. O acúmulo de proteínas ocorre durante a vigília e é o problema combatido pelo mecanismo, não o mecanismo em si.",
+      "D": "Incorreta. A fragmentação do descanso é apresentada posteriormente, como fator que prejudica esse mecanismo, e não como o referente retomado.",
+      "E": "Incorreta. O texto não discute produtividade diária; fala de manutenção fisiológica e cognitiva."
+    }
+  },
+  {
+    "id": 3,
+    "bloco": 1,
+    "disciplina": "Literatura e Estilística",
+    "assunto": "Figuras de linguagem e expressividade poética",
+    "genero": "Poema",
+    "tipoTexto": "poema",
+    "tituloTexto": "Inventário da casa antiga",
+    "textoHtml": "\n            <div class=\"poema-estrofe\">\n                A casa ainda guarda nos azulejos frios<br>\n                o sussurro das tardes de chuva e café,<br>\n                e as janelas cansadas vigiam os fios<br>\n                onde o vento escreve o que ninguém lê.\n            </div>\n            <div class=\"poema-estrofe\">\n                Não moro mais lá, mas lá me demoro:<br>\n                carrego no bolso um tijolo de ausência,<br>\n                um mapa de vozes, um silêncio sonoro<br>\n                que insiste em dobrar minha própria ciência.\n            </div>\n        ",
+    "fonte": "Poema autoral elaborado para o Simulado 1.1.",
+    "enunciado": "Na construção expressiva do poema, observa-se a combinação de figuras de linguagem que intensificam a dimensão afetiva da memória. Assinale a alternativa que identifica corretamente um recurso estilístico empregado no texto.",
+    "alternativas": {
+      "A": "Hipérbole em “azulejos frios”, pelo exagero na caracterização térmica da residência.",
+      "B": "Eufemismo em “Não moro mais lá”, por suavizar o impacto da perda de um bem material.",
+      "C": "Metonímia em “o vento escreve”, por substituir o fenômeno climático pelo seu instrumento.",
+      "D": "Pleonasmo em “tardes de chuva e café”, pela repetição redundante de elementos climáticos.",
+      "E": "Paradoxo em “um silêncio sonoro”, pela aproximação de ideias aparentemente contraditórias."
+    },
+    "gabarito": "E",
+    "sintese": "O eu lírico combina prosopopeia ('janelas cansadas', 'vento escreve'), metáfora ('tijolo de ausência') e paradoxo/oxímoro ('silêncio sonoro').",
+    "comentarios": {
+      "A": "Incorreta. 'Azulejos frios' é uma descrição literal/sensorial (tátil), sem exagero hiperbólico.",
+      "B": "Incorreta. 'Não moro mais lá' é uma afirmação direta e objetiva sobre não habitar mais o local, não constituindo atenuação (eufemismo).",
+      "C": "Incorreta. Em 'o vento escreve', atribui-se uma ação humana (escrever) a um ser inanimado (vento); trata-se de personificação (prosopopeia), não metonímia.",
+      "D": "Incorreta. 'Chuva' e 'café' não são termos redundantes; compõem uma imagem afetiva cotidiana.",
+      "E": "Correta. 'Silêncio sonoro' reúne dois termos de sentidos opostos em uma mesma expressão (oxímoro/paradoxo), traduzindo a força com que a ausência e as lembranças ressoam no eu lírico."
+    }
+  },
+  {
+    "id": 4,
+    "bloco": 1,
+    "disciplina": "Leitura Multimodal",
+    "assunto": "Ironia e articulação verbal/não verbal",
+    "genero": "Charge",
+    "tipoTexto": "charge",
+    "tituloTexto": "Conexão total",
+    "textoHtml": "\n            <div class=\"charge-box\" role=\"img\" aria-label=\"Charge com três pessoas sentadas lado a lado em um banco de praça, todas olhando fixamente para seus celulares, enquanto uma delas digita a mensagem: Precisamos nos reconectar, sinto falta de conversar olhando nos olhos.\">\n                <svg viewBox=\"0 0 640 240\" width=\"100%\" style=\"max-width:600px;display:block;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n                    <rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n                    <!-- Chão e banco -->\n                    <line x1=\"30\" y1=\"205\" x2=\"610\" y2=\"205\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n                    <rect x=\"90\" y=\"155\" width=\"460\" height=\"14\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n                    <rect x=\"115\" y=\"169\" width=\"12\" height=\"36\" fill=\"#64748b\"/>\n                    <rect x=\"513\" y=\"169\" width=\"12\" height=\"36\" fill=\"#64748b\"/>\n                    <!-- Pessoa 1 -->\n                    <circle cx=\"170\" cy=\"108\" r=\"18\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <path d=\"M150 155 Q170 124 190 155\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <rect x=\"180\" y=\"132\" width=\"12\" height=\"20\" rx=\"2\" fill=\"#1e3a5f\" transform=\"rotate(-18 186 142)\"/>\n                    <!-- Pessoa 2 (centro) -->\n                    <circle cx=\"320\" cy=\"108\" r=\"18\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <path d=\"M300 155 Q320 124 340 155\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <rect x=\"314\" y=\"132\" width=\"12\" height=\"20\" rx=\"2\" fill=\"#1e3a5f\"/>\n                    <!-- Pessoa 3 -->\n                    <circle cx=\"470\" cy=\"108\" r=\"18\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <path d=\"M450 155 Q470 124 490 155\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <rect x=\"448\" y=\"132\" width=\"12\" height=\"20\" rx=\"2\" fill=\"#1e3a5f\" transform=\"rotate(18 454 142)\"/>\n                    <!-- Balão de mensagem -->\n                    <rect x=\"125\" y=\"18\" width=\"390\" height=\"58\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/>\n                    <polygon points=\"310,76 320,90 330,76\" fill=\"#ffffff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/>\n                    <line x1=\"311\" y1=\"76\" x2=\"329\" y2=\"76\" stroke=\"#ffffff\" stroke-width=\"3\"/>\n                    <text x=\"320\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">“Gente, precisamos marcar um dia pra conversar</text>\n                    <text x=\"320\" y=\"61\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1e293b\">olhando nos olhos! #DesconectarParaConectar”</text>\n                    <!-- Notificações nos vizinhos -->\n                    <rect x=\"120\" y=\"78\" width=\"52\" height=\"20\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.2\"/>\n                    <text x=\"146\" y=\"92\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#166534\">Curtiu ✓</text>\n                    <rect x=\"468\" y=\"78\" width=\"58\" height=\"20\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.2\"/>\n                    <text x=\"497\" y=\"92\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#166534\">Amei! ♥</text>\n                </svg>\n                <p class=\"charge-caption\"><em>Descrição acessível:</em> Três amigos sentados lado a lado no mesmo banco olham apenas para seus smartphones. O do centro posta no grupo: “Gente, precisamos marcar um dia pra conversar olhando nos olhos! #DesconectarParaConectar”, enquanto os outros dois reagem pelo aplicativo com “Curtiu” e “Amei!”.</p>\n            </div>\n        ",
+    "fonte": "Charge autoral produzida para o Simulado 1.1.",
+    "enunciado": "O efeito crítico e irônico da charge decorre principalmente do contraste entre",
+    "alternativas": {
+      "A": "a linguagem formal empregada na postagem e a informalidade do ambiente de praça.",
+      "B": "o discurso em defesa do contato presencial e o comportamento mediado pelas telas mesmo lado a lado.",
+      "C": "a distância geográfica que separa os personagens e a rapidez das reações nas redes sociais.",
+      "D": "o desinteresse dos amigos pela mensagem publicada e o excesso de notificações no aparelho.",
+      "E": "a proibição implícita de conversar em locais públicos e a liberdade das plataformas digitais."
+    },
+    "gabarito": "B",
+    "sintese": "A ironia nasce da contradição direta entre o texto verbal (apelo à desconexão e ao olho no olho) e a cena visual (interação exclusivamente digital entre pessoas fisicamente próximas).",
+    "comentarios": {
+      "A": "Incorreta. A linguagem usada na postagem ('Gente', 'pra') é coloquial, não formal.",
+      "B": "Correta. O humor crítico resulta justamente da contradição: embora estejam fisicamente juntos no mesmo banco, os amigos pregam e celebram o 'olhar nos olhos' por meio de postagens e curtidas no celular.",
+      "C": "Incorreta. Os personagens não estão geograficamente distantes; estão sentados no mesmo banco.",
+      "D": "Incorreta. Os amigos não demonstram desinteresse pela mensagem — eles reagem positivamente ('Curtiu', 'Amei!'), o que reforça ainda mais a ironia.",
+      "E": "Incorreta. Não há qualquer indício de proibição de conversas em locais públicos na cena."
+    }
+  },
+  {
+    "id": 5,
+    "bloco": 1,
+    "disciplina": "Argumentação e Sintaxe",
+    "assunto": "Tese e operadores argumentativos (concessão)",
+    "genero": "Editorial",
+    "tipoTexto": "jornalistico",
+    "tituloTexto": "Energia limpa exige rede inteligente",
+    "textoHtml": "\n            <p><strong>Embora</strong> o Brasil possua uma das matrizes elétricas mais renováveis do planeta, apoiada historicamente na geração hidrelétrica e, mais recentemente, na expansão acelerada das fontes solar e eólica, o país enfrenta um gargalo estratégico pouco debatido fora dos círculos técnicos: a modernização das linhas de transmissão e dos sistemas de armazenamento.</p>\n            <p>De nada adianta multiplicar parques geradores no Nordeste se a infraestrutura não consegue escoar a energia nos horários de pico com estabilidade. Investir apenas na geração, negligenciando a transmissão, equivale a ampliar a produção de uma fábrica sem construir estradas para levar as mercadorias ao consumidor.</p>\n        ",
+    "fonte": "Editorial autoral elaborado para o Simulado 1.1.",
+    "enunciado": "No primeiro parágrafo, o emprego do conector <strong>“Embora”</strong> desempenha papel argumentativo fundamental porque",
+    "alternativas": {
+      "A": "estabelece a causa direta pela qual as linhas de transmissão deixaram de receber investimentos.",
+      "B": "indica uma condição futura indispensável para que o país amplie a geração solar e eólica.",
+      "C": "apresenta uma consequência inesperada da expansão das hidrelétricas no território nacional.",
+      "D": "admite um ponto positivo da matriz brasileira para, em seguida, destacar um problema estrutural que prevalece na tese.",
+      "E": "introduz uma comparação de igualdade entre a geração de energia e a logística industrial."
+    },
+    "gabarito": "D",
+    "sintese": "A conjunção subordinativa concessiva ('embora') valida um contra-argumento/fato positivo inicial sem anular a força da tese principal apresentada na oração seguinte.",
+    "comentarios": {
+      "A": "Incorreta. 'Embora' não indica relação de causa e efeito, e sim concessão.",
+      "B": "Incorreta. Conjunções condicionais são 'se', 'caso', 'contanto que'; 'embora' expressa concessão sobre um fato já existente.",
+      "C": "Incorreta. O conector não introduz consequência, mas uma ressalva inicial em relação ao argumento principal.",
+      "D": "Correta. Estrategicamente, a concessiva reconhece o mérito da matriz renovável brasileira, mas direciona o foco argumentativo para a oração principal: a urgência de modernizar transmissão e armazenamento.",
+      "E": "Incorreta. A analogia com a fábrica e as estradas ocorre apenas no segundo parágrafo, não sendo introduzida por 'embora'."
+    }
+  },
+  {
+    "id": 6,
+    "bloco": 1,
+    "disciplina": "Interpretação de Texto Normativo",
+    "assunto": "Precisão vocabular e leitura de dispositivos legais",
+    "genero": "Texto Normativo",
+    "tipoTexto": "normativo",
+    "tituloTexto": "Diretrizes de Transparência Institucional (Extrato)",
+    "textoHtml": "\n            <p><strong>Art. 3º</strong> Os procedimentos previstos nesta norma destinam-se a assegurar o direito fundamental de acesso à informação e devem ser executados em conformidade com os princípios básicos da administração pública e com as seguintes diretrizes:</p>\n            <p>I – observância da publicidade como preceito geral e do sigilo como exceção;<br>\n            II – divulgação de informações de interesse público, independentemente de solicitações;<br>\n            III – utilização de meios de comunicação viabilizados pela tecnologia da informação;<br>\n            IV – fomento ao desenvolvimento da cultura de transparência na administração pública.</p>\n        ",
+    "fonte": "Baseado nos princípios gerais da Lei nº 12.527/2011 (Lei de Acesso à Informação).",
+    "enunciado": "De acordo com as diretrizes apresentadas no artigo transcrito, a atuação da administração pública em relação às informações de interesse coletivo deve pautar-se pela",
+    "alternativas": {
+      "A": "divulgação proativa e ampla dos dados públicos, restringindo o segredo apenas aos casos excepcionais previstos.",
+      "B": "liberação de documentos oficiais condicionada sempre ao protocolo formal de requerimento pelo cidadão.",
+      "C": "manutenção do sigilo como regra administrativa até que haja decisão favorável da autoridade competente.",
+      "D": "substituição integral dos canais presenciais de atendimento por plataformas digitais automatizadas.",
+      "E": "restrição da transparência aos órgãos que já dispõem de cultura institucional consolidada."
+    },
+    "gabarito": "A",
+    "sintese": "Os incisos I e II consagram a transparência ativa (divulgar sem depender de pedido) e a regra da publicidade máxima.",
+    "comentarios": {
+      "A": "Correta. O inciso I define a publicidade como regra e o sigilo como exceção, e o inciso II exige divulgação 'independentemente de solicitações' (transparência proativa/ativa).",
+      "B": "Incorreta. Contraria diretamente o inciso II, que determina a divulgação mesmo sem solicitações prévias.",
+      "C": "Incorreta. Inverte o inciso I, que estabelece exatamente o oposto: publicidade como preceito geral e sigilo como exceção.",
+      "D": "Incorreta. O inciso III incentiva o uso da tecnologia da informação, mas não determina a extinção do atendimento presencial.",
+      "E": "Incorreta. O inciso IV determina justamente o 'fomento' (estímulo e construção) da cultura de transparência, e não sua limitação a órgãos onde ela já exista."
+    }
+  },
+  {
+    "id": 7,
+    "bloco": 1,
+    "disciplina": "Linguagens e Semântica",
+    "assunto": "Funções da linguagem e polissemia",
+    "genero": "Campanha Institucional",
+    "tipoTexto": "cartaz",
+    "tituloTexto": "Peça de Campanha de Saúde Pública",
+    "textoHtml": "\n            <div class=\"cartaz-box\">\n                <div class=\"cartaz-tag\">CAMPANHA PERMANENTE • HEMOCENTRO ESTADUAL</div>\n                <div class=\"cartaz-headline\">UMA GOTA DE ATITUDE.<br>QUATRO VIDAS EM CIRCULAÇÃO.</div>\n                <p class=\"cartaz-body\">Uma única doação de sangue pode ajudar até quatro pessoas. Doe regularmente, incentive seus amigos e transforme um gesto simples no pulso de quem espera.</p>\n                <div class=\"cartaz-cta\">AGENDE SUA DOAÇÃO HOJE MESMO • LEVE DOCUMENTO COM FOTO</div>\n            </div>\n        ",
+    "fonte": "Peça publicitária autoral elaborada para o Simulado 1.1.",
+    "enunciado": "Considerando os recursos linguísticos e a finalidade comunicativa da campanha, identifica-se a predominância da função",
+    "alternativas": {
+      "A": "metalinguística, pois o anúncio explica o significado técnico do processo de coleta sanguínea.",
+      "B": "fática, pois seu objetivo central é testar se o canal de agendamento do hemocentro está ativo.",
+      "C": "emotiva, pois o texto se concentra nos sentimentos pessoais de quem já recebeu transfusões.",
+      "D": "apelativa, pois emprega verbos no imperativo e jogos de sentido para persuadir o leitor à ação.",
+      "E": "referencial pura, pois evita qualquer recurso conotativo para apresentar apenas estatísticas médicas."
+    },
+    "gabarito": "D",
+    "sintese": "Textos publicitários e campanhas de utilidade pública centram-se no receptor (função apelativa/conativa), associando comandos no imperativo a metáforas expressivas.",
+    "comentarios": {
+      "A": "Incorreta. A função metalinguística ocorre quando o código explica o próprio código (como em dicionários ou gramáticas), o que não acontece aqui.",
+      "B": "Incorreta. A função fática busca abrir, manter ou testar o contato comunicativo ('Alô?', 'Está me ouvindo?'), não sendo o eixo do cartaz.",
+      "C": "Incorreta. A função emotiva centra-se na 1ª pessoa e na subjetividade do emissor; o anúncio volta-se ao interlocutor ('Doe', 'incentive', 'Agende', 'sua').",
+      "D": "Correta. A função apelativa (ou conativa) predomina por meio dos verbos no imperativo ('Doe', 'incentive', 'transforme', 'Agende', 'Leve') e do apelo poético-polissêmico ('em circulação', 'pulso').",
+      "E": "Incorreta. Há clara linguagem conotativa ('gota de atitude', 'vidas em circulação', 'pulso de quem espera'), afastando a ideia de referencialidade pura."
+    }
+  },
+  {
+    "id": 8,
+    "bloco": 1,
+    "disciplina": "Leitura de Dados e Textos",
+    "assunto": "Interpretação de tabelas e inferência estatística",
+    "genero": "Tabela Estatística",
+    "tipoTexto": "tabela",
+    "tituloTexto": "Hábitos de leitura de livros por suporte e faixa etária (Pesquisa fictícia — % de leitores ativos)",
+    "textoHtml": "\n            <table class=\"sim-table\">\n                <thead>\n                    <tr>\n                        <th>Faixa Etária</th>\n                        <th>Apenas Impresso (%)</th>\n                        <th>Apenas Digital (%)</th>\n                        <th>Ambos os Suportes (%)</th>\n                    </tr>\n                </thead>\n                <tbody>\n                    <tr><td>15 a 24 anos</td><td>28%</td><td>34%</td><td>38%</td></tr>\n                    <tr><td>25 a 39 anos</td><td>35%</td><td>21%</td><td>44%</td></tr>\n                    <tr><td>40 a 59 anos</td><td>56%</td><td>12%</td><td>32%</td></tr>\n                    <tr><td>60 anos ou mais</td><td>74%</td><td>7%</td><td>19%</td></tr>\n                </tbody>\n            </table>\n            <p class=\"table-note\">Nota: Percentuais calculados sobre o total de leitores ativos de cada faixa etária (cada linha soma 100%).</p>\n        ",
+    "fonte": "Dados hipotéticos estruturados para o Simulado 1.1.",
+    "enunciado": "Com base exclusivamente nos dados apresentados na tabela, é correto concluir que",
+    "alternativas": {
+      "A": "o público de 15 a 24 anos abandonou majoritariamente o livro impresso em favor da leitura exclusivamente digital.",
+      "B": "a soma de leitores que utilizam o suporte digital é menor na faixa de 25 a 39 anos do que na de 40 a 59 anos.",
+      "C": "o uso exclusivo do livro impresso cresce progressivamente conforme aumenta a faixa etária analisada.",
+      "D": "pessoas com 60 anos ou mais leem maior quantidade de livros por ano do que os demais grupos etários.",
+      "E": "em todas as faixas etárias, o percentual de leitores híbridos (“Ambos os Suportes”) supera o de leitores exclusivos do impresso."
+    },
+    "gabarito": "C",
+    "sintese": "A coluna 'Apenas Impresso' apresenta progressão estritamente crescente (28% → 35% → 56% → 74%) à medida que avança a idade.",
+    "comentarios": {
+      "A": "Incorreta. Entre 15 e 24 anos, 66% ainda leem impresso (28% apenas impresso + 38% ambos); os exclusivamente digitais são 34%, não a maioria.",
+      "B": "Incorreta. Quem usa digital ('Apenas Digital' + 'Ambos') soma 65% (21%+44%) na faixa de 25–39 anos contra 44% (12%+32%) na faixa de 40–59 anos — portanto é maior, não menor.",
+      "C": "Correta. Observa-se crescimento contínuo na coluna 'Apenas Impresso': 28% (15–24), 35% (25–39), 56% (40–59) e 74% (60+).",
+      "D": "Incorreta. A tabela informa apenas a proporção de suporte utilizado entre leitores ativos, não o volume ou quantidade anual de livros lidos.",
+      "E": "Incorreta. Nas faixas de 40–59 anos (32% vs. 56%) e 60+ (19% vs. 74%), o impresso exclusivo supera amplamente o híbrido."
+    }
+  },
+  {
+    "id": 9,
+    "bloco": 1,
+    "disciplina": "Morfossintaxe e Reescrita",
+    "assunto": "Reescrita de período, sentido e correção gramatical",
+    "genero": "Ensaio Sociológico",
+    "tipoTexto": "cientifico",
+    "tituloTexto": "A economia da atenção",
+    "textoHtml": "\n            <p>Na sociedade contemporânea, a escassez mais disputada deixou de ser a informação e passou a ser a atenção humana. Como os fluxos digitais operam sob lógica de estímulo contínuo, <strong>a leitura prolongada torna-se um ato contracultural, uma vez que exige silêncio, lentidão e permanência.</strong></p>\n        ",
+    "fonte": "Ensaio autoral elaborado para o Simulado 1.1.",
+    "enunciado": "Assinale a alternativa que reescreve o trecho em destaque mantendo o sentido original e plena correção gramatical.",
+    "alternativas": {
+      "A": "A leitura prolongada torna-se um ato contracultural, contudo exige silêncio, lentidão e permanência.",
+      "B": "Por exigir silêncio, lentidão e permanência, a leitura prolongada torna-se um ato contracultural.",
+      "C": "A leitura prolongada torna-se um ato contracultural, embora exija silêncio, lentidão e permanência.",
+      "D": "A leitura prolongada torna-se um ato contracultural, a fim de exigir silêncio, lentidão e permanência.",
+      "E": "Caso exija silêncio, lentidão e permanência, a leitura prolongada torna-se um ato contracultural."
+    },
+    "gabarito": "B",
+    "sintese": "A locução conjuntiva 'uma vez que' introduz relação de causa, corretamente preservada pela oração reduzida de infinitivo 'Por exigir...'.",
+    "comentarios": {
+      "A": "Incorreta. 'Contudo' introduz oposição/adversidade, alterando a relação original de causa.",
+      "B": "Correta. 'Por exigir...' mantém exatamente o valor causal de 'uma vez que exige...', com deslocamento sintático marcado corretamente pela vírgula.",
+      "C": "Incorreta. 'Embora' estabelece concessão, contradizendo o nexo causal do texto-base.",
+      "D": "Incorreta. 'A fim de' indica finalidade/objetivo, o que distorce o sentido original.",
+      "E": "Incorreta. 'Caso' introduz hipótese/condição incerta, diferentemente da afirmação causal original."
+    }
+  },
+  {
+    "id": 10,
+    "bloco": 1,
+    "disciplina": "Literatura e Narrativa",
+    "assunto": "Foco narrativo e discurso indireto livre",
+    "genero": "Conto / Prosa Literária",
+    "tipoTexto": "literario",
+    "tituloTexto": "Antes da partida",
+    "textoHtml": "\n            <p>Clara fechou a mala com força e encostou-se à porta do quarto. O táxi já buzinava lá embaixo. E se ela estivesse cometendo o maior erro da própria vida? Trocara um emprego seguro por uma bolsa incerta em outra cidade. Mas ficar ali, repetindo as mesmas planilhas até os sessenta anos, não seria também uma forma mais lenta de partir? Respirou fundo, pegou as chaves e desceu as escadas sem olhar para trás.</p>\n        ",
+    "fonte": "Trecho narrativo autoral elaborado para o Simulado 1.1.",
+    "enunciado": "No fragmento apresentado, as interrogações inseridas no meio do parágrafo exemplificam um procedimento narrativo caracterizado pela",
+    "alternativas": {
+      "A": "intervenção direta de um narrador em primeira pessoa que julga moralmente a protagonista.",
+      "B": "presença de discurso direto tradicional, rigorosamente delimitado por travessões e verbos de elocução.",
+      "C": "neutralidade absoluta de um narrador-observador que desconhece os conflitos íntimos da personagem.",
+      "D": "ruptura da coerência temporal, misturando diálogos externos com descrições do ambiente urbano.",
+      "E": "fusão entre a voz do narrador em terceira pessoa e o fluxo de pensamentos da personagem, típica do discurso indireto livre."
+    },
+    "gabarito": "E",
+    "sintese": "As perguntas ('E se ela estivesse...?', 'Mas ficar ali... não seria...?') emergem sem travessões nem verbo dicendi, fundindo narrador onisciente e consciência da personagem.",
+    "comentarios": {
+      "A": "Incorreta. O texto está em terceira pessoa ('Clara fechou', 'ela estivesse', 'Respirou'), não em primeira pessoa.",
+      "B": "Incorreta. Não há travessões, aspas nem verbos de elocução ('pensou ela:', 'perguntou-se:') típicos do discurso direto.",
+      "C": "Incorreta. Um narrador-observador não tem acesso ao íntimo da personagem; aqui há clara onisciência psicológica.",
+      "D": "Incorreta. Não há incoerência temporal nem diálogos externos; o recorte psicológico é plenamente coeso.",
+      "E": "Correta. O discurso indireto livre incorpora a subjetividade, as dúvidas e a entonação da personagem diretamente na narração em terceira pessoa."
+    }
+  },
+  {
+    "id": 11,
+    "bloco": 1,
+    "disciplina": "Pontuação e Sintaxe",
+    "assunto": "Emprego de vírgulas e travessões com efeito de sentido",
+    "genero": "Reportagem",
+    "tipoTexto": "jornalistico",
+    "tituloTexto": "Salas de aula diante dos algoritmos",
+    "textoHtml": "\n            <p>As ferramentas de inteligência artificial generativa — <strong>que se popularizaram em ritmo inédito nos últimos anos</strong> — levaram escolas e universidades a rever seus modelos de avaliação. Para muitos educadores, o desafio não é proibir a tecnologia, mas ensinar os estudantes a formular boas perguntas, verificar fontes e sustentar argumentos autorais.</p>\n        ",
+    "fonte": "Reportagem autoral elaborada para o Simulado 1.1.",
+    "enunciado": "Sobre o emprego dos travessões que isolam a oração em destaque no primeiro período, assinale a afirmação correta.",
+    "alternativas": {
+      "A": "Eles são obrigatórios para separar o sujeito do seu respectivo predicado verbal.",
+      "B": "A retirada dos travessões manteria intacto o sentido explicativo da oração adjetiva.",
+      "C": "Eles isolam uma oração subordinada adjetiva explicativa, podendo ser substituídos por vírgulas sem prejuízo gramatical.",
+      "D": "Indicam a mudança de interlocutor em um diálogo inserido na reportagem jornalística.",
+      "E": "Restringem o conceito de inteligência artificial apenas às ferramentas criadas para uso escolar."
+    },
+    "gabarito": "C",
+    "sintese": "Os travessões duplos atuam como sinais de intercalação/destaque para uma oração adjetiva explicativa, com função equivalente à de vírgulas ou parênteses.",
+    "comentarios": {
+      "A": "Incorreta. Pela norma-padrão, não se separa sujeito de predicado com pontuação simples; os travessões existem por causa da oração intercalada, não para separar sujeito e verbo.",
+      "B": "Incorreta. Retirar os travessões transformaria a oração adjetiva explicativa em restritiva, alterando o sentido (sugeriria que apenas algumas ferramentas generativas se popularizaram).",
+      "C": "Correta. O segmento intercalado acrescenta uma informação explicativa ao antecedente 'ferramentas de inteligência artificial generativa', podendo perfeitamente vir entre vírgulas.",
+      "D": "Incorreta. No texto jornalístico expositivo apresentado, não há diálogo nem troca de falantes.",
+      "E": "Incorreta. A oração não restringe o conceito ao ambiente escolar; apenas contextualiza sua popularização recente."
+    }
+  },
+  {
+    "id": 12,
+    "bloco": 1,
+    "disciplina": "Gramática Aplicada ao Texto",
+    "assunto": "Voz passiva sintética e concordância verbal",
+    "genero": "História da Ciência",
+    "tipoTexto": "cientifico",
+    "tituloTexto": "O acaso preparado",
+    "textoHtml": "\n            <p>A descoberta da penicilina por Alexander Fleming, em 1928, costuma ser lembrada como um golpe de sorte. De fato, uma placa de cultura bacteriana foi contaminada acidentalmente por um fungo. Contudo, <strong>identificaram-se ali evidências decisivas</strong> apenas porque o pesquisador possuía repertório técnico e olhar atento para perceber o halo transparente onde as bactérias não cresciam.</p>\n        ",
+    "fonte": "Texto didático autoral elaborado para o Simulado 1.1.",
+    "enunciado": "Na passagem destacada <strong>“identificaram-se ali evidências decisivas”</strong>, a flexão do verbo no plural justifica-se porque",
+    "alternativas": {
+      "A": "o verbo está na voz passiva sintética e concorda com o sujeito paciente plural “evidências decisivas”.",
+      "B": "a partícula “se” indica indeterminação do sujeito, exigindo obrigatoriamente o verbo na terceira pessoa do plural.",
+      "C": "o sujeito é composto, formado pelos termos “pesquisador” e “olhar atento” presentes na oração seguinte.",
+      "D": "trata-se de verbo reflexivo que retoma o plural implícito de “bactérias” mencionado ao final do período.",
+      "E": "o advérbio “ali” exige concordância atrativa com o adjetivo “decisivas”."
+    },
+    "gabarito": "A",
+    "sintese": "Verbo transitivo direto ('identificar') + partícula apassivadora 'se' = voz passiva sintética ('evidências decisivas foram identificadas').",
+    "comentarios": {
+      "A": "Correta. 'Identificar' é verbo transitivo direto; o 'se' é pronome apassivador, e 'evidências decisivas' atua como sujeito paciente plural, determinando a concordância no plural ('identificaram-se').",
+      "B": "Incorreta. Quando o 'se' é índice de indeterminação do sujeito (com verbos VTI, VI ou VL), o verbo fica obrigatoriamente na 3ª pessoa do singular, e não no plural.",
+      "C": "Incorreta. 'O pesquisador' é sujeito da oração causal seguinte ('porque o pesquisador possuía...'), sem relação de concordância com 'identificaram-se'.",
+      "D": "Incorreta. Não há sentido reflexivo ('identificar a si mesmo'), e sim passivo.",
+      "E": "Incorreta. Advérbios são invariáveis e nunca determinam concordância verbal."
+    }
+  },
+  {
+    "id": 13,
+    "bloco": 1,
+    "disciplina": "Gêneros Textuais e Discurso",
+    "assunto": "Fato, opinião e modalizadores avaliativos",
+    "genero": "Resenha Crítica",
+    "tipoTexto": "jornalistico",
+    "tituloTexto": "Horizonte de Sal: rigor visual sem fôlego dramático",
+    "textoHtml": "\n            <p>Dirigido por Helena Vasconcelos e filmado ao longo de seis semanas no litoral potiguar, o longa-metragem <em>Horizonte de Sal</em> estreou na última quinta-feira em quarenta salas do país. A fotografia de planos abertos explora com sensibilidade notável o contraste entre as dunas e as salinas. Infelizmente, o roteiro tropeça na metade final: diálogos excessivamente explicativos enfraquecem a tensão construída na primeira hora e privam o espectador do prazer da descoberta.</p>\n        ",
+    "fonte": "Resenha crítica fictícia elaborada para o Simulado 1.1.",
+    "enunciado": "A resenha crítica combina informações objetivas e juízos de valor. Assinale a alternativa que apresenta um segmento estritamente marcado por avaliação subjetiva do resenhista.",
+    "alternativas": {
+      "A": "“Dirigido por Helena Vasconcelos”",
+      "B": "“filmado ao longo de seis semanas no litoral potiguar”",
+      "C": "“estreou na última quinta-feira em quarenta salas do país”",
+      "D": "“o longa-metragem Horizonte de Sal”",
+      "E": "“Infelizmente, o roteiro tropeça na metade final”"
+    },
+    "gabarito": "E",
+    "sintese": "O advérbio modalizador 'Infelizmente' e a metáfora avaliativa 'tropeça' explicitam o posicionamento crítico do autor.",
+    "comentarios": {
+      "A": "Incorreta. Indica apenas a autoria/direção da obra, dado factual e verificável.",
+      "B": "Incorreta. Informa duração e locação das filmagens, constituindo informação objetiva.",
+      "C": "Incorreta. Traz data de lançamento e número de salas, fatos objetivos.",
+      "D": "Incorreta. Apenas nomeia o formato e o título do filme.",
+      "E": "Correta. O modalizador atitudinal 'Infelizmente' e o verbo valorativo 'tropeça' expressam claramente um julgamento crítico subjetivo do autor sobre a qualidade do roteiro."
+    }
+  },
+  {
+    "id": 14,
+    "bloco": 1,
+    "disciplina": "Variação Linguística",
+    "assunto": "Adequação situacional e combate ao preconceito linguístico",
+    "genero": "Texto Expositivo",
+    "tipoTexto": "cientifico",
+    "tituloTexto": "Os muitos portugueses do Brasil",
+    "textoHtml": "\n            <p>Chamar a mesma raiz de macaxeira, aipim ou mandioca não representa erro, pobreza vocabular nem desvio gramatical, mas a marca viva da história de ocupação e dos contatos culturais nas diferentes regiões do Brasil. Da mesma forma, um falante que emprega construções coloquiais em uma conversa com amigos e recorre à norma-padrão ao redigir um parecer técnico não “fala errado” no primeiro caso: ele apenas demonstra competência comunicativa ao ajustar o registro à situação.</p>\n        ",
+    "fonte": "Texto didático autoral elaborado para o Simulado 1.1.",
+    "enunciado": "Com base na concepção de língua defendida no texto, é correto afirmar que a competência comunicativa de um falante manifesta-se na capacidade de",
+    "alternativas": {
+      "A": "eliminar marcas regionais de seu vocabulário para garantir unidade linguística nacional.",
+      "B": "adequar o nível de formalidade e as escolhas linguísticas ao contexto de interação.",
+      "C": "empregar exclusivamente a norma-padrão escrita em todas as situações do cotidiano.",
+      "D": "substituir termos de origem indígena por sinônimos consagrados nos dicionários europeus.",
+      "E": "evitar a variação lexical, uma vez que ela compromete a compreensão entre falantes brasileiros."
+    },
+    "gabarito": "B",
+    "sintese": "A Sociolinguística contemporânea valoriza a adequação situacional (domínio de múltiplos registros) em vez da noção rígida de 'certo vs. errado' fora de contexto.",
+    "comentarios": {
+      "A": "Incorreta. O texto valoriza as marcas regionais como patrimônio histórico e cultural, não defendendo sua eliminação.",
+      "B": "Correta. O texto afirma expressamente que ajustar o registro à situação (coloquial com amigos; norma-padrão no parecer técnico) evidencia competência comunicativa.",
+      "C": "Incorreta. Usar norma-padrão rígida em contextos íntimos e informais pode até soar inadequado; a língua varia legitimamente conforme a situação.",
+      "D": "Incorreta. Não há qualquer defesa de apagamento de termos indígenas ou subordinação ao português europeu.",
+      "E": "Incorreta. O texto não afirma que a variação lexical impede a compreensão, mas a celebra como riqueza histórica."
+    }
+  },
+  {
+    "id": 15,
+    "bloco": 1,
+    "disciplina": "Regência e Crase",
+    "assunto": "Emprego do acento indicativo de crase",
+    "genero": "Carta Aberta / Manifesto",
+    "tipoTexto": "normativo",
+    "tituloTexto": "Carta pela proteção das nascentes urbanas",
+    "textoHtml": "\n            <p>Dirigimo-nos <strong>___(1)___</strong> autoridades municipais e <strong>___(2)___</strong> toda a população para alertar quanto <strong>___(3)___</strong> degradação acelerada dos córregos que abastecem a bacia local. A impermeabilização do solo tende <strong>___(4)___</strong> agravar as enchentes e compromete o acesso à água limpa nas próximas décadas.</p>\n        ",
+    "fonte": "Manifesto autoral elaborado para o Simulado 1.1.",
+    "enunciado": "Assinale a alternativa que preenche correta e respectivamente as lacunas (1), (2), (3) e (4) do texto, de acordo com a norma-padrão.",
+    "alternativas": {
+      "A": "as — à — a — à",
+      "B": "às — à — à — a",
+      "C": "a — a — à — à",
+      "D": "às — a — à — a",
+      "E": "às — a — a — a"
+    },
+    "gabarito": "D",
+    "sintese": "Crase obrigatória em (1) 'às autoridades' e (3) 'à degradação'; proibida em (2) antes do pronome indefinido 'toda' e em (4) antes do verbo no infinitivo 'agravar'.",
+    "comentarios": {
+      "A": "Incorreta. Erra todas as posições: falta crase em (1) e (3), e há crase indevida antes de 'toda' em (2) e antes de verbo em (4).",
+      "B": "Incorreta. Não ocorre crase antes do pronome indefinido 'toda' na lacuna (2).",
+      "C": "Incorreta. Em (1), falta concordância e crase antes do feminino plural 'autoridades' ('às'); em (4), não se usa crase antes de verbo ('agravar').",
+      "D": "Correta. (1) 'dirigimo-nos às autoridades' (preposição 'a' + artigo 'as'); (2) 'a toda a população' (sem crase antes de pronome indefinido); (3) 'quanto à degradação' (preposição 'a' + artigo 'a'); (4) 'tende a agravar' (sem crase antes de verbo no infinitivo).",
+      "E": "Incorreta. Na lacuna (3), a locução 'quanto a' exige preposição 'a', que se funde ao artigo feminino de 'a degradação', exigindo crase ('quanto à degradação')."
+    }
+  },
+  {
+    "id": 16,
+    "bloco": 1,
+    "disciplina": "Coesão e Interpretação",
+    "assunto": "Conectores lógicos e leitura de texto econômico",
+    "genero": "Divulgação Econômica",
+    "tipoTexto": "jornalistico",
+    "tituloTexto": "Por que o bolso sente a inflação diferente do índice oficial?",
+    "textoHtml": "\n            <p>Quando o instituto oficial anuncia que a inflação anual desacelerou, muitos consumidores estranham o dado ao sair do supermercado. Essa diferença de percepção tem explicação metodológica: o índice geral calcula uma média ponderada de centenas de itens — de aluguel a passagens aéreas e eletrônicos. <strong>Por conseguinte</strong>, se os alimentos básicos sobem com força enquanto bens duráveis ficam mais baratos, a média oficial pode parecer moderada, embora o orçamento das famílias de menor renda sofra pressão imediata.</p>\n        ",
+    "fonte": "Texto autoral elaborado para o Simulado 1.1.",
+    "enunciado": "A locução conjuntiva destacada <strong>“Por conseguinte”</strong> estabelece entre os períodos uma relação lógico-semântica de",
+    "alternativas": {
+      "A": "oposição, podendo ser substituída sem alteração de sentido por “Entretanto”.",
+      "B": "condição, podendo ser substituída sem alteração de sentido por “Contanto que”.",
+      "C": "conclusão, podendo ser substituída sem alteração de sentido por “Portanto”.",
+      "D": "concessão, podendo ser substituída sem alteração de sentido por “Ainda que”.",
+      "E": "temporalidade, podendo ser substituída sem alteração de sentido por “Enquanto isso”."
+    },
+    "gabarito": "C",
+    "sintese": "'Por conseguinte' é um conector conclusivo clássico, equivalente a 'portanto', 'logo', 'assim' e 'desse modo'.",
+    "comentarios": {
+      "A": "Incorreta. 'Entretanto' indica adversidade/oposição; a frase não contradiz a explicação metodológica anterior, mas extrai dela uma decorrência lógica.",
+      "B": "Incorreta. 'Contanto que' introduz oração condicional, alterando a estrutura sintática e o sentido.",
+      "C": "Correta. 'Por conseguinte' introduz uma conclusão lógica diretamente derivada do fato de o índice oficial ser uma média ponderada, equivalendo exatamente a 'Portanto'.",
+      "D": "Incorreta. 'Ainda que' possui valor concessivo, e não conclusivo.",
+      "E": "Incorreta. 'Enquanto isso' marca simultaneidade temporal, não nexo de conclusão."
+    }
+  },
+  {
+    "id": 17,
+    "bloco": 1,
+    "disciplina": "Semântica e Pragmática",
+    "assunto": "Pressupostos e subentendidos",
+    "genero": "Texto Teatral",
+    "tipoTexto": "dialogo",
+    "tituloTexto": "Cena única — Guichê 4",
+    "textoHtml": "\n            <div class=\"dialogo-box\">\n                <p><strong>ATENDENTE</strong> <em>(sem tirar os olhos do monitor)</em>: — O senhor trouxe o formulário azul carimbado pelo setor de protocolo?</p>\n                <p><strong>CIDADÃO</strong>: — No site dizia que o formulário agora é totalmente digital.</p>\n                <p><strong>ATENDENTE</strong>: — Ah, sim. O senhor precisa imprimir o formulário digital em papel azul, trazer aqui para carimbar e depois escanear de volta para o sistema.</p>\n                <p><strong>CIDADÃO</strong> <em>(suspirando)</em>: — Que maravilha ver como a modernização chegou cedo por aqui.</p>\n            </div>\n        ",
+    "fonte": "Cena teatral autoral elaborada para o Simulado 1.1.",
+    "enunciado": "Na última fala do diálogo, o comentário do cidadão produz um efeito de sentido baseado em",
+    "alternativas": {
+      "A": "ironia situacional, pois elogia uma “modernização” inexistente para criticar a burocracia contraditória do atendimento.",
+      "B": "entusiasmo genuíno diante da integração eficiente entre procedimentos físicos e digitais.",
+      "C": "ambiguidade lexical decorrente do duplo sentido da palavra “sistema” na fala anterior.",
+      "D": "pressuposto factual de que o órgão público já eliminou o uso de papel em todos os setores.",
+      "E": "falha de compreensão do cidadão sobre a necessidade legal de autenticar documentos."
+    },
+    "gabarito": "A",
+    "sintese": "O suspiro na rubrica e o absurdo da exigência ('imprimir o digital em papel azul para depois escanear') deixam inequívoco o subentendido irônico da fala final.",
+    "comentarios": {
+      "A": "Correta. O cidadão diz exatamente o oposto do que pensa ('Que maravilha... chegou cedo'), usando a ironia para expor o absurdo de uma pseudomodernização burocrática.",
+      "B": "Incorreta. A leitura literal ignora a rubrica ('suspirando') e a contradição evidente do procedimento exigido.",
+      "C": "Incorreta. O humor crítico não depende de ambiguidade na palavra 'sistema', mas da incoerência prática do processo descrito.",
+      "D": "Incorreta. A própria fala do atendente comprova que o papel não foi eliminado.",
+      "E": "Incorreta. O cidadão entendeu perfeitamente o procedimento; justamente por entendê-lo é que reage com ironia."
+    }
+  },
+  {
+    "id": 18,
+    "bloco": 1,
+    "disciplina": "Morfossintaxe",
+    "assunto": "Funções morfossintáticas da palavra “que”",
+    "genero": "Divulgação Tecnológica",
+    "tipoTexto": "cientifico",
+    "tituloTexto": "Criptografia no cotidiano",
+    "textoHtml": "\n            <p>Especialistas em segurança digital alertam <strong>que¹</strong> a proteção de dados pessoais não depende apenas de senhas longas. Os protocolos <strong>que²</strong> protegem transações bancárias utilizam chaves matemáticas complexas para impedir a leitura indevida das informações durante o tráfego na rede.</p>\n        ",
+    "fonte": "Texto didático autoral elaborado para o Simulado 1.1.",
+    "enunciado": "As ocorrências destacadas <strong>que¹</strong> e <strong>que²</strong> exercem, respectivamente, a classificação morfológica de",
+    "alternativas": {
+      "A": "pronome relativo e conjunção integrante.",
+      "B": "conjunção consecutiva e conjunção explicativa.",
+      "C": "pronome interrogativo e pronome relativo.",
+      "D": "partícula expletiva e conjunção integrante.",
+      "E": "conjunção integrante e pronome relativo."
+    },
+    "gabarito": "E",
+    "sintese": "'que¹' introduz oração substantiva objetiva direta ('alertam ISSO' → conjunção integrante); 'que²' retoma 'Os protocolos' ('os quais protegem' → pronome relativo).",
+    "comentarios": {
+      "A": "Incorreta. Inverte exatamente a ordem das classificações.",
+      "B": "Incorreta. Não há relação de consequência ('tão... que') nem de explicação ('porque') em nenhuma das ocorrências.",
+      "C": "Incorreta. Não há interrogação direta ou indireta em 'que¹'.",
+      "D": "Incorreta. 'que¹' não é partícula expletiva (de realce), pois sua retirada comprometeria a estrutura sintática da frase.",
+      "E": "Correta. 'que¹' é conjunção subordinativa integrante (introduz o complemento verbal de 'alertam': 'alertam isso'); 'que²' é pronome relativo (retoma o substantivo antecedente 'protocolos', equivalendo a 'os quais')."
+    }
+  },
+  {
+    "id": 19,
+    "bloco": 1,
+    "disciplina": "Intertextualidade e Interpretação",
+    "assunto": "Diálogo com mitos clássicos e produção de sentido",
+    "genero": "Crônica Reflexiva",
+    "tipoTexto": "literario",
+    "tituloTexto": "O Sísifo das caixas de entrada",
+    "textoHtml": "\n            <p>Todas as manhãs, às oito em ponto, abro o computador e começo a empurrar minha pedra morro acima: respondo e-mails, arquivo pendências, zero notificações. Às cinco da tarde, por um instante luminoso, a caixa de entrada fica vazia no topo da montanha. Bastam dez minutos de distração — ou o simples chegar da manhã seguinte — para que centenas de novas mensagens rolem encosta abaixo, convidando-me a recomeçar o mesmo esforço.</p>\n        ",
+    "fonte": "Texto autoral elaborado para o Simulado 1.1.",
+    "enunciado": "A referência implícita e explícita ao mito de Sísifo contribui para a construção do sentido global do texto ao",
+    "alternativas": {
+      "A": "celebrar a produtividade alcançada por trabalhadores que conseguem zerar suas tarefas diárias.",
+      "B": "associar a rotina interminável de demandas digitais a um esforço repetitivo e incessantemente reiniciado.",
+      "C": "sugerir que o trabalho intelectual contemporâneo exige maior esforço físico do que na Antiguidade.",
+      "D": "condenar o uso de computadores no ambiente profissional em favor de tarefas manuais ao ar livre.",
+      "E": "demonstrar que o narrador sofreu uma punição judicial injusta por negligenciar mensagens importantes."
+    },
+    "gabarito": "B",
+    "sintese": "Na mitologia grega, Sísifo foi condenado a rolar eternamente uma pedra até o cume de uma montanha, de onde ela sempre rolava de volta; a crônica atualiza essa imagem para o fluxo infindável de e-mails.",
+    "comentarios": {
+      "A": "Incorreta. O tom não é celebratório; destaca-se a efemeridade do alívio ('por um instante luminoso') frente ao retorno perpétuo das demandas.",
+      "B": "Correta. A intertextualidade com o mito de Sísifo metaforiza o caráter cíclico, exaustivo e interminável das tarefas digitais cotidianas.",
+      "C": "Incorreta. 'Empurrar minha pedra morro acima' é usado em sentido figurado, não comparando esforço físico literal.",
+      "D": "Incorreta. O texto não propõe abandonar computadores nem migrar para tarefas manuais ao ar livre.",
+      "E": "Incorreta. Não há qualquer menção a punição judicial ou negligência profissional do narrador."
+    }
+  },
+  {
+    "id": 20,
+    "bloco": 1,
+    "disciplina": "Coerência e Estrutura Textual",
+    "assunto": "Progressão temática e síntese argumentativa",
+    "genero": "Artigo de Opinião",
+    "tipoTexto": "jornalistico",
+    "tituloTexto": "Cidades feitas para pessoas, não apenas para motores",
+    "textoHtml": "\n            <p>Por décadas, o planejamento urbano brasileiro mediu o progresso pela largura das avenidas e pela quantidade de viadutos inaugurados. Essa escolha, porém, produziu um paradoxo conhecido pelos urbanistas: quanto mais espaço se destina exclusivamente ao automóvel individual, mais veículos são atraídos para as vias e mais rapidamente os congestionamentos retornam.</p>\n            <p>Cidades que vêm revertendo esse quadro apostam em uma tríade complementar: calçadas acessíveis e sombreadas, ciclovias integradas ao transporte coletivo e bairros de uso misto, nos quais moradia, comércio e serviços convivem a curtas distâncias. Quando caminhar deixa de ser um obstáculo e passa a ser uma escolha segura, ganham a saúde pública, o comércio de bairro e a própria convivência democrática nas ruas.</p>\n        ",
+    "fonte": "Artigo de opinião autoral elaborado para o Simulado 1.1.",
+    "enunciado": "Considerando a progressão argumentativa entre os dois parágrafos do artigo, o autor sustenta que a solução para os problemas de mobilidade urbana passa por",
+    "alternativas": {
+      "A": "construir viadutos mais amplos para absorver o crescimento inevitável da frota de automóveis.",
+      "B": "separar rigorosamente as áreas residenciais dos centros comerciais para reduzir o fluxo de pedestres.",
+      "C": "substituir integralmente o transporte coletivo por ciclovias exclusivas nos grandes centros.",
+      "D": "reorganizar o espaço urbano priorizando a caminhabilidade, o uso misto e a integração com o transporte coletivo.",
+      "E": "restringir o comércio de bairro como medida para aliviar a ocupação das calçadas públicas."
+    },
+    "gabarito": "D",
+    "sintese": "O parágrafo 1 diagnostica a falha do modelo rodoviarista (tráfego induzido); o parágrafo 2 propõe o modelo centrado nas pessoas (tríade: calçadas, ciclovias integradas ao transporte coletivo e uso misto).",
+    "comentarios": {
+      "A": "Incorreta. O primeiro parágrafo critica justamente essa estratégia, mostrando que mais pistas e viadutos apenas atraem mais carros e fazem o congestionamento retornar.",
+      "B": "Incorreta. O texto defende exatamente o contrário: 'bairros de uso misto', aproximando moradia, comércio e serviços.",
+      "C": "Incorreta. O texto propõe ciclovias 'integradas ao transporte coletivo', e não a substituição do transporte coletivo.",
+      "D": "Correta. Sintetiza com fidelidade a proposta central do segundo parágrafo: calçadas acessíveis, ciclovias integradas ao transporte público e bairros de uso misto.",
+      "E": "Incorreta. O comércio de bairro é apresentado como um dos beneficiados pela cidade caminhável, não como problema a ser restringido."
+    }
+  }
+];
+
+    // =========================================================================
+    // === BLOCO 2 (QUESTÕES 21 A 40): COLE OS OBJETOS DAS QUESTÕES AQUI ===
+    // Formato de cada questão:
+    // {
+    //   id: 21, bloco: 2, disciplina: "...", assunto: "...", genero: "...",
+    //   tipoTexto: "literario|cientifico|poema|charge|jornalistico|normativo|cartaz|tabela|dialogo",
+    //   tituloTexto: "...", textoHtml: "<p>...</p>", fonte: "...",
+    //   enunciado: "...",
+    //   alternativas: { A: "...", B: "...", C: "...", D: "...", E: "..." },
+    //   gabarito: "A",
+    //   sintese: "...",
+    //   comentarios: { A: "Correta. ...", B: "Incorreta. ...", C: "...", D: "...", E: "..." }
+    // }
+    // =========================================================================
+    const QUESTOES_BLOCO_2 = [
+      // Insira aqui as questões 21 a 40 — a interface, o mapa e a correção se ajustam automaticamente.
+    ];
+
+    const QUESTOES = [...QUESTOES_BLOCO_1, ...QUESTOES_BLOCO_2];
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    // =========================================================================
+    // ESTADO DA APLICAÇÃO
+    // =========================================================================
+    let state = {
+      answers: {},      // { [id]: 'A'|'B'|'C'|'D'|'E' }
+      eliminated: {},   // { [id]: ['B', 'D'] }
+      flagged: {},      // { [id]: true }
+      openComm: {},     // { [id]: true }
+      finished: false,
+      activeBlockTab: '1',
+      activeFilter: 'all',
+      theme: 'light',
+      fontScale: 1,
+      timerSeconds: 0,
+      timerMode: 'up'
+    };
+
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Não foi possível restaurar estado salvo:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Não foi possível salvar estado:', e);
+      }
+    }
+
+    // =========================================================================
+    // CRONÔMETRO
+    // =========================================================================
+    function getCountdownBase(mode) {
+      if (mode === 'down60') return 3600;
+      if (mode === 'down120') return 7200;
+      return 0;
+    }
+
+    function formatTime(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timerDisplay');
+      const mode = state.timerMode;
+      if (mode === 'up') {
+        display.textContent = formatTime(state.timerSeconds);
+        display.classList.remove('warning');
+      } else {
+        const remaining = Math.max(0, getCountdownBase(mode) - state.timerSeconds);
+        display.textContent = formatTime(remaining);
+        display.classList.toggle('warning', remaining <= 300 && remaining > 0);
+        if (remaining === 0 && timerRunning) {
+          pauseTimer();
+          alert('Tempo esgotado no cronômetro regressivo!');
+        }
+      }
+    }
+
+    function startTimer() {
+      if (timerRunning) return;
+      timerRunning = true;
+      document.getElementById('btnTimerToggle').textContent = 'Pausar';
+      timerInterval = setInterval(() => {
+        state.timerSeconds += 1;
+        updateTimerUI();
+        if (state.timerSeconds % 5 === 0) saveState();
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('btnTimerToggle').textContent = 'Retomar';
+      saveState();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      state.timerSeconds = 0;
+      document.getElementById('btnTimerToggle').textContent = 'Iniciar';
+      updateTimerUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // TEMA E FONTE
+    // =========================================================================
+    function applyPreferences() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.documentElement.style.setProperty('--font-scale', state.fontScale);
+      document.getElementById('btnTheme').textContent = state.theme === 'dark' ? 'Claro' : 'Escuro';
+      document.getElementById('timerMode').value = state.timerMode;
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DAS QUESTÕES
+    // =========================================================================
+    function getFilteredQuestions() {
+      return QUESTOES.filter((q) => {
+        if (state.activeBlockTab === '1' && q.bloco !== 1) return false;
+        if (state.activeBlockTab === '2' && q.bloco !== 2) return false;
+
+        const ans = state.answers[q.id];
+        if (state.activeFilter === 'unanswered' && ans) return false;
+        if (state.activeFilter === 'flagged' && !state.flagged[q.id]) return false;
+        if (state.activeFilter === 'wrong' && (!state.finished || ans === q.gabarito)) return false;
+        return true;
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const filtered = getFilteredQuestions();
+      const visibleLabel = document.getElementById('visibleCountLabel');
+      const placeholder = document.getElementById('block2Placeholder');
+
+      // Mostrar placeholder do Bloco 2 se Bloco 2 ainda não tiver questões
+      const hasBlock2 = QUESTOES_BLOCO_2.length > 0;
+      if (hasBlock2) {
+        placeholder.style.display = 'none';
+        document.getElementById('tabBlock2').textContent = `Bloco 2: Questões 21–${20 + QUESTOES_BLOCO_2.length} (Ativo)`;
+      } else {
+        placeholder.style.display = (state.activeBlockTab === '2' || state.activeBlockTab === 'all' || state.activeBlockTab === '1') ? 'block' : 'none';
+      }
+
+      visibleLabel.textContent = `Exibindo ${filtered.length} de ${QUESTOES.length} questões carregadas`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = state.activeBlockTab === '2' && !hasBlock2
+          ? ''
+          : `<div class="question-card" style="text-align:center;color:var(--text-muted);">Nenhuma questão corresponde ao filtro selecionado.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q) => {
+        const numStr = String(q.id).padStart(2, '0');
+        const userAns = state.answers[q.id] || null;
+        const elimList = state.eliminated[q.id] || [];
+        const isFlagged = Boolean(state.flagged[q.id]);
+        const isCommOpen = Boolean(state.openComm[q.id]) || state.finished;
+        const showCorrection = state.finished || Boolean(state.openComm[q.id]);
+
+        let cardClass = 'question-card';
+        if (showCorrection && userAns) {
+          cardClass += userAns === q.gabarito ? ' is-correct' : ' is-wrong';
+        }
+
+        const optionsHtml = LETTERS.map((letter) => {
+          const isSelected = userAns === letter;
+          const isElim = elimList.includes(letter);
+          let optBtnClass = 'option-btn';
+          if (isSelected) optBtnClass += ' selected';
+          if (showCorrection) {
+            if (letter === q.gabarito) optBtnClass += ' correct-highlight';
+            else if (isSelected && letter !== q.gabarito) optBtnClass += ' wrong-highlight';
+          }
+
+          return `
+            <div class="option-row ${isElim ? 'eliminated' : ''}" data-qid="${q.id}" data-letter="${letter}">
+              <button type="button" class="${optBtnClass}" onclick="selectOption(${q.id}, '${letter}')" aria-pressed="${isSelected}">
+                <span class="option-letter">${letter}</span>
+                <span class="option-text">${q.alternativas[letter]}</span>
+              </button>
+              <button
+                type="button"
+                class="strike-btn"
+                onclick="toggleStrike(${q.id}, '${letter}')"
+                title="${isElim ? 'Restaurar alternativa ' + letter : 'Riscar alternativa ' + letter}"
+                aria-label="${isElim ? 'Restaurar alternativa ' + letter : 'Riscar alternativa ' + letter}"
+                aria-pressed="${isElim}"
+              >✂</button>
+            </div>
+          `;
+        }).join('');
+
+        let userBadgeHtml = '<span class="commentary-user-badge badge-blank">Em branco</span>';
+        if (userAns === q.gabarito) {
+          userBadgeHtml = `<span class="commentary-user-badge badge-ok">Você acertou (${userAns})</span>`;
+        } else if (userAns) {
+          userBadgeHtml = `<span class="commentary-user-badge badge-err">Você marcou ${userAns}</span>`;
+        }
+
+        const commentaryItemsHtml = LETTERS.map((letter) => {
+          const isKey = letter === q.gabarito;
+          return `
+            <li class="commentary-item ${isKey ? 'is-key' : ''}">
+              <span class="c-letter">${letter})</span>${q.comentarios[letter]}
+            </li>
+          `;
+        }).join('');
+
+        return `
+          <article class="${cardClass}" id="questao-${q.id}">
+            <div class="q-header">
+              <div class="q-meta">
+                <span class="q-number">Questão ${numStr}</span>
+                <span class="q-tag">${q.disciplina}</span>
+                <span class="q-tag">${q.assunto}</span>
+                <span class="q-tag q-tag-genre">${q.genero}</span>
+              </div>
+              <button type="button" class="btn btn-flag ${isFlagged ? 'flagged' : ''}" onclick="toggleFlag(${q.id})">
+                ${isFlagged ? '★ Marcada p/ revisão' : '☆ Marcar revisão'}
+              </button>
+            </div>
+
+            <div class="q-passage tipo-${q.tipoTexto}">
+              ${q.tituloTexto ? `<div class="q-passage-title">${q.tituloTexto}</div>` : ''}
+              ${q.textoHtml}
+              ${q.fonte ? `<div class="q-source">${q.fonte}</div>` : ''}
+            </div>
+
+            <p class="q-stem">${q.enunciado}</p>
+
+            <div class="options-list" role="radiogroup" aria-label="Alternativas da Questão ${numStr}">
+              ${optionsHtml}
+            </div>
+
+            <div class="q-footer">
+              <span class="q-status-hint">
+                ${userAns ? `Alternativa marcada: <strong>${userAns}</strong>` : 'Nenhuma alternativa selecionada'}
+                ${elimList.length ? ` • Riscadas: ${elimList.join(', ')}` : ''}
+              </span>
+              <button type="button" class="btn btn-sm" onclick="toggleCommentary(${q.id})">
+                ${isCommOpen ? 'Ocultar Gabarito Comentado' : 'Ver Gabarito Comentado (A–E)'}
+              </button>
+            </div>
+
+            <div class="commentary-box ${isCommOpen ? 'open' : ''}" id="comm-${q.id}">
+              <div class="commentary-header">
+                <span class="commentary-key">Gabarito Oficial: Alternativa ${q.gabarito}</span>
+                ${userBadgeHtml}
+              </div>
+              <p class="commentary-sintese"><strong>Síntese da questão:</strong> ${q.sintese}</p>
+              <ul class="commentary-items">
+                ${commentaryItemsHtml}
+              </ul>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // CARTÃO-RESPOSTA E MAPA DE NAVEGAÇÃO (01–40)
+    // =========================================================================
+    function renderSidebar() {
+      const grid1 = document.getElementById('navGridBlock1');
+      const grid2 = document.getElementById('navGridBlock2');
+      const loadedMap = new Map(QUESTOES.map((q) => [q.id, q]));
+
+      let html1 = '';
+      let answered1 = 0;
+      for (let i = 1; i <= 20; i++) {
+        const q = loadedMap.get(i);
+        const ans = state.answers[i];
+        if (ans) answered1++;
+        html1 += buildNavCell(i, q, ans);
+      }
+
+      let html2 = '';
+      let answered2 = 0;
+      let loaded2 = 0;
+      for (let i = 21; i <= TOTAL_QUESTOES_PROVA; i++) {
+        const q = loadedMap.get(i);
+        if (q) loaded2++;
+        const ans = state.answers[i];
+        if (ans && q) answered2++;
+        html2 += buildNavCell(i, q, ans);
+      }
+
+      grid1.innerHTML = html1;
+      grid2.innerHTML = html2;
+
+      const totalLoaded = QUESTOES.length;
+      const totalAnswered = answered1 + answered2;
+      const pct = totalLoaded > 0 ? Math.round((totalAnswered / totalLoaded) * 100) : 0;
+
+      document.getElementById('progressText').textContent = `${totalAnswered} / ${totalLoaded}`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('navBlock1Count').textContent = `${answered1}/20`;
+      document.getElementById('navBlock2Count').textContent = loaded2 > 0 ? `${answered2}/${loaded2}` : 'Aguardando';
+      document.getElementById('sidebarSub').textContent = `${totalLoaded} de ${TOTAL_QUESTOES_PROVA} questões carregadas`;
+      document.getElementById('topbarSubtitle').textContent = loaded2 > 0
+        ? `Blocos 1 e 2 ativos (${totalLoaded} de ${TOTAL_QUESTOES_PROVA} questões)`
+        : `Bloco 1 (Questões 01–20 de ${TOTAL_QUESTOES_PROVA}) • Pronto para Bloco 2`;
+    }
+
+    function buildNavCell(num, q, ans) {
+      const label = String(num).padStart(2, '0');
+      if (!q) {
+        return `<button type="button" class="nav-cell pending-slot" disabled title="Questão ${label} — Bloco 2 (aguardando inserção)">${label}</button>`;
+      }
+      let cls = 'nav-cell';
+      if (state.finished) {
+        if (ans === q.gabarito) cls += ' correct';
+        else if (ans) cls += ' wrong';
+      } else if (ans) {
+        cls += ' answered';
+      }
+      if (state.flagged[num]) cls += ' flagged';
+
+      return `<button type="button" class="${cls}" onclick="jumpToQuestion(${num})" title="Ir para Questão ${label}${ans ? ' (Marcada: ' + ans + ')' : ''}">${label}</button>`;
+    }
+
+    function jumpToQuestion(id) {
+      const q = QUESTOES.find((item) => item.id === id);
+      if (!q) return;
+      // Garantir que a aba/filtro exiba a questão
+      if (state.activeBlockTab !== 'all' && Number(state.activeBlockTab) !== q.bloco) {
+        state.activeBlockTab = String(q.bloco);
+        syncTabsUI();
+      }
+      if (state.activeFilter !== 'all') {
+        state.activeFilter = 'all';
+        syncFilterUI();
+      }
+      renderQuestions();
+      const el = document.getElementById(`questao-${id}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // INTERAÇÕES DAS QUESTÕES
+    // =========================================================================
+    function selectOption(qid, letter) {
+      if (state.finished) return;
+      // Se estava riscada, remove o risco ao selecionar
+      if (state.eliminated[qid]) {
+        state.eliminated[qid] = state.eliminated[qid].filter((l) => l !== letter);
+      }
+      state.answers[qid] = state.answers[qid] === letter ? null : letter;
+      if (!state.answers[qid]) delete state.answers[qid];
+      if (!timerRunning && state.timerSeconds === 0) startTimer();
+      saveState();
+      renderQuestions();
+      renderSidebar();
+    }
+
+    function toggleStrike(qid, letter) {
+      const list = state.eliminated[qid] || [];
+      if (list.includes(letter)) {
+        state.eliminated[qid] = list.filter((l) => l !== letter);
+      } else {
+        state.eliminated[qid] = [...list, letter];
+        // Se riscou a alternativa marcada (antes de finalizar), desmarca
+        if (!state.finished && state.answers[qid] === letter) {
+          delete state.answers[qid];
+        }
+      }
+      saveState();
+      renderQuestions();
+      renderSidebar();
+    }
+
+    function toggleFlag(qid) {
+      if (state.flagged[qid]) delete state.flagged[qid];
+      else state.flagged[qid] = true;
+      saveState();
+      renderQuestions();
+      renderSidebar();
+    }
+
+    function toggleCommentary(qid) {
+      if (state.openComm[qid]) delete state.openComm[qid];
+      else state.openComm[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    // =========================================================================
+    // CORREÇÃO E RELATÓRIO DE DESEMPENHO
+    // =========================================================================
+    function finishExam() {
+      const answeredCount = QUESTOES.filter((q) => state.answers[q.id]).length;
+      if (!state.finished && answeredCount < QUESTOES.length) {
+        const confirmacao = confirm(
+          `Você respondeu ${answeredCount} de ${QUESTOES.length} questões carregadas. Deseja finalizar e corrigir agora mesmo?`
+        );
+        if (!confirmacao) return;
+      }
+      pauseTimer();
+      state.finished = true;
+      QUESTOES.forEach((q) => { state.openComm[q.id] = true; });
+      saveState();
+      renderResultPanel();
+      renderQuestions();
+      renderSidebar();
+      document.getElementById('pillWrong').style.display = 'inline-block';
+      document.getElementById('resultPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderResultPanel() {
+      const panel = document.getElementById('resultPanel');
+      if (!state.finished) {
+        panel.classList.remove('visible');
+        return;
+      }
+      panel.classList.add('visible');
+
+      let correct = 0;
+      let wrong = 0;
+      let blank = 0;
+      const byDisc = {};
+
+      QUESTOES.forEach((q) => {
+        if (!byDisc[q.disciplina]) byDisc[q.disciplina] = { ok: 0, total: 0 };
+        byDisc[q.disciplina].total += 1;
+        const ans = state.answers[q.id];
+        if (!ans) {
+          blank += 1;
+        } else if (ans === q.gabarito) {
+          correct += 1;
+          byDisc[q.disciplina].ok += 1;
+        } else {
+          wrong += 1;
+        }
+      });
+
+      const total = QUESTOES.length;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('resScore').textContent = `${correct} / ${total}`;
+      document.getElementById('resPercent').textContent = `${pct}%`;
+      document.getElementById('resWrong').textContent = String(wrong);
+      document.getElementById('resBlank').textContent = String(blank);
+      document.getElementById('resTime').textContent = formatTime(state.timerSeconds);
+      document.getElementById('resBarFill').style.width = `${pct}%`;
+
+      const breakdownEl = document.getElementById('resDisciplineBreakdown');
+      breakdownEl.innerHTML = Object.entries(byDisc).map(([disc, data]) => (
+        `<span class="disc-chip"><strong>${disc}:</strong> ${data.ok}/${data.total}</span>`
+      )).join('');
+    }
+
+    function resetAllProgress() {
+      if (!confirm('Deseja limpar todas as respostas, riscos, marcações de revisão e zerar o cronômetro?')) return;
+      pauseTimer();
+      state.answers = {};
+      state.eliminated = {};
+      state.flagged = {};
+      state.openComm = {};
+      state.finished = false;
+      state.activeFilter = 'all';
+      state.timerSeconds = 0;
+      document.getElementById('btnTimerToggle').textContent = 'Iniciar';
+      document.getElementById('pillWrong').style.display = 'none';
+      saveState();
+      syncFilterUI();
+      updateTimerUI();
+      renderResultPanel();
+      renderQuestions();
+      renderSidebar();
+    }
+
+    // =========================================================================
+    // CONTROLES DE ABAS, FILTROS E EVENTOS
+    // =========================================================================
+    function syncTabsUI() {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.blockTab === state.activeBlockTab);
+      });
+    }
+
+    function syncFilterUI() {
+      document.querySelectorAll('.pill').forEach((pill) => {
+        pill.classList.toggle('active', pill.dataset.filter === state.activeFilter);
+      });
+    }
+
+    function bindEvents() {
+      document.getElementById('btnTimerToggle').addEventListener('click', () => {
+        if (timerRunning) pauseTimer();
+        else startTimer();
+      });
+
+      document.getElementById('btnTimerReset').addEventListener('click', resetTimer);
+
+      document.getElementById('timerMode').addEventListener('change', (e) => {
+        state.timerMode = e.target.value;
+        state.timerSeconds = 0;
+        pauseTimer();
+        document.getElementById('btnTimerToggle').textContent = 'Iniciar';
+        updateTimerUI();
+        saveState();
+      });
+
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyPreferences();
+        saveState();
+      });
+
+      document.getElementById('btnFontInc').addEventListener('click', () => {
+        state.fontScale = Math.min(1.25, Number((state.fontScale + 0.08).toFixed(2)));
+        applyPreferences();
+        saveState();
+      });
+
+      document.getElementById('btnFontDec').addEventListener('click', () => {
+        state.fontScale = Math.max(0.85, Number((state.fontScale - 0.08).toFixed(2)));
+        applyPreferences();
+        saveState();
+      });
+
+      document.getElementById('btnFinishTop').addEventListener('click', finishExam);
+      document.getElementById('btnFinishSide').addEventListener('click', finishExam);
+      document.getElementById('btnResetAll').addEventListener('click', resetAllProgress);
+      document.getElementById('btnRetake').addEventListener('click', resetAllProgress);
+
+      document.getElementById('btnToggleAllComm').addEventListener('click', () => {
+        const allOpen = QUESTOES.every((q) => state.openComm[q.id]);
+        QUESTOES.forEach((q) => {
+          if (allOpen) delete state.openComm[q.id];
+          else state.openComm[q.id] = true;
+        });
+        saveState();
+        renderQuestions();
+      });
+
+      document.getElementById('btnExpandAllFromResult').addEventListener('click', () => {
+        QUESTOES.forEach((q) => { state.openComm[q.id] = true; });
+        saveState();
+        renderQuestions();
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeBlockTab = btn.dataset.blockTab;
+          syncTabsUI();
+          saveState();
+          renderQuestions();
+        });
+      });
+
+      document.querySelectorAll('.pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          state.activeFilter = pill.dataset.filter;
+          syncFilterUI();
+          saveState();
+          renderQuestions();
+        });
+      });
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    loadState();
+    applyPreferences();
+    bindEvents();
+    syncTabsUI();
+    syncFilterUI();
+    updateTimerUI();
+    if (state.finished) {
+      document.getElementById('pillWrong').style.display = 'inline-block';
+    }
+    renderResultPanel();
+    renderQuestions();
+    renderSidebar();
+  </script>
+</body>
+</html>

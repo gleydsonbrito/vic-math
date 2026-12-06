@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tópico 1.1 (Parte 1) - Leitura e Interpretação | Teoria Completa e Fixação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.35s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-eliminated {
+            opacity: 0.45;
+            text-decoration: line-through;
+            background-color: #f8fafc;
+        }
+        .tab-active {
+            background-color: #4f46e5;
+            color: #ffffff;
+            border-color: #4f46e5;
+        }
+        .tab-inactive {
+            background-color: #ffffff;
+            color: #334155;
+            border-color: #cbd5e1;
+        }
+        .tab-inactive:hover {
+            background-color: #eef2ff;
+            border-color: #818cf8;
+            color: #3730a3;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-24">
+
+    <!-- Header Padrão Dark Slate-900 -->
+    <header class="bg-slate-900 text-white p-6 md:p-8 shadow-xl rounded-b-3xl mb-6 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-44 h-44 bg-indigo-500 rounded-full opacity-30 blur-3xl"></div>
+        <div class="absolute left-1/3 -bottom-12 w-40 h-40 bg-emerald-500 rounded-full opacity-20 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto">
+            <a href="index.html" class="inline-flex items-center text-slate-300 hover:text-white font-semibold transition-colors duration-200 mb-6 text-sm bg-slate-800/80 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg border border-slate-700 w-fit">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Voltar para o Painel Inicial
+            </a>
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Língua Portuguesa • 1.1</span>
+                        <span class="bg-slate-800 text-emerald-400 border border-slate-700 text-xs font-bold px-2.5 py-1 rounded-full">Parte 1 de 2 • Teoria + Fixação</span>
+                    </div>
+                    <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">Leitura e Interpretação de Textos</h1>
+                    <p class="text-slate-400 text-sm md:text-base font-medium mt-1">Revisão Teórica de Alto Nível + 10 Exercícios Padrão Banca (A–E)</p>
+                </div>
+
+                <div class="bg-slate-800/90 backdrop-blur border border-slate-700 px-4 py-3 rounded-2xl flex items-center gap-4 shadow-inner w-full md:w-auto justify-between md:justify-end">
+                    <div class="text-left md:text-right">
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Foco das Bancas</p>
+                        <p class="text-lg font-black text-indigo-400">CAp/UPE &amp; IFPE</p>
+                    </div>
+                    <div class="h-9 w-px bg-slate-700"></div>
+                    <div class="text-right">
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Respondidas</p>
+                        <p class="text-lg font-black text-emerald-400"><span id="header-progress">0</span>/10</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Navegação Rápida Sticky -->
+    <nav class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm mb-8">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 overflow-x-auto">
+            <div class="flex items-center gap-2 text-xs md:text-sm font-semibold whitespace-nowrap">
+                <a href="#teoria" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">1. Pilares Teóricos</a>
+                <a href="#pegadinhas" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 transition">2. Pegadinhas &amp; Método</a>
+                <a href="#exercicios" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">3. Fixação (10 Questões)</a>
+                <a href="#diagnostico" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">4. Diagnóstico</a>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 min-w-[140px]">
+                <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                    <div id="top-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <span id="top-progress-pct" class="text-xs font-bold text-slate-600">0%</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 space-y-10">
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 1: REVISÃO TEÓRICA COMPLETA                     -->
+        <!-- ===================================================== -->
+        <section id="teoria" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Bloco Teórico Estruturado</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">Os 6 Pilares da Leitura para Provas de Seleção</h2>
+                </div>
+                <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full w-fit">Clique nas abas para revisar cada pilar</span>
+            </div>
+
+            <!-- Navegação por Abas dos Pilares -->
+            <div class="flex flex-wrap gap-2 mb-6" role="tablist">
+                <button type="button" onclick="switchTab(1)" id="tab-btn-1" class="tab-active px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">1. Compreensão vs. Interpretação</button>
+                <button type="button" onclick="switchTab(2)" id="tab-btn-2" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">2. Tema, Tese e Argumentos</button>
+                <button type="button" onclick="switchTab(3)" id="tab-btn-3" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">3. Pressupostos e Subentendidos</button>
+                <button type="button" onclick="switchTab(4)" id="tab-btn-4" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">4. Fato vs. Opinião</button>
+                <button type="button" onclick="switchTab(5)" id="tab-btn-5" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">5. Linguagem Mista (Charges)</button>
+                <button type="button" onclick="switchTab(6)" id="tab-btn-6" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">6. Conotação e Intertextualidade</button>
+            </div>
+
+            <!-- Conteúdo das Abas -->
+            <!-- ABA 1 -->
+            <div id="tab-panel-1" class="tab-panel fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    Nas provas do <strong>IFPE</strong> e do <strong>CAp/UPE</strong>, o primeiro passo para não cair em armadilhas é identificar se o enunciado cobra <strong>compreensão</strong> (o que está escrito) ou <strong>interpretação</strong> (o que se conclui a partir das pistas do texto).
+                </p>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-3.5 font-bold">Dimensão</th>
+                                <th class="p-3.5 font-bold">O que avalia</th>
+                                <th class="p-3.5 font-bold">Comandos clássicos da banca</th>
+                                <th class="p-3.5 font-bold">Onde está a resposta</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-3.5 font-bold text-indigo-700">Compreensão (Explícito)</td>
+                                <td class="p-3.5 text-slate-700">Decodificação fiel dos dados, fatos e ideias ditas diretamente.</td>
+                                <td class="p-3.5 text-slate-600 italic">"Segundo o texto...", "O autor afirma que...", "De acordo com o 2º parágrafo...", "É correto afirmar segundo o texto..."</td>
+                                <td class="p-3.5 text-slate-700">Na superfície do texto (geralmente reescrita com sinônimos = paráfrase).</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3.5 font-bold text-emerald-700">Interpretação (Implícito)</td>
+                                <td class="p-3.5 text-slate-700">Capacidade de fazer <strong>inferências</strong> lógicas nas entrelinhas.</td>
+                                <td class="p-3.5 text-slate-600 italic">"Infere-se que...", "Depreende-se do texto...", "O texto permite concluir...", "Subentende-se..."</td>
+                                <td class="p-3.5 text-slate-700">Além da linha literal, mas <strong>sempre sustentada por pistas concretas</strong> do texto.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-xl text-sm text-indigo-950">
+                    <strong>Regra de Ouro:</strong> Interpretar <strong>não</strong> é "chutar o que eu acho". Se uma afirmação é verdadeira na vida real, mas não tem base no texto lido, ela é <strong>extrapolação</strong> e está errada na prova.
+                </div>
+            </div>
+
+            <!-- ABA 2 -->
+            <div id="tab-panel-2" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    Todo texto argumentativo ou expositivo se organiza em camadas. Confundir o <strong>assunto geral</strong> com o <strong>ponto de vista defendido</strong> é um dos erros mais explorados pelas bancas.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-extrabold uppercase text-slate-500">Camada 1</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">Tema (Assunto)</h3>
+                        <p class="text-sm text-slate-600 mb-3">É o recorte amplo sobre o qual o texto fala. Geralmente é uma frase nominal (sem verbo principal).</p>
+                        <div class="text-xs bg-white p-2.5 rounded-lg border border-slate-200 font-medium text-slate-700">
+                            Ex.: <em>"O uso de inteligência artificial nas escolas."</em>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-indigo-50 border border-indigo-200">
+                        <span class="text-xs font-extrabold uppercase text-indigo-600">Camada 2</span>
+                        <h3 class="text-lg font-bold text-indigo-950 mt-1 mb-2">Tese (Ideia Central)</h3>
+                        <p class="text-sm text-indigo-900/80 mb-3">É a posição específica que o autor defende sobre o tema. Contém verbo e expressa um juízo claro.</p>
+                        <div class="text-xs bg-white p-2.5 rounded-lg border border-indigo-200 font-medium text-indigo-950">
+                            Ex.: <em>"A IA pode potencializar o aprendizado desde que usada com orientação pedagógica."</em>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <span class="text-xs font-extrabold uppercase text-emerald-700">Camada 3</span>
+                        <h3 class="text-lg font-bold text-emerald-950 mt-1 mb-2">Argumentos (Provas)</h3>
+                        <p class="text-sm text-emerald-900/80 mb-3">São os dados, exemplos, comparações ou falas de especialistas usados para provar a tese.</p>
+                        <div class="text-xs bg-white p-2.5 rounded-lg border border-emerald-200 font-medium text-emerald-950">
+                            Ex.: <em>"Pesquisa da universidade X mostrou ganho de 22% na revisão de textos."</em>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-slate-100 p-4 rounded-xl text-sm">
+                    <strong class="text-amber-400">Dica da Banca:</strong> Para achar a tese rapidamente, faça duas perguntas ao terminar de ler: <em>"Sobre o que o texto fala?"</em> (Tema) e <em>"O que o autor quer me convencer sobre isso?"</em> (Tese).
+                </div>
+            </div>
+
+            <!-- ABA 3 -->
+            <div id="tab-panel-3" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    Os implícitos dividem-se em dois tipos muito cobrados: os <strong>pressupostos</strong> (presos às palavras) e os <strong>subentendidos</strong> (presos à situação/intenção).
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-indigo-50 border border-indigo-200">
+                        <h3 class="font-bold text-indigo-950 text-lg mb-2">Pressuposto (Lógico e Indiscutível)</h3>
+                        <p class="text-sm text-slate-700 mb-3">Decorre diretamente de uma palavra ou expressão usada na frase (<strong>marcador de pressuposição</strong>). O falante não pode negá-lo sem se contradizer.</p>
+                        <p class="text-xs bg-white p-3 rounded-lg border border-indigo-200 text-slate-800">
+                            <em>"Pedro <strong>deixou de</strong> chegar atrasado."</em><br>
+                            &rarr; Pressuposto obrigatório: Pedro chegava atrasado antes.
+                        </p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-purple-50 border border-purple-200">
+                        <h3 class="font-bold text-purple-950 text-lg mb-2">Subentendido (Contextual / Insinuação)</h3>
+                        <p class="text-sm text-slate-700 mb-3">Depende do contexto, do tom de voz, da ironia ou da situação social. Fica por conta do ouvinte perceber; o falante pode até dizer "eu não disse isso!".</p>
+                        <p class="text-xs bg-white p-3 rounded-lg border border-purple-200 text-slate-800">
+                            <em>"Você está com um casaco tão bonito... Pena que faz 34°C hoje."</em><br>
+                            &rarr; Subentendido: A roupa está inadequada para o calor.
+                        </p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-900 text-sm uppercase tracking-wider mb-2">Tabela de Marcadores Linguísticos de Pressuposição</h4>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left text-xs md:text-sm">
+                            <thead class="bg-slate-100 text-slate-700">
+                                <tr>
+                                    <th class="p-3 font-bold">Marcador</th>
+                                    <th class="p-3 font-bold">Exemplo na Frase</th>
+                                    <th class="p-3 font-bold">Pressuposto Gerado</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr>
+                                    <td class="p-3 font-bold text-indigo-700">Verbos de mudança (parar, voltar a, tornar-se)</td>
+                                    <td class="p-3">"A loja <strong>voltou a</strong> abrir aos domingos."</td>
+                                    <td class="p-3">A loja já abria aos domingos antes e havia fechado nesse dia.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-indigo-700">Advérbios (ainda, já, finalmente, apenas)</td>
+                                    <td class="p-3">"Ela <strong>ainda</strong> mora no Recife."</td>
+                                    <td class="p-3">Ela já morava no Recife anteriormente e continua lá.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-indigo-700">Conectivos concessivos (embora, apesar de)</td>
+                                    <td class="p-3">"<strong>Apesar de</strong> jovem, dirigiu a equipe."</td>
+                                    <td class="p-3">Espera-se normalmente que pessoas jovens não dirijam equipes.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-indigo-700">Adjetivos e pronomes (outro, novo, ex-)</td>
+                                    <td class="p-3">"Comprei um <strong>novo</strong> caderno."</td>
+                                    <td class="p-3">Eu já possuía pelo menos um caderno antes.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 4 -->
+            <div id="tab-panel-4" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    Distinguir um <strong>fato</strong> (acontecimento objetivo e comprovável) de uma <strong>opinião</strong> (avaliação subjetiva) é competência obrigatória no 9º ano e recorrente no IFPE e no CAp/UPE.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-sky-50 border border-sky-200">
+                        <h3 class="font-bold text-sky-950 text-lg mb-2">Fato (Objetivo)</h3>
+                        <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+                            <li>Pode ser verificado como verdadeiro ou falso na realidade.</li>
+                            <li>Traz datas, números, registros históricos ou ações observáveis.</li>
+                            <li><strong>Exemplo:</strong> <em>"A prova do IFPE teve 30 questões objetivas em 2024."</em></li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-rose-50 border border-rose-200">
+                        <h3 class="font-bold text-rose-950 text-lg mb-2">Opinião (Subjetiva)</h3>
+                        <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+                            <li>Expressa julgamento pessoal, ponto de vista ou preferência.</li>
+                            <li>Usa <strong>modalizadores</strong>: adjetivos avaliativos (<em>absurdo, brilhante, injusto</em>), advérbios (<em>infelizmente, felizmente</em>) e verbos (<em>deveria, precisa</em>).</li>
+                            <li><strong>Exemplo:</strong> <em>"Infelizmente, a prova do ano passado foi excessivamente longa."</em></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl text-sm text-amber-950">
+                    <strong>Atenção ao Discurso Citado:</strong> Em <em>"O pesquisador afirmou que a medida é urgente"</em>, o fato de ele ter falado é verificável, mas o conteúdo <em>"a medida é urgente"</em> é uma <strong>opinião</strong> atribuída ao pesquisador.
+                </div>
+            </div>
+
+            <!-- ABA 5 -->
+            <div id="tab-panel-5" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    <strong>Charges, tirinhas, cartuns e infográficos</strong> combinam palavras (<em>linguagem verbal</em>) e imagens, cores, expressões faciais ou gráficos (<em>linguagem não verbal</em>). O sentido real nasce da <strong>soma ou do choque</strong> entre os dois.
+                </p>
+
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <h4 class="font-bold text-indigo-700 mb-1">Charge</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Crítica política ou social ligada a um fato atual. Quase sempre usa <strong>ironia</strong> ou exagero (caricatura).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <h4 class="font-bold text-indigo-700 mb-1">Tirinha</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Sequência narrativa curta (3 a 4 quadros). O humor geralmente nasce no último quadro por <strong>quebra de expectativa</strong> ou ambiguidade.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <h4 class="font-bold text-indigo-700 mb-1">Infográfico</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Organiza números e comparações visualmente. Exige conferir legendas, percentuais e <strong>o que os números realmente somam</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-slate-100 p-4 rounded-xl text-sm space-y-1">
+                    <p class="font-bold text-emerald-400">Checklist para ler Charges e Tirinhas em 15 segundos:</p>
+                    <p>1. Leia o cenário e os detalhes de fundo (placas, lixo, clima). 2. Observe o rosto e a postura dos personagens. 3. Compare o que está escrito com o que a imagem mostra — se houver contradição, há <strong>ironia</strong>.</p>
+                </div>
+            </div>
+
+            <!-- ABA 6 -->
+            <div id="tab-panel-6" class="tab-panel hidden fade-in space-y-5">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-slate-900 text-lg mb-2">Denotação vs. Conotação</h3>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li><strong>Denotação (D de Dicionário):</strong> Sentido literal, real, objetivo.<br><span class="text-xs text-slate-500">Ex.: "O <strong>muro</strong> de tijolos caiu com a chuva."</span></li>
+                            <li><strong>Conotação (C de Criativo):</strong> Sentido figurado, simbólico, dependente do contexto.<br><span class="text-xs text-slate-500">Ex.: "A falta de diálogo criou um <strong>muro</strong> entre os amigos."</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-indigo-50 border border-indigo-200">
+                        <h3 class="font-bold text-indigo-950 text-lg mb-2">Intertextualidade (Diálogo entre Textos)</h3>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li><strong>Paráfrase:</strong> Reescreve a ideia de outro texto com novas palavras, <strong>mantendo</strong> o sentido original.</li>
+                            <li><strong>Paródia:</strong> Retoma a forma de um texto conhecido, mas <strong>inverte ou subverte</strong> seu sentido para gerar humor ou crítica social.</li>
+                            <li><strong>Alusão / Citação:</strong> Faz referência direta (com aspas) ou indireta a obras, filmes, ditados ou fatos históricos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 2: PEGADINHAS DAS BANCAS + MÉTODO EM 4 PASSOS   -->
+        <!-- ===================================================== -->
+        <section id="pegadinhas" class="grid md:grid-cols-12 gap-6">
+            <!-- 5 Pegadinhas -->
+            <div class="md:col-span-7 bg-amber-50 rounded-3xl border border-amber-200 p-6 shadow-sm">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Radar Anti-Erro</span>
+                <h2 class="text-xl font-extrabold text-amber-950 mt-1 mb-4">As 5 Pegadinhas Favoritas do IFPE e CAp/UPE</h2>
+                <ul class="space-y-3 text-sm text-amber-950">
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>1. Extrapolação:</strong> A alternativa inventa informações que vão além do texto ou traz opiniões de senso comum que o autor não citou.
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>2. Redução:</strong> A alternativa pega um exemplo pequeno de um único parágrafo e o apresenta como se fosse a tese principal.
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>3. Contradição:</strong> A alternativa usa palavras do texto, mas inverte a relação de causa/efeito ou diz o oposto do autor.
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>4. Termos Extremos:</strong> Desconfie imediatamente de <em>"sempre", "nunca", "todos", "nenhum", "apenas", "exclusivamente"</em> quando o texto não for radical.
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>5. Tangenciamento:</strong> A frase até tem relação com o tema geral, mas não responde exatamente ao que o comando da questão pediu.
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Método 4 Passos -->
+            <div class="md:col-span-5 bg-slate-900 text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Estratégia de Prova</span>
+                    <h2 class="text-xl font-extrabold mt-1 mb-5">Método dos 4 Passos</h2>
+
+                    <ol class="space-y-4 text-sm">
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">1</span>
+                            <div>
+                                <p class="font-bold text-white">Leia o comando antes do texto</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Descubra se a questão quer a tese, um pressuposto, uma ironia ou um dado de um parágrafo específico.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">2</span>
+                            <div>
+                                <p class="font-bold text-white">Leia marcando conectivos e opiniões</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Fique atento a <em>mas, porém, embora, portanto, ainda, voltou a</em> — eles guardam a virada lógica do texto.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">3</span>
+                            <div>
+                                <p class="font-bold text-white">Elimine riscando os erros</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Use o botão <strong>"Riscar"</strong> ao lado das alternativas abaixo para descartar extrapolações e termos extremos.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-xs">4</span>
+                            <div>
+                                <p class="font-bold text-white">Comprove na linha do texto</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Ficou em dúvida entre duas? A correta é sempre a que tem evidência direta no texto base.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400">
+                    Pronto para testar na prática? As 10 questões abaixo cobrem todos os 6 pilares com gabarito comentado item por item.
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 3: 10 EXERCÍCIOS DE FIXAÇÃO (PADRÃO A-E)        -->
+        <!-- ===================================================== -->
+        <section id="exercicios" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Treino Orientado • Padrão Oficial (A–E)</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">10 Exercícios de Fixação</h2>
+                    <p class="text-sm text-slate-600 mt-1">Você pode conferir questão por questão ou responder todas e gerar seu diagnóstico final por habilidade.</p>
+                </div>
+                <button type="button" onclick="resetQuiz()" class="text-xs font-bold text-slate-600 hover:text-indigo-700 bg-white border border-slate-300 hover:border-indigo-400 px-3.5 py-2 rounded-xl transition w-fit">
+                    Limpar e Refazer
+                </button>
+            </div>
+
+            <!-- Container dinâmico das questões + textos base -->
+            <div id="quiz-container" class="space-y-8"></div>
+
+            <!-- Botão de Correção Final -->
+            <div class="pt-2">
+                <button type="button" id="finish-btn" onclick="gradeAll()" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg transition text-lg flex items-center justify-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Finalizar e Gerar Diagnóstico por Habilidade
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 4: DIAGNÓSTICO DE DESEMPENHO                    -->
+        <!-- ===================================================== -->
+        <section id="diagnostico" class="fade-in bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-xl border border-slate-700">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-6 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Relatório de Fixação • Tópico 1.1</span>
+                    <h3 class="text-2xl md:text-3xl font-extrabold mt-1">Seu Desempenho: <span id="final-score" class="text-indigo-400">0/10</span></h3>
+                    <p id="final-message" class="text-slate-300 text-sm mt-1"></p>
+                </div>
+                <div class="text-right bg-slate-800 px-5 py-3 rounded-2xl border border-slate-700">
+                    <p class="text-xs uppercase text-slate-400 font-bold">Aproveitamento</p>
+                    <p id="final-percent" class="text-3xl font-black text-emerald-400">0%</p>
+                </div>
+            </div>
+
+            <!-- Desempenho por Habilidade -->
+            <div class="mt-6">
+                <h4 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">Mapa de Domínio por Habilidade</h4>
+                <div id="skill-breakdown" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+            <!-- Ações Finais -->
+            <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <button type="button" onclick="resetQuiz()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm transition">
+                    Refazer Exercícios de Fixação
+                </button>
+                <a href="./simulado-1-1-questoes-prova.html" class="w-full sm:w-auto inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 px-7 rounded-xl shadow-lg transition text-sm md:text-base">
+                    Avançar para a Bateria de 40 Questões de Prova &rarr;
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // ============================================================
+        // CONTROLE DAS ABAS TEÓRICAS
+        // ============================================================
+        function switchTab(tabIndex) {
+            for (let i = 1; i <= 6; i++) {
+                const panel = document.getElementById('tab-panel-' + i);
+                const btn = document.getElementById('tab-btn-' + i);
+                if (i === tabIndex) {
+                    panel.classList.remove('hidden');
+                    btn.classList.remove('tab-inactive');
+                    btn.classList.add('tab-active');
+                } else {
+                    panel.classList.add('hidden');
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('tab-inactive');
+                }
+            }
+        }
+
+        // ============================================================
+        // TEXTOS BASE (RICH HTML + CHARGE SVG + INFOGRÁFICO)
+        // ============================================================
+        const TEXT_BLOCKS = {
+            texto1: `
+                <div class="bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">Texto I • Artigo de Opinião (Questões 01 a 03)</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700">Leitura Atenta</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white">A economia da distração e o desafio do foco</h3>
+                    <div class="space-y-3 text-sm md:text-base text-slate-200 leading-relaxed">
+                        <p>Os aparelhos móveis reúnem mensagens, vídeos, jogos e ferramentas de pesquisa em uma mesma tela. Plataformas digitais utilizam sistemas de rolagem infinita e recomendações automatizadas desenhados para reter o olhar pelo maior tempo possível. Levantamentos recentes apontam que jovens checam o celular dezenas de vezes ao dia, frequentemente no meio de atividades escolares.</p>
+                        <p>Esse bombardeio contínuo de estímulos curtos e imediatos favorece a fragmentação da atenção. Quando o cérebro se acostuma a recompensas a cada quinze segundos, tarefas que exigem leitura contínua, raciocínio calmo e concentração prolongada passam a parecer cansativas demais.</p>
+                        <p>Diante desse cenário, é lamentável que tantas famílias ainda tratem o problema apenas com proibições radicais, em vez de construir limites conscientes. A tecnologia também oferece recursos valiosos de aprendizagem e pesquisa. Superar a atenção fragmentada não exige banir as telas, mas educar os jovens para o uso equilibrado, criando rotinas diárias de estudo livre de notificações.</p>
+                    </div>
+                    <p class="text-xs text-slate-400 italic pt-1">Texto didático elaborado no padrão das provas de seleção (IFPE / CAp-UPE).</p>
+                </div>
+            `,
+            texto2: `
+                <div class="bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">Texto II • Charge / Linguagem Mista (Questão 04)</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700">Verbal + Não Verbal</span>
+                    </div>
+                    <!-- Charge Vetorial em SVG -->
+                    <div class="bg-white rounded-xl p-3 md:p-4 overflow-hidden border border-slate-300">
+                        <svg viewBox="0 0 760 340" class="w-full h-auto rounded-lg" role="img" aria-label="Charge mostrando cidadão em rua alagada sob chuva, ao lado de bueiro entupido de lixo, diante de outdoor escrito Cidade do Futuro: 100% Inteligente e Conectada">
+                            <!-- Céu nublado -->
+                            <rect x="0" y="0" width="760" height="225" fill="#cbd5e1"/>
+                            <!-- Nuvens escuras -->
+                            <g fill="#64748b">
+                                <ellipse cx="120" cy="48" rx="85" ry="28"/>
+                                <ellipse cx="210" cy="54" rx="75" ry="24"/>
+                                <ellipse cx="520" cy="42" rx="95" ry="26"/>
+                                <ellipse cx="640" cy="55" rx="80" ry="24"/>
+                            </g>
+                            <!-- Gotas de chuva -->
+                            <g stroke="#475569" stroke-width="2" stroke-linecap="round" opacity="0.65">
+                                <line x1="80" y1="85" x2="72" y2="112"/><line x1="130" y1="95" x2="122" y2="122"/>
+                                <line x1="180" y1="80" x2="172" y2="107"/><line x1="250" y1="90" x2="242" y2="117"/>
+                                <line x1="310" y1="75" x2="302" y2="102"/><line x1="380" y1="92" x2="372" y2="119"/>
+                                <line x1="450" y1="78" x2="442" y2="105"/><line x1="590" y1="88" x2="582" y2="115"/>
+                                <line x1="680" y1="82" x2="672" y2="109"/><line x1="100" y1="145" x2="92" y2="172"/>
+                                <line x1="290" y1="150" x2="282" y2="177"/><line x1="355" y1="145" x2="347" y2="172"/>
+                            </g>
+
+                            <!-- Prédios silhueta ao fundo -->
+                            <rect x="25" y="125" width="60" height="100" fill="#94a3b8"/>
+                            <rect x="95" y="145" width="50" height="80" fill="#94a3b8"/>
+                            <rect x="330" y="135" width="55" height="90" fill="#94a3b8"/>
+
+                            <!-- Outdoor Gigante à Direita -->
+                            <rect x="445" y="195" width="14" height="70" fill="#334155"/>
+                            <rect x="675" y="195" width="14" height="70" fill="#334155"/>
+                            <rect x="415" y="82" width="310" height="122" rx="8" fill="#1e1b4b" stroke="#38bdf8" stroke-width="5"/>
+                            <rect x="427" y="94" width="286" height="98" rx="4" fill="#312e81"/>
+                            <!-- Ícone Wi-Fi no Outdoor -->
+                            <g stroke="#38bdf8" fill="none" stroke-width="2.5" stroke-linecap="round">
+                                <path d="M558 112 Q570 102 582 112"/>
+                                <path d="M563 118 Q570 112 577 118"/>
+                                <circle cx="570" cy="123" r="2" fill="#38bdf8"/>
+                            </g>
+                            <text x="570" y="145" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="900">CIDADE DO FUTURO</text>
+                            <text x="570" y="167" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="13" font-weight="700">100% INTELIGENTE E CONECTADA</text>
+                            <text x="570" y="184" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="10">INOVAÇÃO E MODERNIDADE PARA VOCÊ!</text>
+
+                            <!-- Calçada e Rua Alagada -->
+                            <rect x="0" y="225" width="760" height="35" fill="#64748b"/>
+                            <rect x="0" y="255" width="760" height="85" fill="#0284c7" opacity="0.85"/>
+                            <!-- Ondas na água -->
+                            <g stroke="#bae6fd" stroke-width="2.5" fill="none" stroke-linecap="round">
+                                <path d="M25 282 Q45 275 65 282 T105 282"/>
+                                <path d="M265 298 Q290 291 315 298 T365 298"/>
+                                <path d="M460 285 Q485 278 510 285 T560 285"/>
+                                <path d="M610 315 Q635 308 660 315 T710 315"/>
+                            </g>
+
+                            <!-- Bueiro Entupido com Garrafas/Lixo -->
+                            <rect x="295" y="242" width="68" height="20" rx="3" fill="#1e293b"/>
+                            <line x1="308" y1="242" x2="308" y2="262" stroke="#64748b" stroke-width="3"/>
+                            <line x1="322" y1="242" x2="322" y2="262" stroke="#64748b" stroke-width="3"/>
+                            <line x1="336" y1="242" x2="336" y2="262" stroke="#64748b" stroke-width="3"/>
+                            <line x1="350" y1="242" x2="350" y2="262" stroke="#64748b" stroke-width="3"/>
+                            <!-- Lixo flutuando -->
+                            <rect x="300" y="256" width="22" height="10" rx="4" fill="#ef4444" transform="rotate(-14 311 261)"/>
+                            <rect x="330" y="258" width="24" height="11" rx="4" fill="#eab308" transform="rotate(12 342 263)"/>
+                            <circle cx="322" cy="267" r="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+
+                            <!-- Personagem Cidadão com Água na Canela -->
+                            <!-- Pernas submersas parcialmente -->
+                            <line x1="175" y1="238" x2="172" y2="288" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+                            <line x1="196" y1="238" x2="199" y2="288" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+                            <!-- Tronco -->
+                            <rect x="166" y="185" width="38" height="56" rx="10" fill="#334155"/>
+                            <!-- Cabeça -->
+                            <circle cx="185" cy="166" r="18" fill="#fdba74" stroke="#1e293b" stroke-width="2"/>
+                            <!-- Expressão cansada/frustrada -->
+                            <circle cx="179" cy="163" r="2" fill="#1e293b"/>
+                            <circle cx="192" cy="163" r="2" fill="#1e293b"/>
+                            <path d="M178 175 Q186 169 194 175" stroke="#1e293b" stroke-width="2" fill="none"/>
+                            <!-- Braço segurando guarda-chuva -->
+                            <line x1="198" y1="198" x2="225" y2="180" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+                            <!-- Cabo do guarda-chuva -->
+                            <line x1="225" y1="186" x2="225" y2="122" stroke="#1e293b" stroke-width="3.5"/>
+                            <!-- Guarda-chuva virado/quebrado pelo vento -->
+                            <path d="M182 132 Q225 148 268 124 Q245 112 225 122 Q205 112 182 132 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+
+                            <!-- Balão de Fala do Cidadão -->
+                            <rect x="28" y="88" width="142" height="46" rx="12" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                            <polygon points="150,134 166,152 162,134" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                            <text x="99" y="109" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="11.5" font-weight="700">SÓ FALTOU O</text>
+                            <text x="99" y="124" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="11.5" font-weight="700">BUEIRO "SMART"...</text>
+                        </svg>
+                    </div>
+                </div>
+            `,
+            texto4: `
+                <div class="bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">Texto IV • Crônica (Questões 07 e 08)</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700">Inferência e Conotação</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white">O relógio da ponte</h3>
+                    <div class="space-y-3 text-sm md:text-base text-slate-200 leading-relaxed italic">
+                        <p>Atravessamos a ponte todos os dias blindados pela pressa, com o rio correndo invisível sob os nossos pés. Dentro do ônibus lotado, cada passageiro carrega seu próprio cronômetro aceso na palma da mão: mensagens não lidas, metas atrasadas, a previsão do trânsito que nunca melhora.</p>
+                        <p>Naquela quinta-feira chuvosa, porém, o engarrafamento nos obrigou a parar exatamente no meio da travessia. Houve suspiros impacientes e olhares nervosos para o relógio. Foi quando uma menina, sentada perto da janela com a mochila maior que as costas, encostou o nariz no vidro embaçado e apontou para fora: "Olha, mãe, a garça está esperando a chuva passar!"</p>
+                        <p>Sobre um galho de mangue, uma garça branca permanecia imóvel, inteiramente indiferente às buzinas. Primeiro a mãe sorriu. Depois, quase sem perceber, três ou quatro passageiros cansados baixaram os celulares, olharam pela janela e deixaram escapar um sorriso breve — como se, por alguns segundos, o rio tivesse voltado a existir.</p>
+                    </div>
+                </div>
+            `,
+            texto5: `
+                <div class="bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">Texto V • Diálogo entre Textos (Questão 09)</span>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                            <p class="text-xs font-bold text-amber-400 uppercase mb-2">Texto V-A (Gonçalves Dias, 1843)</p>
+                            <p class="text-sm md:text-base leading-relaxed italic text-slate-100">
+                                "Minha terra tem palmeiras,<br>
+                                Onde canta o Sabiá;<br>
+                                As aves, que aqui gorjeiam,<br>
+                                Não gorjeiam como lá."
+                            </p>
+                        </div>
+                        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                            <p class="text-xs font-bold text-emerald-400 uppercase mb-2">Texto V-B (Adaptação Contemporânea)</p>
+                            <p class="text-sm md:text-base leading-relaxed italic text-slate-100">
+                                "Minha terra <strong>tinha</strong> palmeiras,<br>
+                                Onde <strong>cantava</strong> o Sabiá;<br>
+                                Hoje tem concreto e fumaça,<br>
+                                E o pássaro foi morar lá..."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `,
+            texto6: `
+                <div class="bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">Texto VI • Infográfico de Pesquisa (Questão 10)</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700">Leitura de Dados</span>
+                    </div>
+                    <div class="bg-white text-slate-800 rounded-2xl p-5 md:p-6 space-y-5">
+                        <div class="border-b border-slate-200 pb-3">
+                            <h4 class="text-lg font-extrabold text-slate-900">Hábitos de Leitura de Livros no Ensino Fundamental II</h4>
+                            <p class="text-xs text-slate-500">Levantamento didático • Amostra: 1.200 estudantes entrevistados</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Bloco Frequência -->
+                            <div class="space-y-3">
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Frequência de Leitura (Total: 100%)</p>
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1">
+                                        <span>Leem livros por lazer (pelo menos 1x/semana)</span>
+                                        <span class="text-emerald-700">38%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 rounded-full h-3"><div class="bg-emerald-500 h-3 rounded-full" style="width: 38%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1">
+                                        <span>Leem apenas por obrigação escolar</span>
+                                        <span class="text-amber-700">44%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 rounded-full h-3"><div class="bg-amber-500 h-3 rounded-full" style="width: 44%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1">
+                                        <span>Afirmam não ler livros fora das provas</span>
+                                        <span class="text-rose-700">18%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 rounded-full h-3"><div class="bg-rose-500 h-3 rounded-full" style="width: 18%"></div></div>
+                                </div>
+                            </div>
+
+                            <!-- Bloco Formato -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Formato Preferido (Entre os 38% Leitores Frequentes)</p>
+                                <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                                    <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                        <p class="text-2xl font-black text-indigo-600">62%</p>
+                                        <p class="text-[11px] font-bold text-slate-600 mt-1">Livro Impresso</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                        <p class="text-2xl font-black text-sky-600">28%</p>
+                                        <p class="text-[11px] font-bold text-slate-600 mt-1">Digital / Celular</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                        <p class="text-2xl font-black text-purple-600">10%</p>
+                                        <p class="text-[11px] font-bold text-slate-600 mt-1">Audiolivro</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        // ============================================================
+        // BANCO DAS 10 QUESTÕES DE FIXAÇÃO (GABARITO BALANCEADO: 2A 2B 2C 2D 2E)
+        // ============================================================
+        const QUESTIONS = [
+            {
+                id: 1,
+                beforeText: 'texto1',
+                skill: 'Tema vs. Tese',
+                level: 'Essencial',
+                prompt: 'Qual alternativa expressa com precisão a <strong>tese central</strong> defendida pelo autor do Texto I?',
+                options: {
+                    A: 'O uso de smartphones deve ser banido definitivamente da rotina de crianças e adolescentes.',
+                    B: 'Os aplicativos de vídeos curtos são os únicos responsáveis pela queda do rendimento escolar.',
+                    C: 'A superação da atenção fragmentada exige educação para o uso equilibrado da tecnologia, e não sua simples proibição.',
+                    D: 'A evolução tecnológica trouxe exclusivamente prejuízos cognitivos à juventude contemporânea.',
+                    E: 'O impacto das redes sociais e dos celulares na rotina dos adolescentes.'
+                },
+                answer: 'C',
+                explanation: `
+                    <p class="mb-2"><strong>Por que a C está correta:</strong> Ela sintetiza o posicionamento central defendido no 3º parágrafo ("não exige banir as telas, mas educar os jovens para o uso equilibrado").</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                        <li><strong>Erro da A (Contradição):</strong> O autor critica justamente as "proibições radicais".</li>
+                        <li><strong>Erro da B (Termo Extremo + Extrapolação):</strong> O texto não usa "únicos" nem cita queda de notas.</li>
+                        <li><strong>Erro da D (Termo Extremo + Contradição):</strong> O texto afirma que a tecnologia oferece "recursos valiosos de aprendizagem".</li>
+                        <li><strong>Erro da E (Confusão Tema vs. Tese):</strong> É apenas o <em>tema</em> (assunto geral sem verbo), não o ponto de vista defendido.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 2,
+                skill: 'Compreensão & Pegadinhas',
+                level: 'Essencial',
+                prompt: 'Com base estritamente no Texto I, assinale a alternativa que apresenta uma informação <strong>fiel ao texto</strong>, sem extrapolação, redução ou contradição.',
+                options: {
+                    A: 'A exposição constante a estímulos rápidos contribui para a fragmentação do foco, tornando mais difíceis atividades que pedem concentração prolongada.',
+                    B: 'Apenas estudantes do ensino fundamental sofrem com a distração causada pelas notificações de celulares.',
+                    C: 'O autor defende que as famílias confisquem os celulares dos jovens durante todo o ano letivo.',
+                    D: 'Todos os jovens que acessam redes sociais diariamente desenvolvem transtornos graves de ansiedade.',
+                    E: 'As ferramentas digitais são incapazes de colaborar com processos de pesquisa e aprendizagem.'
+                },
+                answer: 'A',
+                explanation: `
+                    <p class="mb-2"><strong>Por que a A está correta:</strong> É uma paráfrase fiel do 2º parágrafo (recompensas a cada 15 segundos dificultam leitura contínua e raciocínio calmo).</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                        <li><strong>Erro da B (Termo Extremo + Extrapolação):</strong> O texto fala em "jovens", nunca restringe a "apenas ensino fundamental".</li>
+                        <li><strong>Erro da C (Contradição):</strong> Contraria o 3º parágrafo, que rejeita proibições radicais.</li>
+                        <li><strong>Erro da D (Extrapolação + Termo Extremo):</strong> "Todos" e "transtornos de ansiedade" não aparecem no texto.</li>
+                        <li><strong>Erro da E (Contradição):</strong> O texto destaca que a tecnologia oferece recursos valiosos de pesquisa.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 3,
+                skill: 'Fato vs. Opinião',
+                level: 'Intermediário',
+                prompt: 'Em artigos de opinião, fatos comprováveis sustentam o ponto de vista do autor. Assinale o trecho do Texto I em que predomina uma <strong>opinião marcada por juízo de valor (modalizador)</strong>.',
+                options: {
+                    A: '"Os aparelhos móveis reúnem mensagens, vídeos, jogos e ferramentas de pesquisa em uma mesma tela."',
+                    B: '"Plataformas digitais utilizam sistemas de rolagem infinita e recomendações automatizadas..."',
+                    C: '"Levantamentos recentes apontam que jovens checam o celular dezenas de vezes ao dia..."',
+                    D: '"...criando rotinas diárias de estudo livre de notificações." (considerado isoladamente como descrição de hábito)',
+                    E: '"Diante desse cenário, é lamentável que tantas famílias ainda tratem o problema apenas com proibições radicais, em vez de construir limites conscientes."'
+                },
+                answer: 'E',
+                explanation: `
+                    <p class="mb-2"><strong>Por que a E está correta:</strong> A expressão <strong>"é lamentável"</strong> é um modalizador avaliativo clássico que expressa julgamento subjetivo do autor, acompanhado da crítica às "proibições radicais".</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                        <li><strong>Erro das letras A, B e C:</strong> Descrevem fatos observáveis, recursos técnicos das plataformas e dados de levantamentos.</li>
+                        <li><strong>Erro da D:</strong> Apresenta apenas um fragmento de ação/rotina, sem o marcador explícito de juízo de valor presente na alternativa E.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 4,
+                beforeText: 'texto2',
+                skill: 'Linguagem Mista & Ironia',
+                level: 'Intermediário',
+                prompt: 'A charge (Texto II) articula linguagem verbal e não verbal para construir uma crítica social. O efeito de <strong>ironia</strong> resulta principalmente do contraste entre:',
+                options: {
+                    A: 'A escolha de um guarda-chuva colorido e a imprudência do cidadão ao sair de casa durante uma tempestade.',
+                    B: 'A eficiência tecnológica dos bueiros modernos e o excesso de prédios altos na paisagem ao fundo.',
+                    C: 'O tamanho exagerado das letras do outdoor e a postura tranquila do pedestre diante da chuva.',
+                    D: 'A propaganda oficial de modernidade tecnológica ("Cidade do Futuro") e a precariedade real da drenagem e infraestrutura urbana.',
+                    E: 'A ausência de conectividade na rua alagada e o pedido literal do cidadão para comprar um celular novo.'
+                },
+                answer: 'D',
+                explanation: `
+                    <p class="mb-2"><strong>Por que a D está correta:</strong> O choque entre o outdoor luminoso ("100% inteligente e conectada") e a realidade degradada (rua alagada, bueiro entupido de lixo e cidadão ilhado) cria a ironia reforçada pela fala <em>"Só faltou o bueiro 'smart'..."</em>.</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                        <li><strong>Erro da A (Tangenciamento):</strong> Desvia o foco da crítica estrutural para culpar o pedestre.</li>
+                        <li><strong>Erro da B (Contradição):</strong> O bueiro está entupido e ineficiente, não moderno.</li>
+                        <li><strong>Erro da C (Contradição):</strong> A expressão do personagem é de frustração/cansaço, não de tranquilidade.</li>
+                        <li><strong>Erro da E (Leitura Literal):</strong> Ele não pede um celular; ironiza o uso da palavra "smart" (inteligente).</li>
+                    </ul>
+                `
+            },
+            {
+                id: 5,
+                skill: 'Pressupostos',
+                level: 'Essencial',
+                prompt: 'Leia a frase a seguir, retirada de uma notícia esportiva:<br><span class="block my-2 p-3 bg-slate-100 rounded-lg border-l-4 border-indigo-500 italic text-slate-800">"Apesar das lesões no início da temporada, a atleta <strong>voltou a</strong> liderar o ranking nacional."</span>Considerando os marcadores linguísticos de pressuposição, qual informação está <strong>obrigatoriamente pressuposta</strong>?',
+                options: {
+                    A: 'A atleta jamais sofrerá novas lesões físicas até o encerramento de sua carreira.',
+                    B: 'A atleta já havia liderado o ranking nacional anteriormente e, em algum momento, perdeu essa posição.',
+                    C: 'A atleta ocupa o primeiro lugar do ranking nacional de forma ininterrupta desde sua estreia.',
+                    D: 'As lesões ocorreram por falta de preparo médico adequado da equipe técnica.',
+                    E: 'Nenhuma outra competidora conseguiu pontuar durante o início da temporada.'
+                },
+                answer: 'B',
+                explanation: `
+                    <p class="mb-2"><strong>Por que a B está correta:</strong> A locução verbal <strong>"voltou a"</strong> é um marcador de pressuposição indiscutível: só se pode <em>voltar a</em> fazer algo que já se fazia antes e se deixou de fazer por um período.</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                        <li><strong>Erro das letras A, D e E (Extrapolação):</strong> Inventam fatos sobre o futuro, culpa médica e outras competidoras.</li>
+                        <li><strong>Erro da C (Contradição):</strong> Se fosse "ininterrupta", o texto usaria <em>"continuou a liderar"</em>, e não <em>"voltou a liderar"</em>.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 6,
+                skill: 'Subentendidos',
+                level: 'Essencial',
+                prompt: 'Em uma reunião de trabalho em grupo na escola, um estudante chega 40 minutos atrasado e sem o material que ficou responsável por trazer. Uma colega olha para o relógio e comenta:<br><span class="block my-2 p-3 bg-slate-100 rounded-lg border-l-4 border-purple-500 italic text-slate-800">"Nossa, que bom que você trouxe toda essa disposição para nos ajudar hoje!"</span>Considerando o contexto comunicativo, o <strong>subentendido</strong> dessa fala é:',
+                options: {
+                    A: 'Agradecer sinceramente a pontualidade e o esforço do colega na preparação da tarefa.',
+                    B: 'Consultar o colega para saber se o relógio da sala estava atrasado.',
+                    C: 'Solicitar que o professor adie a apresentação do grupo para a semana seguinte.',
+                    D: 'Repreender, por meio da ironia, o atraso e a falta de comprometimento do colega com o grupo.',
+                    E: 'Elogiar a pesquisa digital que o estudante já havia enviado com antecedência.'
+                },
+                answer: 'D',
+                explanation: `
+                    <p class="mb-2"><strong>Por que a D está correta:</strong> O contexto (40 min de atraso + sem material + olhar para o relógio) revela que o elogio aparente é irônico, deixando subentendida a crítica à falta de compromisso.</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                        <li><strong>Erro da A (Leitura Literal):</strong> Ignora completamente a ironia construída pela situação.</li>
+                        <li><strong>Erro das letras B, C e E (Extrapolação / Contradição):</strong> Não há base contextual para essas interpretações.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 7,
+                beforeText: 'texto4',
+                skill: 'Inferência (Entrelinhas)',
+                level: 'Intermediário',
+                prompt: 'A partir do desfecho da crônica "O relógio da ponte" (Texto IV), <strong>infere-se</strong> que:',
+                options: {
+                    A: 'A pressa cotidiana costuma anestesiar a atenção dos adultos, mas o olhar curioso da criança os reconectou momentaneamente à beleza ao redor.',
+                    B: 'O engarrafamento daquela quinta-feira foi causado pela presença de aves silvestres sobre a pista da ponte.',
+                    C: 'Os passageiros ficaram irritados com o comentário da menina porque ela atrapalhou a leitura de suas mensagens.',
+                    D: 'A mãe da menina decidiu descer do ônibus antes do destino para observar o mangue de perto.',
+                    E: 'Os moradores da cidade nunca haviam visto um rio ou uma garça antes daquele dia chuvoso.'
+                },
+                answer: 'A',
+                explanation: `
+                    <p class="mb-2"><strong>Por que a A está correta:</strong> É uma inferência fiel às pistas do texto: os adultos estavam presos aos celulares ("cronômetro aceso") e, após a fala da menina, sorriram como se "o rio tivesse voltado a existir".</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                        <li><strong>Erro da B (Falsa Causa):</strong> A garça estava num galho de mangue, não na pista.</li>
+                        <li><strong>Erro da C (Contradição):</strong> Os passageiros sorriram, não ficaram irritados com a menina.</li>
+                        <li><strong>Erro da D (Extrapolação):</strong> Nada indica que a mãe desceu do ônibus.</li>
+                        <li><strong>Erro da E (Termo Extremo + Contradição):</strong> Eles atravessam a ponte "todos os dias"; apenas deixaram de reparar no rio.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 8,
+                skill: 'Conotação & Sentido Figurado',
+                level: 'Intermediário',
+                prompt: 'No primeiro parágrafo do Texto IV, as expressões <strong>"blindados pela pressa"</strong> e <strong>"rio correndo invisível"</strong> foram usadas em sentido <strong>conotativo</strong> para sugerir que:',
+                options: {
+                    A: 'Os ônibus que cruzam a ponte possuem janelas blindadas que bloqueiam a visão externa.',
+                    B: 'As águas do rio desapareceram por completo devido à poluição e ao assoreamento.',
+                    C: 'A chuva forte formou uma neblina densa que impedia fisicamente enxergar o rio da ponte.',
+                    D: 'Os passageiros viajavam de olhos fechados para descansar após o expediente.',
+                    E: 'A urgência diária cria uma barreira de distração que torna as pessoas alheias à paisagem que passam todos os dias.'
+                },
+                answer: 'E',
+                explanation: `
+                    <p class="mb-2"><strong>Por que a E está correta:</strong> "Blindados" sugere proteção/isolamento emocional pela correria, e "invisível" significa que o rio deixa de ser notado, embora esteja fisicamente ali o tempo todo.</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                        <li><strong>Erro das letras A, B, C e D (Leitura Denotativa / Extrapolação):</strong> Todas tentam ler as metáforas ao pé da letra ou inventam explicações físicas ausentes do texto.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 9,
+                beforeText: 'texto5',
+                skill: 'Intertextualidade',
+                level: 'Avançado',
+                prompt: 'Comparando os Textos V-A e V-B, nota-se um claro diálogo intertextual. Sobre o recurso empregado no Texto V-B e seu efeito de sentido, é correto afirmar que ele constitui uma:',
+                options: {
+                    A: 'Paráfrase fiel, pois reproduz com outras palavras a mesma exaltação romântica à natureza preservada.',
+                    B: 'Citação direta, uma vez que mantém intactos todos os versos e tempos verbais de Gonçalves Dias.',
+                    C: 'Paródia crítica, pois subverte a estrutura e altera os verbos para o passado ("tinha", "cantava") para denunciar a degradação ambiental.',
+                    D: 'Resenha biográfica, criada para explicar os motivos pelos quais Gonçalves Dias viveu fora do Brasil.',
+                    E: 'Descrição científica sobre o comportamento migratório dos sabiás nas grandes metrópoles.'
+                },
+                answer: 'C',
+                explanation: `
+                    <p class="mb-2"><strong>Por que a C está correta:</strong> Ao trocar <em>"tem / canta"</em> (presente) por <em>"tinha / cantava"</em> (passado) e introduzir <em>"concreto e fumaça"</em>, o Texto V-B inverte o sentido original para fazer uma crítica ecológica — definição exata de <strong>paródia</strong>.</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                        <li><strong>Erro da A:</strong> Paráfrase preserva o sentido original; aqui o sentido foi invertido (exaltação &rarr; denúncia).</li>
+                        <li><strong>Erro da B (Contradição):</strong> Os versos e tempos verbais foram claramente modificados.</li>
+                        <li><strong>Erro das letras D e E (Tangenciamento):</strong> Confundem gênero poético/paródico com biografia ou texto científico.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 10,
+                beforeText: 'texto6',
+                skill: 'Leitura de Dados & Infográfico',
+                level: 'Avançado',
+                prompt: 'Analisando cuidadosamente os dados apresentados no infográfico (Texto VI), assinale a <strong>única alternativa verdadeira e sustentada pelos números</strong>.',
+                options: {
+                    A: 'A maioria absoluta dos estudantes entrevistados lê livros por lazer pelo menos uma vez por semana.',
+                    B: 'Mais de 60% dos estudantes pesquisados não mantêm o hábito semanal de ler livros por lazer.',
+                    C: 'Os audiolivros vão ultrapassar os livros impressos em popularidade nos próximos cinco anos.',
+                    D: 'Todos os alunos que preferem livros impressos obtêm notas mais altas em Língua Portuguesa.',
+                    E: 'Nenhum estudante entrevistado utiliza dispositivos digitais ou celulares para realizar leituras.'
+                },
+                answer: 'B',
+                explanation: `
+                    <p class="mb-2"><strong>Por que a B está correta:</strong> Somando os que leem <em>apenas por obrigação escolar</em> (<strong>44%</strong>) com os que <em>não leem fora das provas</em> (<strong>18%</strong>), temos exatamente <strong>62%</strong> — ou seja, mais de 60% não têm o hábito semanal de leitura por lazer.</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                        <li><strong>Erro da A (Erro de Leitura):</strong> 38% não é maioria (maioria exige mais de 50%).</li>
+                        <li><strong>Erro da C (Extrapolação):</strong> O gráfico mostra uma foto atual (10% audiolivro), sem fazer previsões futuras.</li>
+                        <li><strong>Erro da D (Extrapolação + Termo Extremo):</strong> O gráfico não traz dados sobre notas escolares.</li>
+                        <li><strong>Erro da E (Contradição + Termo Extremo):</strong> 28% dos leitores frequentes preferem o formato Digital/Celular.</li>
+                    </ul>
+                `
+            }
+        ];
+
+        // Estado das eliminações e correções individuais
+        const eliminatedState = {};
+
+        // ============================================================
+        // RENDERIZAÇÃO DAS QUESTÕES
+        // ============================================================
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            QUESTIONS.forEach((q) => {
+                if (q.beforeText && TEXT_BLOCKS[q.beforeText]) {
+                    const textWrapper = document.createElement('div');
+                    textWrapper.innerHTML = TEXT_BLOCKS[q.beforeText];
+                    container.appendChild(textWrapper.firstElementChild);
+                }
+
+                const levelColor =
+                    q.level === 'Essencial' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                    q.level === 'Intermediário' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
+                    'bg-purple-50 text-purple-700 border-purple-200';
+
+                const card = document.createElement('article');
+                card.id = `question-card-${q.id}`;
+                card.className = 'bg-white p-5 md:p-7 rounded-2xl shadow-sm border border-slate-200 transition-colors duration-300';
+
+                let optionsHtml = '';
+                ['A', 'B', 'C', 'D', 'E'].forEach((letter) => {
+                    optionsHtml += `
+                        <div id="opt-row-${q.id}-${letter}" class="flex items-stretch gap-2">
+                            <label id="opt-label-${q.id}-${letter}" class="flex-1 flex items-start p-3.5 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="q${q.id}" value="${letter}" onchange="updateProgress()" class="mt-1 mr-3 text-indigo-600 focus:ring-indigo-500">
+                                <span class="text-sm md:text-base text-slate-700 leading-snug"><strong class="text-slate-900 mr-1">${letter})</strong> ${q.options[letter]}</span>
+                            </label>
+                            <button type="button" onclick="toggleEliminate(${q.id}, '${letter}')" title="Riscar alternativa eliminada" class="px-2.5 rounded-xl border border-slate-200 text-slate-400 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50 transition text-xs font-bold flex items-center justify-center" aria-label="Riscar alternativa ${letter}">
+                                ✂
+                            </button>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-slate-900 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">Questão ${String(q.id).padStart(2, '0')}</span>
+                            <span class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-lg">${q.skill}</span>
+                        </div>
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${levelColor}">${q.level}</span>
+                    </div>
+
+                    <p class="font-semibold text-slate-800 text-base md:text-lg mb-4 leading-relaxed">${q.prompt}</p>
+
+                    <div class="space-y-2.5">
+                        ${optionsHtml}
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <span class="text-[11px] text-slate-400">Dica: clique em ✂ para riscar alternativas que você já eliminou.</span>
+                        <button type="button" onclick="checkSingle(${q.id})" class="text-xs font-bold text-indigo-700 hover:text-white bg-indigo-50 hover:bg-indigo-600 border border-indigo-200 px-3.5 py-1.5 rounded-lg transition">
+                            Conferir esta questão
+                        </button>
+                    </div>
+
+                    <div id="feedback-${q.id}" class="hidden fade-in mt-4 p-4 rounded-xl border text-sm"></div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // ============================================================
+        // RISCAR ALTERNATIVA (TÉCNICA DE ELIMINAÇÃO)
+        // ============================================================
+        function toggleEliminate(qId, letter) {
+            const key = `${qId}-${letter}`;
+            const label = document.getElementById(`opt-label-${qId}-${letter}`);
+            eliminatedState[key] = !eliminatedState[key];
+            if (eliminatedState[key]) {
+                label.classList.add('option-eliminated');
+            } else {
+                label.classList.remove('option-eliminated');
+            }
+        }
+
+        // ============================================================
+        // BARRA DE PROGRESSO EM TEMPO REAL
+        // ============================================================
+        function updateProgress() {
+            let count = 0;
+            QUESTIONS.forEach((q) => {
+                if (document.querySelector(`input[name="q${q.id}"]:checked`)) count++;
+            });
+            const pct = Math.round((count / QUESTIONS.length) * 100);
+            document.getElementById('header-progress').textContent = count;
+            document.getElementById('top-progress-bar').style.width = pct + '%';
+            document.getElementById('top-progress-pct').textContent = pct + '%';
+        }
+
+        // ============================================================
+        // CONFERIR QUESTÃO INDIVIDUAL
+        // ============================================================
+        function checkSingle(qId, silentAlert = false) {
+            const q = QUESTIONS.find(item => item.id === qId);
+            const selected = document.querySelector(`input[name="q${qId}"]:checked`);
+            const card = document.getElementById(`question-card-${qId}`);
+            const feedback = document.getElementById(`feedback-${qId}`);
+
+            if (!selected) {
+                if (!silentAlert) alert(`Selecione uma alternativa na Questão ${String(qId).padStart(2, '0')} antes de conferir.`);
+                return null;
+            }
+
+            // Limpa destaques anteriores nas opções
+            ['A', 'B', 'C', 'D', 'E'].forEach(l => {
+                const lbl = document.getElementById(`opt-label-${qId}-${l}`);
+                lbl.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50', 'ring-2', 'ring-emerald-200');
+            });
+
+            const isCorrect = selected.value === q.answer;
+            const correctLbl = document.getElementById(`opt-label-${qId}-${q.answer}`);
+            correctLbl.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+
+            card.classList.remove('border-slate-200', 'border-emerald-400', 'border-rose-400');
+
+            if (isCorrect) {
+                card.classList.add('border-emerald-400');
+                feedback.className = 'fade-in mt-4 p-4 rounded-xl border border-emerald-300 bg-emerald-50/70 text-sm text-slate-800';
+                feedback.innerHTML = `
+                    <div class="flex items-center gap-2 font-extrabold text-emerald-800 mb-2">
+                        <span>✔ Acertou! Gabarito oficial: Letra ${q.answer}</span>
+                    </div>
+                    ${q.explanation}
+                `;
+            } else {
+                const wrongLbl = document.getElementById(`opt-label-${qId}-${selected.value}`);
+                wrongLbl.classList.add('border-rose-400', 'bg-rose-50');
+                card.classList.add('border-rose-400');
+                feedback.className = 'fade-in mt-4 p-4 rounded-xl border border-rose-300 bg-rose-50/70 text-sm text-slate-800';
+                feedback.innerHTML = `
+                    <div class="flex items-center gap-2 font-extrabold text-rose-800 mb-2">
+                        <span>✘ Você marcou ${selected.value}. Gabarito oficial: Letra ${q.answer}</span>
+                    </div>
+                    ${q.explanation}
+                `;
+            }
+
+            return isCorrect;
+        }
+
+        // ============================================================
+        // CORRIGIR TUDO E GERAR DIAGNÓSTICO POR HABILIDADE
+        // ============================================================
+        function gradeAll() {
+            let unanswered = [];
+            QUESTIONS.forEach(q => {
+                if (!document.querySelector(`input[name="q${q.id}"]:checked`)) {
+                    unanswered.push(String(q.id).padStart(2, '0'));
+                }
+            });
+
+            if (unanswered.length > 0) {
+                alert(`Responda todas as 10 questões antes de gerar o diagnóstico final. Faltam: ${unanswered.join(', ')}.`);
+                return;
+            }
+
+            let score = 0;
+            const skillResults = [];
+
+            QUESTIONS.forEach(q => {
+                const ok = checkSingle(q.id, true);
+                if (ok) score++;
+                skillResults.push({
+                    num: String(q.id).padStart(2, '0'),
+                    skill: q.skill,
+                    ok: ok
+                });
+            });
+
+            const pct = Math.round((score / QUESTIONS.length) * 100);
+            document.getElementById('final-score').textContent = `${score}/10`;
+            document.getElementById('final-percent').textContent = `${pct}%`;
+
+            const msg = document.getElementById('final-message');
+            if (score >= 9) {
+                msg.textContent = 'Desempenho excelente! Você domina os mecanismos das bancas e já está pronto para a bateria intensiva de 40 questões.';
+            } else if (score >= 7) {
+                msg.textContent = 'Bom nível de base! Revise os comentários das questões que errou antes de avançar para o simulado de 40 questões.';
+            } else {
+                msg.textContent = 'Momento ideal de reforço: releia as abas teóricas das habilidades marcadas em vermelho abaixo e refaça os exercícios.';
+            }
+
+            const breakdown = document.getElementById('skill-breakdown');
+            breakdown.innerHTML = skillResults.map(item => `
+                <div class="p-3.5 rounded-xl border ${item.ok ? 'bg-emerald-950/50 border-emerald-700/70' : 'bg-rose-950/50 border-rose-700/70'} flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase ${item.ok ? 'text-emerald-400' : 'text-rose-400'}">Questão ${item.num}</p>
+                        <p class="text-sm font-bold text-white">${item.skill}</p>
+                    </div>
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${item.ok ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                        ${item.ok ? 'Dominado' : 'Revisar'}
+                    </span>
+                </div>
+            `).join('');
+
+            const diagSection = document.getElementById('diagnostico');
+            diagSection.classList.remove('hidden');
+            diagSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ============================================================
+        // REFAZER EXERCÍCIOS
+        // ============================================================
+        function resetQuiz() {
+            Object.keys(eliminatedState).forEach(k => delete eliminatedState[k]);
+            renderQuiz();
+            updateProgress();
+            document.getElementById('diagnostico').classList.add('hidden');
+            document.getElementById('exercicios').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Inicialização
+        renderQuiz();
+    </script>
+</body>
+</html>
