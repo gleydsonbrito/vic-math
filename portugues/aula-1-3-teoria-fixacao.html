@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tópico 1.3 (Parte 1) - Coesão e Coerência | Teoria Completa e Fixação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.35s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-eliminated {
+            opacity: 0.45;
+            text-decoration: line-through;
+            background-color: #f8fafc;
+        }
+        .tab-active {
+            background-color: #4f46e5;
+            color: #ffffff;
+            border-color: #4f46e5;
+        }
+        .tab-inactive {
+            background-color: #ffffff;
+            color: #334155;
+            border-color: #cbd5e1;
+        }
+        .tab-inactive:hover {
+            background-color: #eef2ff;
+            border-color: #818cf8;
+            color: #3730a3;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-24">
+
+    <!-- Header Padrão Dark Slate-900 -->
+    <header class="bg-slate-900 text-white p-6 md:p-8 shadow-xl rounded-b-3xl mb-6 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-44 h-44 bg-indigo-500 rounded-full opacity-30 blur-3xl"></div>
+        <div class="absolute left-1/3 -bottom-12 w-40 h-40 bg-emerald-500 rounded-full opacity-20 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto">
+            <a href="../index.html" class="inline-flex items-center text-slate-300 hover:text-white font-semibold transition-colors duration-200 mb-6 text-sm bg-slate-800/80 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg border border-slate-700 w-fit">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Voltar para o Painel Inicial
+            </a>
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Língua Portuguesa • 1.3</span>
+                        <span class="bg-slate-800 text-emerald-400 border border-slate-700 text-xs font-bold px-2.5 py-1 rounded-full">Parte 1 de 2 • Teoria + Fixação</span>
+                    </div>
+                    <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">Coesão e Coerência Textual</h1>
+                    <p class="text-slate-400 text-sm md:text-base font-medium mt-1">Revisão Teórica de Alto Nível + 10 Exercícios Padrão Banca (A–E)</p>
+                </div>
+
+                <div class="bg-slate-800/90 backdrop-blur border border-slate-700 px-4 py-3 rounded-2xl flex items-center gap-4 shadow-inner w-full md:w-auto justify-between md:justify-end">
+                    <div class="text-left md:text-right">
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Foco das Bancas</p>
+                        <p class="text-lg font-black text-indigo-400">CAp/UPE &amp; IFPE</p>
+                    </div>
+                    <div class="h-9 w-px bg-slate-700"></div>
+                    <div class="text-right">
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Respondidas</p>
+                        <p class="text-lg font-black text-emerald-400"><span id="header-progress">0</span>/10</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Navegação Rápida Sticky -->
+    <nav class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm mb-8">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 overflow-x-auto">
+            <div class="flex items-center gap-2 text-xs md:text-sm font-semibold whitespace-nowrap">
+                <a href="#teoria" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">1. Pilares Teóricos</a>
+                <a href="#pegadinhas" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 transition">2. Pegadinhas &amp; Método</a>
+                <a href="#exercicios" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">3. Fixação (10 Questões)</a>
+                <a href="#diagnostico" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">4. Diagnóstico</a>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 min-w-[140px]">
+                <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                    <div id="top-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <span id="top-progress-pct" class="text-xs font-bold text-slate-600">0%</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 space-y-10">
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 1: REVISÃO TEÓRICA COMPLETA                     -->
+        <!-- ===================================================== -->
+        <section id="teoria" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Bloco Teórico Estruturado</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">Os 6 Pilares da Coesão e Coerência para Provas de Seleção</h2>
+                </div>
+                <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full w-fit">Clique nas abas para revisar cada pilar</span>
+            </div>
+
+            <!-- Navegação por Abas dos Pilares -->
+            <div class="flex flex-wrap gap-2 mb-6" role="tablist">
+                <button type="button" onclick="switchTab(1)" id="tab-btn-1" class="tab-active px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">1. Coesão vs. Coerência</button>
+                <button type="button" onclick="switchTab(2)" id="tab-btn-2" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">2. Coesão Referencial</button>
+                <button type="button" onclick="switchTab(3)" id="tab-btn-3" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">3. Coesão Sequencial (Conectivos)</button>
+                <button type="button" onclick="switchTab(4)" id="tab-btn-4" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">4. Princípios da Coerência</button>
+                <button type="button" onclick="switchTab(5)" id="tab-btn-5" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">5. Referenciação e Ambiguidade</button>
+                <button type="button" onclick="switchTab(6)" id="tab-btn-6" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">6. Reescrita e Equivalência Lógica</button>
+            </div>
+
+            <!-- ABA 1: Coesão vs. Coerência -->
+            <div id="tab-panel-1" class="tab-panel fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    Para que um conjunto de frases forme um <strong>texto</strong> de verdade, ele precisa de dois pilares complementares: a <strong>coesão</strong> (a costura gramatical na superfície) e a <strong>coerência</strong> (a unidade lógica de sentido na profundidade).
+                </p>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-3.5 font-bold">Dimensão</th>
+                                <th class="p-3.5 font-bold">Foco</th>
+                                <th class="p-3.5 font-bold">Mecanismos / Ferramentas</th>
+                                <th class="p-3.5 font-bold">Falha Típica</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-3.5 font-bold text-indigo-700">Coesão (Superfície)</td>
+                                <td class="p-3.5 text-slate-700">Conexão gramatical e fluidez entre palavras, orações e parágrafos.</td>
+                                <td class="p-3.5 text-slate-600">Pronomes, conjunções, preposições, sinônimos, hiperônimos e elipses.</td>
+                                <td class="p-3.5 text-slate-700">Repetição excessiva, conectivo inadequado, referente perdido ou ambíguo.</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3.5 font-bold text-emerald-700">Coerência (Profundidade)</td>
+                                <td class="p-3.5 text-slate-700">Harmonia lógica, unidade temática e construção de sentido global.</td>
+                                <td class="p-3.5 text-slate-600">Progressão de ideias, conhecimento de mundo, contexto e compatibilidade factual.</td>
+                                <td class="p-3.5 text-slate-700">Contradição interna, tautologia (circularidade), fuga do tema ou argumentos desconexos.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-sm">
+                        <p class="font-bold text-rose-900 mb-1">Coeso, mas incoerente</p>
+                        <p class="text-slate-700 italic">"O sol estava escaldante ao meio-dia, <strong>portanto</strong> vesti um casaco de lã pesadíssimo <strong>porque</strong> adoro estudar matemática."</p>
+                        <p class="text-xs text-rose-800 mt-2">Os conectivos estão gramaticalmente bem posicionados, mas as ideias não têm nexo lógico entre si.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm">
+                        <p class="font-bold text-emerald-900 mb-1">Coerente com pouca coesão explícita</p>
+                        <p class="text-slate-700 italic">"Olhou o relógio. Correu até a parada. O ônibus dobrou a esquina. Suspirou desanimado."</p>
+                        <p class="text-xs text-emerald-800 mt-2">Não há nenhuma conjunção ligando as frases, mas o leitor compreende perfeitamente a sequência lógica da cena.</p>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-xl text-sm text-indigo-950">
+                    <strong>Regra de Ouro:</strong> Coesão <strong>não garante</strong> coerência, e um texto pode ser coerente mesmo com poucos conectivos explícitos. No entanto, em textos formais e dissertativos, a coesão bem empregada é essencial para tornar a coerência clara ao leitor.
+                </div>
+            </div>
+
+            <!-- ABA 2: Coesão Referencial -->
+            <div id="tab-panel-2" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    A <strong>coesão referencial</strong> cria laços entre termos do texto para retomar ou antecipar informações, evitando repetições cansativas e mantendo o leitor orientado sobre de quem ou do que se fala.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-extrabold uppercase text-indigo-600">Mecanismo 1</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">Anáfora (Retomada)</h3>
+                        <p class="text-sm text-slate-600 mb-3">Retoma um termo ou ideia que <strong>já apareceu</strong> anteriormente no texto.</p>
+                        <div class="text-xs bg-white p-2.5 rounded-lg border border-slate-200 font-medium text-slate-700">
+                            Ex.: <em>"Comprei o <strong>dicionário</strong> ontem, mas ainda não <strong>o</strong> abri."</em>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-indigo-50 border border-indigo-200">
+                        <span class="text-xs font-extrabold uppercase text-indigo-600">Mecanismo 2</span>
+                        <h3 class="text-lg font-bold text-indigo-950 mt-1 mb-2">Catáfora (Antecipação)</h3>
+                        <p class="text-sm text-indigo-900/80 mb-3">Anuncia ou antecipa uma informação que <strong>ainda será apresentada</strong> adiante.</p>
+                        <div class="text-xs bg-white p-2.5 rounded-lg border border-indigo-200 font-medium text-indigo-950">
+                            Ex.: <em>"Só peço <strong>isto</strong>: que você revise os conectivos antes da prova."</em>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <span class="text-xs font-extrabold uppercase text-emerald-700">Mecanismo 3</span>
+                        <h3 class="text-lg font-bold text-emerald-950 mt-1 mb-2">Substituição Lexical</h3>
+                        <p class="text-sm text-emerald-900/80 mb-3">Troca uma palavra por sinônimo, <strong>hiperônimo</strong> (termo mais amplo), <strong>hipônimo</strong> (mais específico) ou expressão equivalente.</p>
+                        <div class="text-xs bg-white p-2.5 rounded-lg border border-emerald-200 font-medium text-emerald-950">
+                            Ex.: <em>"O <strong>Recife</strong> ampliou as ciclovias. A <strong>capital pernambucana</strong> quer reduzir o trânsito."</em>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-purple-50 border border-purple-200">
+                        <span class="text-xs font-extrabold uppercase text-purple-700">Mecanismo 4</span>
+                        <h3 class="text-lg font-bold text-purple-950 mt-1 mb-2">Elipse (Omissão Estratégica)</h3>
+                        <p class="text-sm text-purple-900/80 mb-3">Apaga um termo facilmente recuperável pelo contexto ou pela terminação verbal.</p>
+                        <div class="text-xs bg-white p-2.5 rounded-lg border border-purple-200 font-medium text-purple-950">
+                            Ex.: <em>"Chegamos cedo à escola e <strong>[nós]</strong> organizamos a sala de leitura."</em>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-slate-100 p-4 rounded-xl text-sm space-y-1">
+                    <p><strong class="text-amber-400">Dica da Banca — Este/Isto vs. Esse/Isso na Referenciação:</strong></p>
+                    <p>Use <strong>esse / essa / isso</strong> para <em>anáfora</em> (retomar algo que já foi dito). Use <strong>este / esta / isto</strong> para <em>catáfora</em> (anunciar o que vai ser dito) ou, quando houver dois termos citados antes, para retomar o <strong>mais próximo</strong> (enquanto <em>aquele</em> retoma o mais distante).</p>
+                </div>
+            </div>
+
+            <!-- ABA 3: Coesão Sequencial (Conectivos) -->
+            <div id="tab-panel-3" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    A <strong>coesão sequencial</strong> faz o texto progredir, estabelecendo relações lógicas entre orações e parágrafos por meio de conjunções, locuções conjuntivas e preposições.
+                </p>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-xs md:text-sm">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-3 font-bold">Relação Semântica</th>
+                                <th class="p-3 font-bold">Principais Conectivos</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr><td class="p-3 font-bold text-indigo-700">Adição</td><td class="p-3">e, nem, não só... mas também, além disso, ademais, <strong>outrossim</strong></td></tr>
+                            <tr class="bg-slate-50"><td class="p-3 font-bold text-indigo-700">Oposição / Adversidade</td><td class="p-3">mas, porém, contudo, todavia, entretanto, no entanto, não obstante</td></tr>
+                            <tr><td class="p-3 font-bold text-indigo-700">Concessão (contraste sem anular)</td><td class="p-3">embora, ainda que, mesmo que, apesar de, se bem que, <strong>conquanto</strong>, <strong>posto que</strong>, <strong>malgrado</strong></td></tr>
+                            <tr class="bg-slate-50"><td class="p-3 font-bold text-indigo-700">Causa</td><td class="p-3">porque, visto que, já que, uma vez que, como (no início), <strong>porquanto</strong>, na medida em que</td></tr>
+                            <tr><td class="p-3 font-bold text-indigo-700">Consequência</td><td class="p-3">tão... que, tamanho... que, de modo que, de forma que, de sorte que</td></tr>
+                            <tr class="bg-slate-50"><td class="p-3 font-bold text-indigo-700">Conclusão</td><td class="p-3">portanto, logo, assim, por conseguinte, pois (posposto ao verbo), <strong>destarte</strong></td></tr>
+                            <tr><td class="p-3 font-bold text-indigo-700">Explicação</td><td class="p-3">porque, que, pois (antes do verbo, geralmente após imperativo ou hipótese)</td></tr>
+                            <tr class="bg-slate-50"><td class="p-3 font-bold text-indigo-700">Condição</td><td class="p-3">se, caso, desde que, contanto que, a menos que, salvo se</td></tr>
+                            <tr><td class="p-3 font-bold text-indigo-700">Finalidade</td><td class="p-3">para que, a fim de que, com o intuito de, para (+ infinitivo)</td></tr>
+                            <tr class="bg-slate-50"><td class="p-3 font-bold text-indigo-700">Proporção / Tempo</td><td class="p-3">à medida que, à proporção que, quanto mais... mais / quando, enquanto, logo que, assim que</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl text-sm text-amber-950 space-y-1.5">
+                    <p><strong>Alerta de Valores Polissêmicos e Conectivos Cultos:</strong></p>
+                    <p>• O <strong>"e"</strong> pode ter valor <strong>adversativo</strong> (= <em>mas</em>): <em>"Estudou o ano inteiro <strong>e</strong> não conseguiu fazer a prova."</em></p>
+                    <p>• O <strong>"como"</strong> no início do período costuma ter valor <strong>causal</strong> (= <em>porque</em>): <em>"<strong>Como</strong> choveu forte, o jogo foi adiado."</em></p>
+                    <p>• Memorize os favoritos de banca: <strong>conquanto</strong> (= embora), <strong>posto que</strong> (= embora), <strong>malgrado</strong> (= apesar de), <strong>porquanto</strong> (= porque), <strong>destarte</strong> (= portanto) e <strong>outrossim</strong> (= além disso).</p>
+                </div>
+            </div>
+
+            <!-- ABA 4: Princípios da Coerência -->
+            <div id="tab-panel-4" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    A coerência textual depende do respeito a três princípios lógicos fundamentais e da sintonia entre o que está dentro do texto e a realidade fora dele.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-extrabold uppercase text-rose-600">Princípio 1</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">Não Contradição</h3>
+                        <p class="text-sm text-slate-600 mb-3">Uma afirmação do texto não pode negar outra já assumida como verdadeira.</p>
+                        <p class="text-xs bg-white p-2.5 rounded-lg border border-rose-200 text-slate-700">
+                            <strong>Erro:</strong> <em>"Defendo o uso racional da água, por isso lavo a calçada com mangueira todos os dias."</em>
+                        </p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-extrabold uppercase text-amber-600">Princípio 2</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">Não Tautologia</h3>
+                        <p class="text-sm text-slate-600 mb-3">Evitar circularidade: repetir a mesma ideia com outras palavras sem acrescentar informação nova.</p>
+                        <p class="text-xs bg-white p-2.5 rounded-lg border border-amber-200 text-slate-700">
+                            <strong>Erro:</strong> <em>"O desemprego aumentou no trimestre porque mais pessoas ficaram sem emprego."</em>
+                        </p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-extrabold uppercase text-emerald-600">Princípio 3</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">Relevância e Progressão</h3>
+                        <p class="text-sm text-slate-600 mb-3">Todas as partes precisam dialogar com o eixo temático e fazer a informação avançar.</p>
+                        <p class="text-xs bg-white p-2.5 rounded-lg border border-emerald-200 text-slate-700">
+                            <strong>Acerto:</strong> Cada parágrafo retoma o tema central e acrescenta um novo dado ou argumento.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-sm">
+                        <h4 class="font-bold text-indigo-950 mb-1">Coerência Interna</h4>
+                        <p class="text-slate-700">Relação lógica entre as partes do próprio texto (ex.: introdução, argumentos e conclusão precisam apontar para a mesma tese).</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sm">
+                        <h4 class="font-bold text-sky-950 mb-1">Coerência Externa / Pragmática</h4>
+                        <p class="text-slate-700">Compatibilidade com o conhecimento de mundo e com a situação comunicativa (ex.: afirmar num jornal sério que "o Recife fica na região Sul" fere a coerência externa).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 5: Referenciação e Ambiguidade -->
+            <div id="tab-panel-5" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    As bancas adoram sublinhar pronomes (<em>que, o qual, cujo, onde, lhe, o/a, seu/sua</em>) para testar se você sabe rastrear o referente exato e evitar <strong>ambiguidade</strong> (duplo sentido indesejado).
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                        <h3 class="font-bold text-slate-900 text-base">Regra Rigorosa do "ONDE"</h3>
+                        <p class="text-sm text-slate-700"><strong>Onde</strong> só pode retomar <strong>lugar físico</strong> (com ideia de permanência). Para ideias, épocas, situações, livros ou projetos, use <strong>em que</strong> ou <strong>no(a) qual</strong>.</p>
+                        <p class="text-xs bg-white p-2.5 rounded-lg border border-rose-200 text-rose-800"><strong>Inadequado:</strong> "Vivemos uma época <em>onde</em> tudo muda rápido."</p>
+                        <p class="text-xs bg-white p-2.5 rounded-lg border border-emerald-200 text-emerald-800"><strong>Adequado:</strong> "Vivemos uma época <strong>em que</strong> tudo muda rápido."</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                        <h3 class="font-bold text-slate-900 text-base">Pronomes Relativos e Pessoais</h3>
+                        <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+                            <li><strong>o qual / a qual:</strong> concorda em gênero e número com o referente — ótimo para desfazer ambiguidade.</li>
+                            <li><strong>cujo / cuja:</strong> indica posse entre dois substantivos (nunca use artigo depois: <em>"cujo o"</em> é erro!).</li>
+                            <li><strong>o / a / os / as:</strong> objeto direto (sem preposição). <strong>lhe / lhes:</strong> objeto indireto (= a ele/ela).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-slate-100 p-4 rounded-xl text-sm space-y-1.5">
+                    <p class="font-bold text-emerald-400">Como desfazer Ambiguidade Pronominal (Seu / Sua / Ele):</p>
+                    <p><strong>Ambígua:</strong> <em>"A diretora conversou com a professora em <strong>sua</strong> sala."</em> (Sala da diretora ou da professora?)</p>
+                    <p><strong>Clara:</strong> <em>"A diretora conversou com a professora na sala <strong>desta</strong>."</em> (da professora) ou <em>"...na sala <strong>daquela</strong>."</em> (da diretora).</p>
+                </div>
+            </div>
+
+            <!-- ABA 6: Reescrita e Equivalência Lógica -->
+            <div id="tab-panel-6" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    Nas questões de <strong>reescrita</strong>, a banca pede para trocar um conectivo ou reorganizar o período mantendo o <strong>sentido original</strong> e a <strong>correção gramatical</strong>. O segredo é ajustar o modo verbal quando necessário.
+                </p>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-xs md:text-sm">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-3 font-bold">Frase Original</th>
+                                <th class="p-3 font-bold">Reescrita Válida (Equivalente)</th>
+                                <th class="p-3 font-bold">Erro Clássico de Prova</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-3"><em>"Estudou muito, <strong>mas</strong> não atingiu a nota."</em> (Adversativa + Indicativo)</td>
+                                <td class="p-3 text-emerald-800"><em>"<strong>Embora</strong> tenha estudado muito, não atingiu a nota."</em> (Concessiva + Subjuntivo)</td>
+                                <td class="p-3 text-rose-700"><em>"Embora estudou muito, não atingiu a nota."</em> (Erro de modo verbal)</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3"><em>"Não saiu <strong>porque</strong> estava chovendo."</em> (Causa)</td>
+                                <td class="p-3 text-emerald-800"><em>"Estava chovendo, <strong>portanto</strong> não saiu."</em> (Conclusão equivalente)</td>
+                                <td class="p-3 text-rose-700"><em>"Não saiu, portanto estava chovendo."</em> (Inverte causa e consequência!)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3"><em>"<strong>Apesar de</strong> estar cansado, terminou o simulado."</em> (Concessão)</td>
+                                <td class="p-3 text-emerald-800"><em>"Estava cansado, <strong>todavia</strong> terminou o simulado."</em> (Adversidade)</td>
+                                <td class="p-3 text-rose-700"><em>"Estava cansado, por conseguinte terminou o simulado."</em> (Troca contraste por conclusão)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-xl text-sm text-indigo-950">
+                    <strong>Resumo Rápido:</strong> Adversativa (<em>mas, porém, todavia</em>) usa <strong>indicativo</strong> e vai na segunda oração; Concessiva (<em>embora, conquanto, posto que</em>) usa <strong>subjuntivo</strong> e pode iniciar a frase.
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 2: PEGADINHAS DAS BANCAS + MÉTODO EM 4 PASSOS   -->
+        <!-- ===================================================== -->
+        <section id="pegadinhas" class="grid md:grid-cols-12 gap-6">
+            <!-- 5 Pegadinhas -->
+            <div class="md:col-span-7 bg-amber-50 rounded-3xl border border-amber-200 p-6 shadow-sm">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Radar Anti-Erro</span>
+                <h2 class="text-xl font-extrabold text-amber-950 mt-1 mb-4">As 5 Pegadinhas Favoritas do IFPE e CAp/UPE</h2>
+                <ul class="space-y-3 text-sm text-amber-950">
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>1. Confundir "Posto que" com Causa:</strong> Na fala cotidiana muita gente usa como "porque", mas na norma culta e nas provas <strong>posto que</strong> é <strong>concessivo</strong> (= <em>embora</em>).
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>2. Trocar Adversativa por Concessiva sem ajustar o verbo:</strong> <em>"Estudou, mas não passou"</em> exige subjuntivo ao virar concessiva: <em>"Embora <strong>tenha estudado</strong>, não passou"</em>.
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>3. Uso indevido de "Onde":</strong> A banca coloca <em>"onde"</em> retomando tempo, projeto ou situação. Lembre-se: <strong>onde</strong> só retoma <strong>lugar físico</strong>.
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>4. Falso Referente por Proximidade:</strong> Não ache que o pronome sempre retoma a última palavra antes dele. Cheque gênero, número e coerência lógica.
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>5. Conectivo de "Enfeite" com Incoerência Lógica:</strong> Usar <em>"portanto"</em> ou <em>"porque"</em> ligando ideias contraditórias ou sem relação real de causa/efeito.
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Método 4 Passos -->
+            <div class="md:col-span-5 bg-slate-900 text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Estratégia de Prova</span>
+                    <h2 class="text-xl font-extrabold mt-1 mb-5">Método dos 4 Passos</h2>
+
+                    <ol class="space-y-4 text-sm">
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">1</span>
+                            <div>
+                                <p class="font-bold text-white">Identifique o alvo no comando</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Veja se a questão pede o referente de um pronome, o valor de um conectivo, uma quebra de coerência ou uma reescrita válida.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">2</span>
+                            <div>
+                                <p class="font-bold text-white">Teste a substituição direta</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Troque o pronome pelo nome do referente ou o conectivo culto por um conectivo-base (<em>mas, embora, porque, portanto</em>).</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">3</span>
+                            <div>
+                                <p class="font-bold text-white">Elimine riscando os erros</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Use o botão <strong>"Riscar"</strong> ao lado das alternativas abaixo para descartar inversões lógicas e erros de modo verbal.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-xs">4</span>
+                            <div>
+                                <p class="font-bold text-white">Releia o período inteiro</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Confira se a concordância, o tempo verbal e a coerência com o parágrafo permaneceram intactos.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400">
+                    Pronto para testar na prática? As 10 questões abaixo cobrem todos os 6 pilares com gabarito comentado item por item.
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 3: 10 EXERCÍCIOS DE FIXAÇÃO (PADRÃO A-E)        -->
+        <!-- ===================================================== -->
+        <section id="exercicios" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Treino Orientado • Padrão Oficial (A–E)</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">10 Exercícios de Fixação</h2>
+                    <p class="text-sm text-slate-600 mt-1">Você pode conferir questão por questão ou responder todas e gerar seu diagnóstico final por habilidade.</p>
+                </div>
+                <button type="button" onclick="resetQuiz()" class="text-xs font-bold text-slate-600 hover:text-indigo-700 bg-white border border-slate-300 hover:border-indigo-400 px-3.5 py-2 rounded-xl transition w-fit">
+                    Limpar e Refazer
+                </button>
+            </div>
+
+            <!-- Aviso inline para feedback de ações (substitui alert) -->
+            <div id="action-banner" class="hidden fade-in p-3.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-sm font-semibold"></div>
+
+            <!-- Container dinâmico das questões + textos base -->
+            <div id="quiz-container" class="space-y-8"></div>
+
+            <!-- Botão de Correção Final -->
+            <div class="pt-2">
+                <button type="button" id="finish-btn" onclick="gradeAll()" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg transition text-base md:text-lg flex items-center justify-center gap-2.5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Corrigir Tudo e Gerar Diagnóstico
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 4: DIAGNÓSTICO DE DESEMPENHO POR PILAR          -->
+        <!-- ===================================================== -->
+        <section id="diagnostico" class="bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-xl border border-slate-700 space-y-6">
+            <div id="diagnostico-resultado" class="space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-5 border-b border-slate-800">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Boletim Oficial • Fixação 1.3</span>
+                            <span id="diag-status" class="text-[11px] font-bold uppercase tracking-wider bg-slate-800 text-amber-300 border border-slate-700 px-2.5 py-0.5 rounded-full">Aguardando respostas</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold mt-1">Nota Geral: <span id="diag-score" class="text-indigo-400">0/10</span></h2>
+                        <p id="diag-message" class="text-slate-300 text-sm mt-1 max-w-2xl">
+                            Confira as questões individualmente ou clique em <strong>"Corrigir Tudo e Gerar Diagnóstico"</strong> para acompanhar seu desempenho em tempo real nos 6 pilares de Coesão e Coerência.
+                        </p>
+                    </div>
+                    <div class="bg-slate-800 px-5 py-3 rounded-2xl border border-slate-700 text-center min-w-[130px] w-full md:w-auto">
+                        <p class="text-[11px] uppercase text-slate-400 font-bold">Aproveitamento</p>
+                        <p id="diag-percent" class="text-3xl font-black text-emerald-400">0%</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Desempenho Detalhado nos 6 Pilares</h3>
+                    <div id="diag-pillars" class="grid md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- CARD DE DESTAQUE / PRÓXIMO PASSO: SIMULADO (PARTE 2)  -->
+        <!-- ===================================================== -->
+        <section id="proximo-passo" class="bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-xl border border-slate-700 relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-48 h-48 bg-indigo-500 rounded-full opacity-25 blur-3xl pointer-events-none"></div>
+            <div class="absolute left-1/4 -bottom-16 w-48 h-48 bg-emerald-500 rounded-full opacity-20 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-block bg-slate-800 text-emerald-400 border border-slate-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Parte 2 de 2 • Simulado Padrão Banca (CAp/UPE &amp; IFPE)
+                    </span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
+                        Pronto para o Simulado de Coesão e Coerência?
+                    </h2>
+                    <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                        Coloque seu domínio do Tópico 1.3 à prova em condições reais de exame, com questões inéditas padrão A–E focadas em conectivos, referenciação, coerência e reescrita.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[250px]">
+                    <a href="simulado-1-3.html" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-indigo-600 hover:from-emerald-400 hover:to-indigo-500 text-white font-extrabold px-6 py-4 rounded-2xl shadow-lg transition active:scale-[0.99] text-sm md:text-base text-center">
+                        <span>Avançar para o Simulado (Parte 2)</span>
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navegação Secundária Sempre Visível -->
+            <div class="relative z-10 mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center gap-3">
+                <a href="../index.html" class="inline-flex items-center gap-2 text-xs md:text-sm font-bold text-slate-300 hover:text-white bg-slate-800/90 hover:bg-slate-700 border border-slate-700 px-4 py-2.5 rounded-xl transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Voltar ao Painel Inicial
+                </a>
+                <a href="#teoria" class="inline-flex items-center gap-2 text-xs md:text-sm font-bold text-indigo-300 hover:text-white bg-indigo-950/60 hover:bg-indigo-600 border border-indigo-800/80 px-4 py-2.5 rounded-xl transition">
+                    Voltar à Teoria
+                </a>
+                <button type="button" onclick="resetQuiz()" class="inline-flex items-center gap-2 text-xs md:text-sm font-bold text-slate-300 hover:text-white bg-slate-800/90 hover:bg-slate-700 border border-slate-700 px-4 py-2.5 rounded-xl transition">
+                    Refazer Exercícios
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé Discreto -->
+    <footer class="max-w-5xl mx-auto px-4 mt-12 pt-6 border-t border-slate-200 text-slate-500 text-xs md:text-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="font-medium text-center sm:text-left">
+            Língua Portuguesa • Tópico 1.3 — Coesão e Coerência • Foco CAp/UPE &amp; IFPE
+        </p>
+        <div class="flex items-center gap-4 font-semibold">
+            <a href="../index.html" class="hover:text-indigo-600 transition">Painel Inicial</a>
+            <span class="text-slate-300">•</span>
+            <a href="simulado-1-3.html" class="text-indigo-600 hover:text-indigo-800 transition">Simulado 1.3 &rarr;</a>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // CONTROLE DAS ABAS TEÓRICAS
+        // ============================================================
+        function switchTab(tabNum) {
+            for (let i = 1; i <= 6; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const panel = document.getElementById(`tab-panel-${i}`);
+                if (!btn || !panel) continue;
+                if (i === tabNum) {
+                    btn.className = 'tab-active px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition';
+                    panel.classList.add('hidden');
+                }
+            }
+        }
+
+        function revisarPilar(tabNum) {
+            switchTab(tabNum);
+            document.getElementById('teoria').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ============================================================
+        // TEXTOS-BASE DAS 10 QUESTÕES
+        // ============================================================
+        const TEXT_BLOCKS = {
+            T1: `
+                <div class="bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">Texto I • Mobilidade Urbana (Questões 01 a 04)</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700">Coesão Referencial &amp; Sequencial</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white">Pedalar nas grandes cidades: entre o avanço e o desafio</h3>
+                    <div class="space-y-3 text-sm md:text-base text-slate-200 leading-relaxed">
+                        <p>Nos últimos cinco anos, a rede de ciclovias do Recife cresceu de forma expressiva, ligando bairros periféricos ao centro histórico. Apesar desse avanço, muitos ciclistas ainda relatam insegurança nos cruzamentos mais movimentados, pois motoristas desrespeitam a sinalização e estacionam irregularmente <strong>neles</strong>.</p>
+                        <p>Para especialistas em mobilidade urbana, uma solução duradoura exige <strong>isto</strong>: integração real entre bicicletas, ônibus e metrô, além de campanhas permanentes de educação no trânsito. A bicicleta deixou de ser apenas opção de lazer; hoje, o <strong>meio de transporte</strong> representa economia diária para milhares de trabalhadores.</p>
+                        <p><strong>Conquanto</strong> os investimentos em faixas exclusivas tenham aumentado, a mudança de cultura nas ruas caminha em ritmo mais lento. Sem respeito mútuo, a infraestrutura isolada não garante viagens seguras.</p>
+                    </div>
+                </div>
+            `,
+            T2: `
+                <div class="bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">Texto II • Tecnologia e Leitura (Questões 05, 06 e 10)</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700">Conectivos, Coerência &amp; Reescrita</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white">Entre telas e páginas: o novo perfil do jovem leitor</h3>
+                    <div class="space-y-3 text-sm md:text-base text-slate-200 leading-relaxed">
+                        <p><strong>Como</strong> as redes sociais ocupam várias horas do dia dos adolescentes, muitos adultos presumem que o hábito da leitura desapareceu. Pesquisas recentes, porém, mostram que os jovens leem muito em formato digital <strong>e</strong> ainda lotam feiras de livros impressos quando encontram histórias com as quais se identificam.</p>
+                        <p>O desafio das escolas não é proibir o celular, mas ensinar o estudante a alternar entre a leitura rápida das telas e a leitura profunda de obras literárias. <strong>Portanto</strong>, projetos que unem clubes de leitura presenciais e resenhas em vídeo tendem a ampliar o repertório crítico da turma.</p>
+                    </div>
+                </div>
+            `,
+            T3: `
+                <div class="bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">Texto III • Análise Pontual e Reescrita (Questões 07 a 09)</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700">Referenciação, Ambiguidade &amp; Equivalência</span>
+                    </div>
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4 text-sm text-slate-200 space-y-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">Diálogo de Tirinha (Textualizado)</p>
+                        <p><strong>Quadro 1:</strong> O estudante chega animado à biblioteca e diz ao amigo: <em>“Terminei o resumo de História no tempo exato!”</em></p>
+                        <p><strong>Quadro 2:</strong> O amigo responde: <em>“Que ótimo! Mas o professor conversou com o coordenador sobre o <strong>seu</strong> projeto antes da aula.”</em></p>
+                        <p><strong>Quadro 3:</strong> O estudante arregala os olhos, confuso: <em>“Espera... o projeto do professor, do coordenador ou o meu?!”</em></p>
+                    </div>
+                </div>
+            `
+        };
+
+        // ============================================================
+        // 10 QUESTÕES PADRÃO BANCA (A-E) — GABARITO: 2A, 2B, 2C, 2D, 2E
+        // ============================================================
+        const QUESTIONS = [
+            {
+                id: 1,
+                beforeText: 'T1',
+                pillarNum: 1,
+                pillarName: '1. Coesão vs. Coerência',
+                prompt: 'Sobre a relação entre <strong>coesão</strong> e <strong>coerência</strong> na construção de textos, assinale a alternativa que apresenta um exemplo de enunciado <strong>coerente</strong> mesmo com pouca ou nenhuma coesão sequencial explícita (sem conjunções).',
+                options: {
+                    A: 'O sinal fechou, portanto o motorista acelerou porque o céu estava azul ontem.',
+                    B: 'Embora o livro tenha sido muito elogiado, porém ninguém gostou de lê-lo até o fim.',
+                    C: 'O céu escureceu. O vento soprou forte. Os vendedores recolheram as barracas às pressas.',
+                    D: 'Defendo a pontualidade rigorosa, por conseguinte chego atrasado a todas as reuniões.',
+                    E: 'A poluição dos rios aumentou porque os rios ficaram mais poluídos neste semestre.'
+                },
+                answer: 'C',
+                comments: {
+                    A: '<strong>Incorreta:</strong> Possui conectivos (<em>portanto, porque</em>), mas é <strong>incoerente</strong> por falta de relação lógica entre as ideias.',
+                    B: '<strong>Incorreta:</strong> Apresenta erro de coesão por acúmulo redundante de conectivos de contraste (<em>Embora... porém</em>).',
+                    C: '<strong>Correta!</strong> Não há nenhuma conjunção ligando as três orações, mas a sequência temporal e causal é perfeitamente <strong>coerente</strong> pelo conhecimento de mundo.',
+                    D: '<strong>Incorreta:</strong> Apesar do conectivo conclusivo (<em>por conseguinte</em>), há <strong>contradição interna</strong>.',
+                    E: '<strong>Incorreta:</strong> Apresenta <strong>tautologia</strong> (circularidade), repetindo a mesma informação sem explicar a causa real.'
+                }
+            },
+            {
+                id: 2,
+                pillarNum: 2,
+                pillarName: '2. Coesão Referencial',
+                prompt: 'No 1º parágrafo do Texto I, o termo destacado em <em>“estacionam irregularmente <strong>neles</strong>”</em> atua como elemento de coesão referencial anafórica. A qual expressão anterior ele se refere?',
+                options: {
+                    A: '“os cruzamentos mais movimentados”',
+                    B: '“os últimos cinco anos”',
+                    C: '“muitos ciclistas”',
+                    D: '“bairros periféricos”',
+                    E: '“motoristas”'
+                },
+                answer: 'A',
+                comments: {
+                    A: '<strong>Correta!</strong> <em>Neles</em> (= em + eles) retoma o substantivo masculino plural <strong>“os cruzamentos mais movimentados”</strong>, lugar físico onde os motoristas estacionam.',
+                    B: '<strong>Incorreta:</strong> Não faz sentido lógico estacionar em “cinco anos”.',
+                    C: '<strong>Incorreta:</strong> Embora esteja no masculino plural, o sentido impede que motoristas estacionem “nos ciclistas”.',
+                    D: '<strong>Incorreta:</strong> Está distante no período anterior e não corresponde ao ponto específico citado na frase da insegurança.',
+                    E: '<strong>Incorreta:</strong> “Motoristas” é o próprio sujeito da ação de estacionar, não o local.'
+                }
+            },
+            {
+                id: 3,
+                pillarNum: 2,
+                pillarName: '2. Coesão Referencial',
+                prompt: 'No 2º parágrafo do Texto I, observe os dois termos destacados: <em>“exige <strong>isto</strong>: integração real entre bicicletas, ônibus e metrô...”</em> e <em>“A bicicleta deixou de ser apenas opção de lazer; hoje, o <strong>meio de transporte</strong> representa economia...”</em>. Os mecanismos de coesão referencial empregados são, respectivamente:',
+                options: {
+                    A: 'elipse e anáfora pronominal.',
+                    B: 'catáfora e substituição lexical por hiperônimo.',
+                    C: 'anáfora e contradição semântica.',
+                    D: 'catáfora e elipse verbal.',
+                    E: 'substituição por sinônimo perfeito e tautologia.'
+                },
+                answer: 'B',
+                comments: {
+                    A: '<strong>Incorreta:</strong> Não há omissão (elipse) em “isto”, nem pronome em “meio de transporte”.',
+                    B: '<strong>Correta!</strong> <em>Isto</em> antecipa o que vem após os dois-pontos (<strong>catáfora</strong>), e <em>meio de transporte</em> retoma “bicicleta” por um termo mais abrangente (<strong>hiperônimo</strong>).',
+                    C: '<strong>Incorreta:</strong> <em>Isto</em> anuncia o que virá (não retoma), e não há contradição alguma.',
+                    D: '<strong>Incorreta:</strong> O segundo mecanismo não é elipse, pois o referente é substituído explicitamente por outra expressão nominal.',
+                    E: '<strong>Incorreta:</strong> “Meio de transporte” é termo mais amplo (hiperônimo), não sinônimo perfeito de bicicleta, nem há tautologia.'
+                }
+            },
+            {
+                id: 4,
+                pillarNum: 3,
+                pillarName: '3. Coesão Sequencial (Conectivos)',
+                prompt: 'No início do 3º parágrafo do Texto I — <em>“<strong>Conquanto</strong> os investimentos em faixas exclusivas tenham aumentado, a mudança de cultura nas ruas caminha em ritmo mais lento”</em> —, o conectivo destacado estabelece relação de <strong>concessão</strong>. Qual alternativa substitui <strong>Conquanto</strong> mantendo o mesmo sentido e a correção gramatical?',
+                options: {
+                    A: 'Portanto',
+                    B: 'Porquanto',
+                    C: 'Logo que',
+                    D: 'Posto que',
+                    E: 'Outrossim'
+                },
+                answer: 'D',
+                comments: {
+                    A: '<strong>Incorreta:</strong> <em>Portanto</em> indica conclusão, alterando totalmente o sentido de contraste.',
+                    B: '<strong>Incorreta:</strong> <em>Porquanto</em> indica causa/explicação (= porque), pegadinha clássica por parecer com “conquanto”.',
+                    C: '<strong>Incorreta:</strong> <em>Logo que</em> expressa relação de tempo.',
+                    D: '<strong>Correta!</strong> Na norma culta, <strong>Posto que</strong> é conjunção concessiva (= <em>embora, conquanto</em>) e combina perfeitamente com o verbo no subjuntivo (<em>tenham aumentado</em>).',
+                    E: '<strong>Incorreta:</strong> <em>Outrossim</em> significa “além disso” (adição).'
+                }
+            },
+            {
+                id: 5,
+                beforeText: 'T2',
+                pillarNum: 3,
+                pillarName: '3. Coesão Sequencial (Conectivos)',
+                prompt: 'No 1º parágrafo do Texto II, analise o valor semântico contextual dos dois conectivos destacados: <em>“<strong>Como</strong> as redes sociais ocupam várias horas do dia...”</em> e <em>“...os jovens leem muito em formato digital <strong>e</strong> ainda lotam feiras de livros impressos...”</em>. Respectivamente, eles expressam ideia de:',
+                options: {
+                    A: 'comparação e conclusão.',
+                    B: 'conformidade e finalidade.',
+                    C: 'condição e consequência.',
+                    D: 'tempo e explicação.',
+                    E: 'causa e adição (com matiz enfático/contrastivo).'
+                },
+                answer: 'E',
+                comments: {
+                    A: '<strong>Incorreta:</strong> “Como” no início do período não compara nada aqui; explica o motivo (causa) de os adultos presumirem algo.',
+                    B: '<strong>Incorreta:</strong> Não indica “segundo/conforme” nem objetivo (“para que”).',
+                    C: '<strong>Incorreta:</strong> Não há hipótese condicional nem consequência introduzida por “e”.',
+                    D: '<strong>Incorreta:</strong> Não marca momento temporal nem explicação.',
+                    E: '<strong>Correta!</strong> <strong>Como</strong> (= visto que / porque) introduz a <strong>causa</strong>, enquanto <strong>e</strong> soma uma segunda evidência (“leem no digital” + “ainda lotam feiras”), exercendo papel de <strong>adição</strong>.'
+                }
+            },
+            {
+                id: 6,
+                pillarNum: 4,
+                pillarName: '4. Princípios da Coerência',
+                prompt: 'Assinale a alternativa em que há <strong>quebra de coerência textual</strong> por <strong>contradição lógica</strong> entre as afirmações do período.',
+                options: {
+                    A: 'O projeto escolar incentiva a leitura de obras clássicas, pois amplia o vocabulário dos alunos.',
+                    B: 'Embora a biblioteca seja pequena, o acervo atende bem às pesquisas do 9º ano.',
+                    C: 'A escola proibiu totalmente o uso de qualquer recurso digital; por isso, exige que todos os alunos enviem as tarefas exclusivamente por aplicativo.',
+                    D: 'Como choveu durante a madrugada, a feira literária foi transferida para o auditório coberto.',
+                    E: 'Os estudantes leram o romance indicado e, na semana seguinte, debateram os personagens em sala.'
+                },
+                answer: 'C',
+                comments: {
+                    A: '<strong>Incorreta:</strong> Há perfeita relação lógica de causa/explicação.',
+                    B: '<strong>Incorreta:</strong> A concessão (“Embora”) resolve o contraste de forma totalmente coerente.',
+                    C: '<strong>Correta!</strong> Há <strong>contradição direta</strong>: se a escola proibiu totalmente recursos digitais, não pode exigir envio exclusivo por aplicativo usando “por isso”.',
+                    D: '<strong>Incorreta:</strong> Transferir o evento para local coberto por causa da chuva é plenamente coerente.',
+                    E: '<strong>Incorreta:</strong> Apresenta progressão temporal e temática normal.'
+                }
+            },
+            {
+                id: 7,
+                beforeText: 'T3',
+                pillarNum: 5,
+                pillarName: '5. Referenciação e Ambiguidade',
+                prompt: 'De acordo com a norma-padrão exigida nas provas do IFPE e CAp/UPE, o pronome relativo <strong>onde</strong> deve retomar apenas lugar físico. Assinale a alternativa em que o emprego do pronome relativo está <strong>inteiramente correto</strong>.',
+                options: {
+                    A: 'A biblioteca da escola é o espaço <strong>onde</strong> os alunos preparam seus resumos de História.',
+                    B: 'Vivemos uma década <strong>onde</strong> as informações circulam em segundos pelas redes.',
+                    C: 'O livro <strong>cujo o</strong> autor visitou nossa escola ganhou um prêmio nacional.',
+                    D: 'A palestra abordou um tema <strong>onde</strong> todos os estudantes demonstraram grande interesse.',
+                    E: 'Esse foi o momento exato <strong>onde</strong> o estudante percebeu a ambiguidade da frase.'
+                },
+                answer: 'A',
+                comments: {
+                    A: '<strong>Correta!</strong> <em>Onde</em> retoma corretamente “o espaço” (a biblioteca), que é um <strong>lugar físico</strong>.',
+                    B: '<strong>Incorreta:</strong> “Década” indica tempo; o correto seria <em>em que</em> ou <em>na qual</em>.',
+                    C: '<strong>Incorreta:</strong> Nunca se usa artigo após <em>cujo</em>; o correto seria “cujo autor”.',
+                    D: '<strong>Incorreta:</strong> “Tema” não é lugar físico; além disso, o verbo/nome exigiria preposição adequada (<em>pelo qual</em> todos demonstraram interesse).',
+                    E: '<strong>Incorreta:</strong> “Momento” indica tempo; deve-se empregar <em>em que</em>.'
+                }
+            },
+            {
+                id: 8,
+                pillarNum: 5,
+                pillarName: '5. Referenciação e Ambiguidade',
+                prompt: 'No Quadro 2 do Texto III, o humor nasce da <strong>ambiguidade referencial</strong> provocada pelo pronome <strong>seu</strong> em <em>“o professor conversou com o coordenador sobre o <strong>seu</strong> projeto”</em>. Qual reescrita elimina totalmente a ambiguidade, deixando claro que o projeto pertence ao <strong>coordenador</strong>?',
+                options: {
+                    A: 'O professor conversou com o coordenador sobre o projeto dele.',
+                    B: 'O professor conversou com o coordenador sobre o projeto deste.',
+                    C: 'O professor conversou com o coordenador sobre o projeto daquele.',
+                    D: 'O professor conversou com o coordenador sobre o próprio projeto.',
+                    E: 'O professor conversou com o coordenador sobre o vosso projeto.'
+                },
+                answer: 'B',
+                comments: {
+                    A: '<strong>Incorreta:</strong> “Dele” continua ambíguo (pode ser do professor ou do coordenador).',
+                    B: '<strong>Correta!</strong> <strong>Deste</strong> (= de + este) retoma o referente citado <strong>mais próximo</strong> (“o coordenador”), desfazendo a ambiguidade com elegância e precisão.',
+                    C: '<strong>Incorreta:</strong> <em>Daquele</em> retoma o referente mais distante (“o professor”), não o coordenador.',
+                    D: '<strong>Incorreta:</strong> “Próprio projeto” ainda gera dúvida ou tende a remeter ao sujeito (“o professor”).',
+                    E: '<strong>Incorreta:</strong> “Vosso” refere-se à 2ª pessoa do plural (vós), alterando o sentido.'
+                }
+            },
+            {
+                id: 9,
+                pillarNum: 6,
+                pillarName: '6. Reescrita e Equivalência Lógica',
+                prompt: 'Observe a frase: <em>“O aluno revisou todos os conectivos, <strong>mas</strong> se confundiu na questão sobre elipse.”</em> Assinale a reescrita que transforma a relação adversativa em <strong>concessiva</strong> mantendo exatamente o sentido original e a correção verbal.',
+                options: {
+                    A: 'Embora o aluno revisou todos os conectivos, se confundiu na questão sobre elipse.',
+                    B: 'O aluno revisou todos os conectivos, portanto se confundiu na questão sobre elipse.',
+                    C: 'Como o aluno revisou todos os conectivos, confundiu-se na questão sobre elipse.',
+                    D: 'Embora o aluno tenha revisado todos os conectivos, confundiu-se na questão sobre elipse.',
+                    E: 'O aluno confundiu-se na questão sobre elipse, visto que revisou todos os conectivos.'
+                },
+                answer: 'D',
+                comments: {
+                    A: '<strong>Incorreta:</strong> <em>Embora</em> exige verbo no <strong>subjuntivo</strong> (não “revisou”, que está no indicativo).',
+                    B: '<strong>Incorreta:</strong> <em>Portanto</em> troca contraste por conclusão, tornando a frase incoerente.',
+                    C: '<strong>Incorreta:</strong> <em>Como</em> introduz causa, destruindo a ideia de oposição/quebra de expectativa.',
+                    D: '<strong>Correta!</strong> Usa a conjunção concessiva <strong>Embora</strong> com o verbo ajustado ao subjuntivo (<strong>tenha revisado</strong>), preservando fielmente o sentido original.',
+                    E: '<strong>Incorreta:</strong> <em>Visto que</em> indica causa, como se revisar conectivos fosse o motivo do erro.'
+                }
+            },
+            {
+                id: 10,
+                pillarNum: 6,
+                pillarName: '6. Reescrita e Equivalência Lógica',
+                prompt: 'No período final do Texto II — <em>“<strong>Portanto</strong>, projetos que unem clubes de leitura presenciais e resenhas em vídeo tendem a ampliar o repertório crítico da turma”</em> —, qual conectivo substitui <strong>Portanto</strong> preservando a coerência conclusiva do parágrafo?',
+                options: {
+                    A: 'Todavia',
+                    B: 'Conquanto',
+                    C: 'Porquanto',
+                    D: 'Malgrado',
+                    E: 'Por conseguinte'
+                },
+                answer: 'E',
+                comments: {
+                    A: '<strong>Incorreta:</strong> <em>Todavia</em> expressa oposição/adversidade (= mas).',
+                    B: '<strong>Incorreta:</strong> <em>Conquanto</em> expressa concessão (= embora).',
+                    C: '<strong>Incorreta:</strong> <em>Porquanto</em> expressa causa/explicação (= porque).',
+                    D: '<strong>Incorreta:</strong> <em>Malgrado</em> expressa concessão (= apesar de).',
+                    E: '<strong>Correta!</strong> <strong>Por conseguinte</strong> (assim como <em>logo, assim, destarte</em>) tem valor <strong>conclusivo</strong>, mantendo intacta a progressão argumentativa do texto.'
+                }
+            }
+        ];
+
+        // ============================================================
+        // ESTADO DO QUIZ
+        // ============================================================
+        let userAnswers = {};
+        let eliminatedOptions = {};
+        let checkedQuestions = {};
+
+        function showBanner(msg) {
+            const banner = document.getElementById('action-banner');
+            banner.textContent = msg;
+            banner.classList.remove('hidden');
+            setTimeout(() => banner.classList.add('hidden'), 4000);
+        }
+
+        function updateProgress() {
+            const count = Object.keys(userAnswers).length;
+            const pct = Math.round((count / QUESTIONS.length) * 100);
+            document.getElementById('header-progress').textContent = count;
+            document.getElementById('top-progress-bar').style.width = `${pct}%`;
+            document.getElementById('top-progress-pct').textContent = `${pct}%`;
+        }
+
+        // ============================================================
+        // RENDERIZAÇÃO DAS 10 QUESTÕES
+        // ============================================================
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            QUESTIONS.forEach(q => {
+                if (q.beforeText && TEXT_BLOCKS[q.beforeText]) {
+                    const textDiv = document.createElement('div');
+                    textDiv.innerHTML = TEXT_BLOCKS[q.beforeText].trim();
+                    container.appendChild(textDiv);
+                }
+
+                const card = document.createElement('article');
+                card.id = `q-card-${q.id}`;
+                card.className = 'bg-white p-5 md:p-7 rounded-2xl shadow-sm border border-slate-200 transition-colors duration-200';
+
+                let optionsHtml = '';
+                ['A', 'B', 'C', 'D', 'E'].forEach(letter => {
+                    const isSelected = userAnswers[q.id] === letter;
+                    const isElim = Boolean(eliminatedOptions[`${q.id}-${letter}`]);
+                    optionsHtml += `
+                        <div class="flex items-stretch gap-2">
+                            <label id="opt-lbl-${q.id}-${letter}" class="flex-1 flex items-start p-3.5 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition ${isElim ? 'option-eliminated' : ''}">
+                                <input type="radio" name="q${q.id}" value="${letter}" ${isSelected ? 'checked' : ''} onchange="selectOption(${q.id}, '${letter}')" class="mt-1 mr-3 text-indigo-600 focus:ring-indigo-500">
+                                <span class="text-sm md:text-base text-slate-700 leading-snug"><strong class="text-slate-900 mr-1">${letter})</strong> ${q.options[letter]}</span>
+                            </label>
+                            <button type="button" onclick="toggleEliminate(event, ${q.id}, '${letter}')" class="px-3 rounded-xl border border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50 transition text-xs font-bold flex items-center justify-center whitespace-nowrap" title="Riscar alternativa">
+                                Riscar
+                            </button>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-slate-900 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">Questão ${String(q.id).padStart(2, '0')}</span>
+                            <span class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-lg">${q.pillarName}</span>
+                        </div>
+                    </div>
+
+                    <div class="font-semibold text-slate-800 text-base md:text-lg mb-4 leading-relaxed">${q.prompt}</div>
+
+                    <div class="space-y-2.5">${optionsHtml}</div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs text-slate-400">Dica: use "Riscar" para eliminar alternativas incorretas.</span>
+                        <button type="button" onclick="checkQuestion(${q.id})" class="text-xs font-bold text-indigo-700 hover:text-white bg-indigo-50 hover:bg-indigo-600 border border-indigo-200 px-4 py-2 rounded-xl transition">
+                            Conferir Questão
+                        </button>
+                    </div>
+
+                    <div id="feedback-${q.id}" class="hidden fade-in mt-4 p-4 rounded-xl border text-sm"></div>
+                `;
+
+                container.appendChild(card);
+
+                if (checkedQuestions[q.id]) {
+                    paintFeedback(q.id);
+                }
+            });
+
+            updateProgress();
+        }
+
+        function selectOption(qId, letter) {
+            userAnswers[qId] = letter;
+            const key = `${qId}-${letter}`;
+            if (eliminatedOptions[key]) {
+                delete eliminatedOptions[key];
+                const lbl = document.getElementById(`opt-lbl-${qId}-${letter}`);
+                if (lbl) lbl.classList.remove('option-eliminated');
+            }
+            updateProgress();
+        }
+
+        function toggleEliminate(event, qId, letter) {
+            event.stopPropagation();
+            const key = `${qId}-${letter}`;
+            const lbl = document.getElementById(`opt-lbl-${qId}-${letter}`);
+            if (eliminatedOptions[key]) {
+                delete eliminatedOptions[key];
+                if (lbl) lbl.classList.remove('option-eliminated');
+            } else {
+                eliminatedOptions[key] = true;
+                if (lbl) lbl.classList.add('option-eliminated');
+            }
+        }
+
+        function checkQuestion(qId) {
+            if (!userAnswers[qId]) {
+                showBanner(`Marque uma alternativa na Questão ${String(qId).padStart(2, '0')} antes de conferir.`);
+                return;
+            }
+            checkedQuestions[qId] = true;
+            paintFeedback(qId);
+            updateDiagnostics();
+        }
+
+        function paintFeedback(qId) {
+            const q = QUESTIONS.find(item => item.id === qId);
+            const selected = userAnswers[qId];
+            const card = document.getElementById(`q-card-${qId}`);
+            const fb = document.getElementById(`feedback-${qId}`);
+            if (!card || !fb) return;
+
+            ['A', 'B', 'C', 'D', 'E'].forEach(l => {
+                const lbl = document.getElementById(`opt-lbl-${qId}-${l}`);
+                if (lbl) {
+                    lbl.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50', 'ring-2', 'ring-emerald-200');
+                }
+            });
+
+            const correctLbl = document.getElementById(`opt-lbl-${qId}-${q.answer}`);
+            if (correctLbl) {
+                correctLbl.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+            }
+
+            card.classList.remove('border-slate-200', 'border-emerald-400', 'border-rose-400');
+
+            const isCorrect = selected === q.answer;
+            if (isCorrect) {
+                card.classList.add('border-emerald-400');
+                fb.className = 'fade-in mt-4 p-4 rounded-xl border border-emerald-300 bg-emerald-50/70 text-sm text-slate-800 space-y-2';
+            } else {
+                if (selected) {
+                    const wrongLbl = document.getElementById(`opt-lbl-${qId}-${selected}`);
+                    if (wrongLbl) wrongLbl.classList.add('border-rose-400', 'bg-rose-50');
+                }
+                card.classList.add('border-rose-400');
+                fb.className = 'fade-in mt-4 p-4 rounded-xl border border-rose-300 bg-rose-50/70 text-sm text-slate-800 space-y-2';
+            }
+
+            const statusHeader = isCorrect
+                ? `<div class="font-extrabold text-emerald-800">✔ Acertou! Gabarito oficial: Letra ${q.answer}</div>`
+                : `<div class="font-extrabold text-rose-800">✘ ${selected ? `Você marcou ${selected}.` : 'Questão em branco.'} Gabarito oficial: Letra ${q.answer}</div>`;
+
+            const itemsHtml = ['A', 'B', 'C', 'D', 'E'].map(l => `
+                <li class="${l === q.answer ? 'text-emerald-900 font-medium' : 'text-slate-700'}">
+                    <strong>${l})</strong> ${q.comments[l]}
+                </li>
+            `).join('');
+
+            fb.innerHTML = `
+                ${statusHeader}
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 pt-1">Gabarito Comentado (Item por Item):</p>
+                <ul class="space-y-1.5 text-xs md:text-sm">${itemsHtml}</ul>
+            `;
+        }
+
+        // ============================================================
+        // CORREÇÃO FINAL E DIAGNÓSTICO POR PILAR
+        // ============================================================
+        // CORREÇÃO FINAL E DIAGNÓSTICO POR PILAR (SEMPRE VISÍVEL)
+        // ============================================================
+        function updateDiagnostics() {
+            const checkedCount = Object.keys(checkedQuestions).length;
+            let totalCorrect = 0;
+
+            const pillars = {
+                1: { name: '1. Coesão vs. Coerência', ok: 0, checked: 0, total: 0 },
+                2: { name: '2. Coesão Referencial', ok: 0, checked: 0, total: 0 },
+                3: { name: '3. Coesão Sequencial (Conectivos)', ok: 0, checked: 0, total: 0 },
+                4: { name: '4. Princípios da Coerência', ok: 0, checked: 0, total: 0 },
+                5: { name: '5. Referenciação e Ambiguidade', ok: 0, checked: 0, total: 0 },
+                6: { name: '6. Reescrita e Equivalência Lógica', ok: 0, checked: 0, total: 0 }
+            };
+
+            QUESTIONS.forEach(q => {
+                pillars[q.pillarNum].total++;
+                if (checkedQuestions[q.id]) {
+                    pillars[q.pillarNum].checked++;
+                    if (userAnswers[q.id] === q.answer) {
+                        totalCorrect++;
+                        pillars[q.pillarNum].ok++;
+                    }
+                }
+            });
+
+            const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+            document.getElementById('diag-score').textContent = `${totalCorrect}/10`;
+            document.getElementById('diag-percent').textContent = `${pct}%`;
+
+            const statusEl = document.getElementById('diag-status');
+            const msgEl = document.getElementById('diag-message');
+
+            if (checkedCount === 0) {
+                statusEl.textContent = 'Aguardando respostas';
+                statusEl.className = 'text-[11px] font-bold uppercase tracking-wider bg-slate-800 text-amber-300 border border-slate-700 px-2.5 py-0.5 rounded-full';
+                msgEl.innerHTML = 'Confira as questões individualmente ou clique em <strong>"Corrigir Tudo e Gerar Diagnóstico"</strong> para acompanhar seu desempenho em tempo real nos 6 pilares de Coesão e Coerência.';
+            } else if (checkedCount < QUESTIONS.length) {
+                statusEl.textContent = `Parcial (${checkedCount}/10 conferidas)`;
+                statusEl.className = 'text-[11px] font-bold uppercase tracking-wider bg-indigo-950 text-indigo-300 border border-indigo-700 px-2.5 py-0.5 rounded-full';
+                msgEl.textContent = `Você já conferiu ${checkedCount} de 10 questões. Continue respondendo ou clique em "Corrigir Tudo e Gerar Diagnóstico" para fechar seu boletim completo.`;
+            } else {
+                statusEl.textContent = 'Diagnóstico Concluído';
+                statusEl.className = 'text-[11px] font-bold uppercase tracking-wider bg-emerald-950 text-emerald-300 border border-emerald-700 px-2.5 py-0.5 rounded-full';
+                if (pct >= 80) {
+                    msgEl.textContent = 'Excelente desempenho! Você está no ritmo competitivo das provas do CAp/UPE e IFPE. Pronto para avançar para a Parte 2 (Simulado Completo).';
+                } else if (pct >= 50) {
+                    msgEl.textContent = 'Bom avanço! Revise os pilares abaixo que ficaram em amarelo ou vermelho usando os atalhos diretos para as abas teóricas.';
+                } else {
+                    msgEl.textContent = 'Ótimo diagnóstico inicial! Use os botões abaixo para reler com calma cada pilar teórico e refaça os exercícios para consolidar a base.';
+                }
+            }
+
+            const pillarsBox = document.getElementById('diag-pillars');
+            pillarsBox.innerHTML = Object.entries(pillars).map(([num, data]) => {
+                const pPct = data.total > 0 ? Math.round((data.ok / data.total) * 100) : 0;
+                const hasChecked = data.checked > 0;
+                const barColor = !hasChecked ? 'bg-slate-600' : pPct >= 80 ? 'bg-emerald-500' : pPct >= 50 ? 'bg-amber-400' : 'bg-rose-500';
+                const txtColor = !hasChecked ? 'text-slate-400' : pPct >= 80 ? 'text-emerald-400' : pPct >= 50 ? 'text-amber-300' : 'text-rose-400';
+
+                let footerAction = `<p class="text-[11px] font-semibold text-slate-400">Aguardando conferência das questões deste pilar.</p>`;
+                if (hasChecked && pPct >= 80 && data.checked === data.total) {
+                    footerAction = `<p class="text-[11px] font-semibold text-emerald-400">Pilar dominado!</p>`;
+                } else if (hasChecked && pPct < 80) {
+                    footerAction = `
+                        <button type="button" onclick="revisarPilar(${num})" class="text-xs font-bold text-indigo-300 hover:text-white bg-indigo-950/70 hover:bg-indigo-600 border border-indigo-700 px-3 py-1.5 rounded-lg transition">
+                            Revisar Aba ${num} na Teoria &rarr;
+                        </button>
+                    `;
+                }
+
+                return `
+                    <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-sm font-bold text-slate-100">${data.name}</p>
+                            <span class="text-xs font-black ${txtColor}">${data.ok}/${data.total} (${pPct}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+                            <div class="${barColor} h-2 rounded-full transition-all duration-300" style="width: ${pPct}%"></div>
+                        </div>
+                        ${footerAction}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function gradeAll() {
+            QUESTIONS.forEach(q => {
+                checkedQuestions[q.id] = true;
+                paintFeedback(q.id);
+            });
+
+            updateDiagnostics();
+            document.getElementById('diagnostico').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            eliminatedOptions = {};
+            checkedQuestions = {};
+            renderQuiz();
+            updateDiagnostics();
+            showBanner('Exercícios limpos! Você já pode refazer a bateria do zero.');
+        }
+
+        // Inicialização
+        renderQuiz();
+        updateDiagnostics();
+    </script>
+</body>
+</html>
