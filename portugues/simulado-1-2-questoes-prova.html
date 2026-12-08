@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado 1.2 (Parte 2) - 40 Questões de Prova: Tipologias e Gêneros Textuais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-eliminated {
+            opacity: 0.45;
+            text-decoration: line-through;
+            background-color: #f8fafc;
+        }
+        .nav-dot {
+            transition: all 0.15s ease;
+        }
+        .nav-dot:hover {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-24">
+
+    <!-- Header Padrão Dark Slate-900 -->
+    <header class="bg-slate-900 text-white p-6 md:p-8 shadow-xl rounded-b-3xl mb-6 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-52 h-52 bg-emerald-500 rounded-full opacity-25 blur-3xl"></div>
+        <div class="absolute left-1/4 -bottom-14 w-48 h-48 bg-indigo-500 rounded-full opacity-25 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto">
+            <div class="flex flex-wrap items-center gap-2 mb-5">
+                <a href="../index.html" class="inline-flex items-center text-slate-300 hover:text-white font-semibold transition text-xs md:text-sm bg-slate-800/80 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg border border-slate-700">
+                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Painel Inicial
+                </a>
+                <a href="aula-1-2-teoria-fixacao.html" class="inline-flex items-center text-slate-300 hover:text-white font-semibold transition text-xs md:text-sm bg-slate-800/60 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg border border-slate-700">
+                    &larr; Parte 1: Teoria &amp; Fixação (1.2)
+                </a>
+            </div>
+
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Língua Portuguesa • 1.2</span>
+                        <span class="bg-slate-800 text-indigo-300 border border-slate-700 text-xs font-bold px-2.5 py-1 rounded-full">Parte 2 de 2 • Bateria Oficial de 40 Questões</span>
+                    </div>
+                    <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">Simulado: Tipologias e Gêneros Textuais</h1>
+                    <p class="text-slate-400 text-sm md:text-base font-medium mt-1">40 Questões Padrão Banca (A–E) • 11 Textos Base &amp; Multimodais • Foco CAp/UPE &amp; IFPE</p>
+                </div>
+
+                <!-- Painel de Status + Cronômetro -->
+                <div class="bg-slate-800/90 backdrop-blur border border-slate-700 px-4 py-3 rounded-2xl flex flex-wrap items-center gap-4 shadow-inner w-full lg:w-auto justify-between">
+                    <div>
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Respondidas</p>
+                        <p class="text-xl font-black text-emerald-400"><span id="header-answered">0</span>/40</p>
+                    </div>
+                    <div class="h-9 w-px bg-slate-700"></div>
+                    <div>
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Revisão 🚩</p>
+                        <p class="text-xl font-black text-amber-400" id="header-flagged">0</p>
+                    </div>
+                    <div class="h-9 w-px bg-slate-700"></div>
+                    <div class="flex items-center gap-2.5">
+                        <div>
+                            <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Tempo (80 min)</p>
+                            <p id="timer-display" class="text-xl font-black font-mono text-indigo-300">80:00</p>
+                        </div>
+                        <button type="button" id="timer-toggle-btn" onclick="toggleTimer()" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold text-white border border-slate-600 transition" title="Iniciar ou pausar cronômetro">
+                            ▶ Iniciar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra Sticky de Controles, Modo e Progresso -->
+    <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm mb-6">
+        <div class="max-w-6xl mx-auto px-4 py-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Seletor de Modo -->
+                <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                    <button type="button" id="mode-treino-btn" onclick="setMode('treino')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm">
+                        Modo Treino (Feedback por questão)
+                    </button>
+                    <button type="button" id="mode-prova-btn" onclick="setMode('prova')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900">
+                        Modo Prova (Sem spoilers até o fim)
+                    </button>
+                </div>
+
+                <!-- Filtros Rápidos -->
+                <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+                    <button type="button" onclick="setFilter('all')" id="flt-all" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white transition">Todas (40)</button>
+                    <button type="button" onclick="setFilter('unanswered')" id="flt-unanswered" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Em branco</button>
+                    <button type="button" onclick="setFilter('flagged')" id="flt-flagged" class="px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">Revisão 🚩</button>
+                    <button type="button" onclick="setFilter('wrong')" id="flt-wrong" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">Erradas</button>
+                    <button type="button" onclick="toggleMapDrawer()" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
+                        Mapa (01–40)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Progresso + Filtro por Habilidade -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 flex-1">
+                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                        <div id="top-progress-bar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="top-progress-pct" class="text-xs font-extrabold text-slate-700 min-w-[38px] text-right">0%</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <label for="skill-filter" class="text-xs font-bold text-slate-500 whitespace-nowrap">Eixo:</label>
+                    <select id="skill-filter" onchange="onSkillFilterChange(this.value)" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700 focus:ring-2 focus:ring-indigo-500">
+                        <option value="all">Todas as habilidades (40)</option>
+                        <option value="Tipo vs. Gênero e Heterogeneidade">Tipo vs. Gênero e Heterogeneidade (7)</option>
+                        <option value="Narração e Descrição">Narração e Descrição (5)</option>
+                        <option value="Exposição vs. Argumentação">Exposição vs. Argumentação (8)</option>
+                        <option value="Injunção e Prescrição">Injunção e Prescrição (5)</option>
+                        <option value="Gêneros Jornalísticos, Literários e Multimodais">Jornalísticos, Literários e Multimodais (7)</option>
+                        <option value="Finalidade, Suporte, Digitais e Funções da Linguagem">Suporte, Digitais e Funções da Linguagem (8)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Gaveta Retrátil: Mapa Interativo de 40 Questões -->
+            <div id="question-map-drawer" class="hidden pt-2 border-t border-slate-200 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Cartão-Resposta Navegável (clique para ir à questão)</span>
+                    <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-500">
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-200 inline-block"></span> Em branco</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-600 inline-block"></span> Respondida</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Revisão</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> Certa</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500 inline-block"></span> Errada</span>
+                    </div>
+                </div>
+                <div id="question-map-grid" class="grid grid-cols-8 sm:grid-cols-10 md:grid-cols-20 gap-1.5"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 space-y-8">
+
+        <!-- Banner Orientativo do Simulado -->
+        <section class="bg-white rounded-3xl border border-slate-200 p-5 md:p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Instruções da Bateria Oficial</span>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    Use <strong>✂</strong> para riscar distratores eliminados e <strong>🚩</strong> para marcar questões difíceis para revisão. No <strong>Modo Prova</strong>, o cronômetro simula 2 minutos por questão (80 min) e bloqueia o gabarito até a entrega final. Seu progresso é salvo automaticamente.
+                </p>
+            </div>
+            <button type="button" onclick="resetSimulado()" class="shrink-0 text-xs font-bold text-slate-600 hover:text-rose-700 bg-slate-50 hover:bg-rose-50 border border-slate-300 hover:border-rose-300 px-4 py-2.5 rounded-xl transition">
+                Zerar Simulado
+            </button>
+        </section>
+
+        <!-- Aviso quando filtro não retorna questões -->
+        <div id="empty-filter-msg" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
+            <p class="text-base font-bold text-slate-700">Nenhuma questão corresponde ao filtro selecionado.</p>
+            <button type="button" onclick="clearAllFilters()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">Mostrar todas as 40 questões</button>
+        </div>
+
+        <!-- Container Dinâmico das 40 Questões + Textos Base -->
+        <section id="simulado-container" class="space-y-8"></section>
+
+        <!-- Botão de Entrega e Correção Geral -->
+        <section class="pt-2">
+            <button type="button" id="finish-simulado-btn" onclick="gradeSimulado()" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg transition text-base md:text-lg flex items-center justify-center gap-2.5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Entregar Simulado e Gerar Diagnóstico Completo (40 Questões)
+            </button>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO DE DIAGNÓSTICO COMPLETO (EXIBIDA APÓS ENTREGA)  -->
+        <!-- ===================================================== -->
+        <section id="diagnostico" class="hidden fade-in bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-xl border border-slate-700 space-y-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-5 pb-6 border-b border-slate-800">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Boletim Oficial • Simulado Tópico 1.2</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold">Resultado: <span id="final-score" class="text-indigo-400">0/40</span></h2>
+                    <p id="final-message" class="text-slate-300 text-sm max-w-2xl"></p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 w-full md:w-auto">
+                    <div class="bg-slate-800 px-4 py-3 rounded-2xl border border-slate-700 text-center">
+                        <p class="text-[11px] uppercase text-slate-400 font-bold">Acerto</p>
+                        <p id="final-percent" class="text-2xl font-black text-emerald-400">0%</p>
+                    </div>
+                    <div class="bg-slate-800 px-4 py-3 rounded-2xl border border-slate-700 text-center">
+                        <p class="text-[11px] uppercase text-slate-400 font-bold">Erros</p>
+                        <p id="final-wrong" class="text-2xl font-black text-rose-400">0</p>
+                    </div>
+                    <div class="bg-slate-800 px-4 py-3 rounded-2xl border border-slate-700 text-center">
+                        <p class="text-[11px] uppercase text-slate-400 font-bold">Tempo</p>
+                        <p id="final-time" class="text-xl font-black font-mono text-indigo-300 mt-0.5">00:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desempenho por Eixo / Habilidade -->
+            <div>
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">Desempenho por Eixo de Habilidade (6 Pilares)</h3>
+                <div id="skill-report" class="grid md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            </div>
+
+            <!-- Desempenho por Nível de Dificuldade -->
+            <div>
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">Desempenho por Nível de Dificuldade</h3>
+                <div id="level-report" class="grid sm:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- Caderno Automático de Erros -->
+            <div id="error-notebook-box" class="bg-slate-800/70 rounded-2xl p-5 border border-slate-700">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-rose-400">Caderno de Erros — Revisão Prioritária</h3>
+                    <button type="button" onclick="setFilter('wrong'); document.getElementById('simulado-container').scrollIntoView({behavior:'smooth'});" class="text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white px-3 py-1.5 rounded-lg transition">
+                        Filtrar apenas as erradas na tela
+                    </button>
+                </div>
+                <div id="error-notebook-list" class="flex flex-wrap gap-2"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- AÇÕES FINAIS (SEMPRE VISÍVEIS NA PÁGINA)              -->
+        <!-- ===================================================== -->
+        <section id="acoes-finais" class="bg-slate-900 text-white rounded-3xl p-6 md:p-7 border border-slate-700 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                <button type="button" onclick="resetSimulado()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm transition">
+                    Refazer Simulado Completo
+                </button>
+                <a href="./aula-1-2-teoria-fixacao.html" class="w-full sm:w-auto text-center px-5 py-3 rounded-xl bg-slate-800/60 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold text-sm transition">
+                    &larr; Revisar Teoria (Aula 1.2)
+                </a>
+            </div>
+            <a href="./aula-1-3-teoria-fixacao.html" class="w-full sm:w-auto inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 px-7 rounded-xl shadow-lg transition text-sm md:text-base">
+                Avançar para a Aula 1.3 &rarr;
+            </a>
+        </section>
+
+    </main>
+
+    <script>
+        const STORAGE_KEY = 'simulado_1_2_questoes_prova_v1';
+        const TOTAL_TIME_SECONDS = 80 * 60; // 80 minutos (2 min por questão)
+
+        const TEXT_BLOCKS = {"T01": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-3\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto 01 • Crônica Literária (Questões 01 a 04)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Heterogeneidade • Narração &amp; Descrição</span>\n            </div>\n            <h3 class=\"text-xl font-extrabold text-white\">O relógio parado da estação antiga</h3>\n            <div class=\"space-y-3 text-sm md:text-base text-slate-200 leading-relaxed italic\">\n                <p>A plataforma principal da velha estação ferroviária conservava um ar de álbum esquecido. As colunas de ferro fundido tinham pintura verde-escura descascada nas bordas; os bancos de madeira pesada brilhavam, gastos por décadas de espera; no alto da fachada, um relógio circular de números romanos marcava sempre quatro e vinte, indiferente ao barulho das buzinas na avenida ao lado.</p>\n                <p>Naquela terça-feira, cheguei cedo demais para encontrar meu avô. Sentei-me sob o relógio imóvel, abri a mochila e comecei a folhear um caderno antigo que ele me pedira para devolver. De súbito, um vento morno levantou uma folha solta de dentro do caderno e a levou pelos trilhos desativados. Saltei do banco, corri alguns metros pela calçada de pedra e consegui alcançá-la antes que caísse na vala. Era um bilhete de trem de 1978, amarelado, com o nome de minha avó escrito a lápis no verso.</p>\n                <p>Penso hoje que preservamos prédios históricos não por apego ao passado morto, mas porque a memória concreta de uma cidade ensina às novas gerações de onde vieram. Demolir lugares que guardam histórias coletivas é apagar páginas inteiras da nossa própria identidade urbana.</p>\n            </div>\n            <p class=\"text-xs text-slate-400 not-italic pt-1\">Texto autoral elaborado no estilo das provas do IFPE / CAp-UPE.</p>\n        </div>\n    ", "T02": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto 02 • Comparação Jornalística (Questões 05 a 08)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Notícia vs. Reportagem</span>\n            </div>\n            <div class=\"grid md:grid-cols-2 gap-4\">\n                <div class=\"bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2\">\n                    <span class=\"inline-block text-[11px] font-extrabold uppercase tracking-wider text-sky-400 bg-sky-950/60 px-2.5 py-1 rounded-md border border-sky-800\">Texto 02-A</span>\n                    <h4 class=\"font-extrabold text-white text-base\">Biblioteca pública reabre após reforma no centro do Recife</h4>\n                    <p class=\"text-xs md:text-sm text-slate-200 leading-relaxed\">\n                        A Biblioteca Municipal reabriu as portas na manhã desta segunda-feira (14), após oito meses de obras estruturais. Segundo a Secretaria de Cultura, o espaço recebeu novo sistema de climatização, rampa de acessibilidade e 4 mil novos volumes. O atendimento ocorre de segunda a sexta, das 8h às 18h, com entrada gratuita.\n                    </p>\n                </div>\n                <div class=\"bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2\">\n                    <span class=\"inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-md border border-emerald-800\">Texto 02-B</span>\n                    <h4 class=\"font-extrabold text-white text-base\">Por que os jovens voltaram a lotar as bibliotecas de bairro?</h4>\n                    <p class=\"text-xs md:text-sm text-slate-200 leading-relaxed\">\n                        Em pleno auge das telas, um movimento silencioso chama atenção em quatro capitais do Nordeste: o aumento de 38% no empréstimo de livros físicos por estudantes entre 13 e 19 anos nos últimos três anos. Nossa equipe visitou sete unidades, ouviu bibliotecários, sociólogos e leitores. “Aqui ninguém me interrompe com notificações”, relata Beatriz, 15 anos. Para a pesquisadora Lúcia Nogueira, os clubes de leitura em redes sociais impulsionaram a busca por espaços presenciais de encontro e estudo.\n                    </p>\n                </div>\n            </div>\n        </div>\n    ", "T03": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto 03 • Imprensa Opinativa (Questões 09 a 12)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Editorial vs. Artigo de Opinião</span>\n            </div>\n            <div class=\"grid md:grid-cols-2 gap-4\">\n                <div class=\"bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2\">\n                    <span class=\"inline-block text-[11px] font-extrabold uppercase tracking-wider text-indigo-300 bg-indigo-950/70 px-2.5 py-1 rounded-md border border-indigo-700\">Texto 03-A • Opinião do Diário (sem assinatura)</span>\n                    <h4 class=\"font-extrabold text-white text-base\">Ensino técnico é ponte para o futuro produtivo</h4>\n                    <p class=\"text-xs md:text-sm text-slate-200 leading-relaxed\">\n                        A ampliação das matrículas no ensino médio integrado à educação profissional precisa deixar de ser promessa de campanha para virar política de Estado permanente. Este jornal defende que investir em laboratórios, bolsas de permanência e parcerias com o setor produtivo reduz a evasão escolar e eleva a renda média da juventude. Postergar essa agenda equivale a desperdiçar o maior potencial demográfico do país.\n                    </p>\n                </div>\n                <div class=\"bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2\">\n                    <span class=\"inline-block text-[11px] font-extrabold uppercase tracking-wider text-amber-300 bg-amber-950/70 px-2.5 py-1 rounded-md border border-amber-700\">Texto 03-B • Por Prof. Henrique Vasconcelos, educador</span>\n                    <h4 class=\"font-extrabold text-white text-base\">A sala de aula que escuta o território</h4>\n                    <p class=\"text-xs md:text-sm text-slate-200 leading-relaxed\">\n                        Em meus vinte anos lecionando na rede pública, aprendi que nenhum currículo funciona quando ignora a realidade dos alunos. Quando conectamos química à qualidade da água do bairro ou matemática ao orçamento familiar, o desinteresse cede lugar à curiosidade. Defendo, portanto, que a escola forme não apenas bons candidatos a exames, mas cidadãos capazes de investigar e transformar o lugar onde vivem.\n                    </p>\n                </div>\n            </div>\n        </div>\n    ", "T04": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto 04 • Eixo Injuntivo e Prescritivo (Questões 13 a 16)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Bula • Receita • Regimento</span>\n            </div>\n            <div class=\"grid md:grid-cols-3 gap-3 text-xs md:text-sm\">\n                <div class=\"bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-1.5\">\n                    <span class=\"text-[11px] font-extrabold uppercase text-emerald-400\">Fragmento 04-A</span>\n                    <p class=\"font-bold text-white\">Bolo de Rolo Tradicional</p>\n                    <p class=\"text-slate-300 leading-relaxed\">Bata a manteiga com o açúcar até formar um creme claro. Adicione as gemas uma a uma, incorpore a farinha peneirada e espalhe uma camada bem fina na assadeira untada. Asse por 4 minutos e enrole ainda quente com goiabada derretida.</p>\n                </div>\n                <div class=\"bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-1.5\">\n                    <span class=\"text-[11px] font-extrabold uppercase text-sky-400\">Fragmento 04-B</span>\n                    <p class=\"font-bold text-white\">Posologia e Conservação</p>\n                    <p class=\"text-slate-300 leading-relaxed\">Ingerir 1 comprimido a cada 8 horas, com água, conforme orientação médica. Conservar em temperatura ambiente (15 °C a 30 °C), protegido da luz e da umidade. Manter fora do alcance de crianças.</p>\n                </div>\n                <div class=\"bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-1.5\">\n                    <span class=\"text-[11px] font-extrabold uppercase text-rose-400\">Fragmento 04-C</span>\n                    <p class=\"font-bold text-white\">Regimento do Laboratório</p>\n                    <p class=\"text-slate-300 leading-relaxed\">Art. 7º É obrigatório o uso de jaleco fechado e calçado fechado durante todas as aulas práticas. Parágrafo único: o descumprimento desta norma impedirá a permanência do discente no ambiente, com registro em ata.</p>\n                </div>\n            </div>\n        </div>\n    ", "T05": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto 05 • Gêneros Multimodais (Questões 17 a 20)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Charge • Cartum • Tirinha</span>\n            </div>\n            <div class=\"grid md:grid-cols-2 gap-4\">\n                <!-- Quadro A: Cartum Atemporal (Quadro Único) -->\n                <div class=\"bg-white rounded-xl p-3 border border-slate-300 space-y-2\">\n                    <span class=\"inline-block text-[11px] font-extrabold uppercase text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded\">Imagem 05-A (Quadro Único)</span>\n                    <svg viewBox=\"0 0 360 220\" class=\"w-full h-auto\" role=\"img\" aria-label=\"Cartum em quadro único mostrando um casal jantando à luz de velas em um restaurante, ambos olhando para telas de celular enquanto o garçom oferece uma tomada de energia na bandeja\">\n                        <rect x=\"6\" y=\"6\" width=\"348\" height=\"208\" rx=\"8\" fill=\"#fffbeb\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n                        <!-- Mesa e toalha -->\n                        <rect x=\"85\" y=\"135\" width=\"160\" height=\"70\" rx=\"4\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/>\n                        <rect x=\"78\" y=\"130\" width=\"174\" height=\"14\" rx=\"4\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/>\n                        <!-- Vela no centro -->\n                        <rect x=\"160\" y=\"106\" width=\"10\" height=\"24\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/>\n                        <ellipse cx=\"165\" cy=\"100\" rx=\"4\" ry=\"7\" fill=\"#f97316\"/>\n                        <!-- Pessoa esquerda olhando celular -->\n                        <circle cx=\"105\" cy=\"88\" r=\"16\" fill=\"#fed7aa\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                        <path d=\"M98 104 L92 130 L122 130 L114 104 Z\" fill=\"#4f46e5\"/>\n                        <rect x=\"118\" y=\"102\" width=\"11\" height=\"18\" rx=\"2\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/>\n                        <!-- Pessoa direita olhando celular -->\n                        <circle cx=\"225\" cy=\"88\" r=\"16\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                        <path d=\"M214 104 L208 130 L238 130 L232 104 Z\" fill=\"#0d9488\"/>\n                        <rect x=\"200\" y=\"102\" width=\"11\" height=\"18\" rx=\"2\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/>\n                        <!-- Garçom trazendo régua de tomadas -->\n                        <circle cx=\"305\" cy=\"76\" r=\"15\" fill=\"#fed7aa\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                        <rect x=\"291\" y=\"92\" width=\"28\" height=\"65\" rx=\"6\" fill=\"#0f172a\"/>\n                        <line x1=\"252\" y1=\"112\" x2=\"294\" y2=\"112\" stroke=\"#334155\" stroke-width=\"3\"/>\n                        <rect x=\"256\" y=\"101\" width=\"32\" height=\"10\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n                        <circle cx=\"264\" cy=\"106\" r=\"1.8\" fill=\"#0f172a\"/><circle cx=\"272\" cy=\"106\" r=\"1.8\" fill=\"#0f172a\"/><circle cx=\"280\" cy=\"106\" r=\"1.8\" fill=\"#0f172a\"/>\n                        <!-- Balão do Garçom -->\n                        <rect x=\"18\" y=\"14\" width=\"265\" height=\"44\" rx=\"10\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n                        <polygon points=\"275,58 292,67 283,52\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n                        <line x1=\"274\" y1=\"56\" x2=\"284\" y2=\"52\" stroke=\"#ffffff\" stroke-width=\"3\"/>\n                        <text x=\"150\" y=\"33\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0f172a\">“Para o jantar romântico, o casal prefere</text>\n                        <text x=\"150\" y=\"48\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#4f46e5\">vinho tinto ou um carregador turbo?”</text>\n                    </svg>\n                </div>\n\n                <!-- Quadro B: Charge Datada -->\n                <div class=\"bg-white rounded-xl p-3 border border-slate-300 space-y-2\">\n                    <span class=\"inline-block text-[11px] font-extrabold uppercase text-rose-700 bg-rose-50 px-2 py-0.5 rounded\">Imagem 05-B (Publicado em jornal após temporal urbano)</span>\n                    <svg viewBox=\"0 0 360 220\" class=\"w-full h-auto\" role=\"img\" aria-label=\"Charge de jornal mostrando uma avenida alagada com placa Obra de Drenagem Concluída enquanto um cidadão rema um barco de papel para ir trabalhar\">\n                        <rect x=\"6\" y=\"6\" width=\"348\" height=\"208\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n                        <!-- Água alagando a rua -->\n                        <path d=\"M8 145 Q50 135 90 145 T170 145 T250 145 T352 145 L352 212 L8 212 Z\" fill=\"#38bdf8\" opacity=\"0.85\"/>\n                        <path d=\"M20 175 Q60 168 100 175 T180 175 T260 175 T340 175\" stroke=\"#0284c7\" stroke-width=\"2\" fill=\"none\"/>\n                        <!-- Placa semi-submersa -->\n                        <rect x=\"242\" y=\"88\" width=\"6\" height=\"75\" fill=\"#475569\"/>\n                        <rect x=\"182\" y=\"54\" width=\"144\" height=\"44\" rx=\"5\" fill=\"#fef08a\" stroke=\"#854d0e\" stroke-width=\"2\"/>\n                        <text x=\"254\" y=\"72\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"800\" fill=\"#713f12\">PREFEITURA INFORMA:</text>\n                        <text x=\"254\" y=\"87\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"800\" fill=\"#b91c1c\">DRENAGEM 100% PRONTA!</text>\n                        <!-- Barquinho e passageiro com pasta -->\n                        <polygon points=\"48,158 146,158 130,180 64,180\" fill=\"#7c2d12\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                        <circle cx=\"96\" cy=\"126\" r=\"14\" fill=\"#fed7aa\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                        <rect x=\"84\" y=\"140\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#1e293b\"/>\n                        <line x1=\"108\" y1=\"145\" x2=\"148\" y2=\"195\" stroke=\"#78350f\" stroke-width=\"3.5\"/>\n                        <!-- Balão do cidadão -->\n                        <rect x=\"16\" y=\"16\" width=\"160\" height=\"46\" rx=\"10\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n                        <polygon points=\"88,62 96,78 104,62\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n                        <line x1=\"89\" y1=\"62\" x2=\"103\" y2=\"62\" stroke=\"#ffffff\" stroke-width=\"3\"/>\n                        <text x=\"96\" y=\"35\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"700\" fill=\"#0f172a\">“Pelo menos hoje o ônibus</text>\n                        <text x=\"96\" y=\"50\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"700\" fill=\"#0f172a\">virou transporte aquático!”</text>\n                    </svg>\n                </div>\n            </div>\n        </div>\n    ", "T06": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto 06 • Divulgação Científica vs. Verbete (Questões 21 a 24)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Tipologia Expositiva &amp; Metalinguagem</span>\n            </div>\n            <div class=\"grid md:grid-cols-2 gap-4\">\n                <div class=\"bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2\">\n                    <span class=\"inline-block text-[11px] font-extrabold uppercase tracking-wider text-sky-400 bg-sky-950/60 px-2.5 py-1 rounded-md border border-sky-800\">Texto 06-A • Verbete de Dicionário</span>\n                    <p class=\"text-xs md:text-sm text-slate-200 leading-relaxed font-serif\">\n                        <strong class=\"text-white text-base\">manguezal</strong> <em>(man.gue.zal)</em> s.m. <strong>1.</strong> Ecossistema costeiro de transição entre os ambientes terrestre e marinho, característico de regiões tropicais e subtropicais, sujeito ao regime das marés. <strong>2.</strong> Terreno alagadiço e lamacento onde cresce o mangue. [Pl.: manguezais.]\n                    </p>\n                </div>\n                <div class=\"bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2\">\n                    <span class=\"inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-md border border-emerald-800\">Texto 06-B • Artigo de Divulgação Científica</span>\n                    <p class=\"text-xs md:text-sm text-slate-200 leading-relaxed\">\n                        Você sabia que o manguezal funciona como uma espécie de “berçário natural” do oceano? Suas raízes aéreas retêm sedimentos, filtram poluentes e protegem a costa contra a erosão. Segundo biólogos da UFPE, um único hectare de mangue preservado pode estocar até quatro vezes mais carbono do que uma floresta terrestre equivalente.\n                    </p>\n                </div>\n            </div>\n        </div>\n    ", "T07": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto 07 • Cultura: Sinopse vs. Resenha Crítica (Questões 25 a 27)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Síntese vs. Avaliação</span>\n            </div>\n            <div class=\"grid md:grid-cols-2 gap-4\">\n                <div class=\"bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2\">\n                    <span class=\"inline-block text-[11px] font-extrabold uppercase tracking-wider text-slate-300 bg-slate-700 px-2.5 py-1 rounded-md\">Texto 07-A • Quarta capa do livro</span>\n                    <p class=\"text-xs md:text-sm text-slate-200 leading-relaxed\">\n                        Em <em>“Vidas Secas”</em>, Graciliano Ramos narra a trajetória de Fabiano, Sinhá Vitória, os dois filhos e a cachorra Baleia em sua retirada pelo sertão nordestino assolado pela seca. Dividido em treze capítulos independentes, o romance acompanha o ciclo de esperança fugaz e de partida forçada de uma família marcada pela escassez.\n                    </p>\n                </div>\n                <div class=\"bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2\">\n                    <span class=\"inline-block text-[11px] font-extrabold uppercase tracking-wider text-purple-300 bg-purple-950/70 px-2.5 py-1 rounded-md border border-purple-700\">Texto 07-B • Revista Literária</span>\n                    <p class=\"text-xs md:text-sm text-slate-200 leading-relaxed\">\n                        Relançado em edição comentada, <em>“Vidas Secas”</em> confirma por que permanece uma das obras-primas mais contundentes da literatura brasileira. A prosa seca e econômica de Graciliano Ramos traduz, na própria sintaxe enxuta, a aridez da paisagem e o silenciamento social de Fabiano. Embora alguns leitores jovens estranhem inicialmente a ausência de diálogos longos, o capítulo dedicado à cachorra Baleia entrega um dos momentos mais comoventes do romance moderno. Leitura obrigatória.\n                    </p>\n                </div>\n            </div>\n        </div>\n    ", "T08": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-3\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto 08 • Carta Aberta / Mobilização Cívica (Questões 28 a 30)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Esfera Pública &amp; Argumentação</span>\n            </div>\n            <div class=\"bg-slate-800/80 border border-slate-700 rounded-xl p-5 space-y-3 text-xs md:text-sm text-slate-200 leading-relaxed\">\n                <p class=\"font-bold text-amber-300 uppercase tracking-wider\">Carta Aberta à Comunidade Escolar e à Secretaria de Mobilidade</p>\n                <p>Recife, 18 de março de 2026.</p>\n                <p>Nós, estudantes, mães, pais e docentes da Escola Estadual Parque das Águas, vimos a público solicitar providências urgentes quanto à sinalização viária em frente ao portão principal da instituição. Nos últimos seis meses, a faixa de pedestres perdeu completamente a visibilidade e o semáforo de botoeira permanece inoperante nos horários de entrada e saída.</p>\n                <p>Solicitamos, portanto, a pintura imediata da faixa elevada, o reparo do semáforo e a presença de agentes de trânsito nos horários de pico. Garantir a travessia segura de mais de 900 estudantes não é favor: é dever básico do poder público.</p>\n                <p class=\"font-semibold text-slate-300\">Atenciosamente,<br>Grêmio Estudantil e Conselho Escolar Parque das Águas.</p>\n            </div>\n        </div>\n    ", "T09": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto 09 • Gêneros Digitais &amp; Suporte (Questões 31 a 34)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">E-mail Formal vs. Avaliação Online</span>\n            </div>\n            <div class=\"grid md:grid-cols-2 gap-4\">\n                <div class=\"bg-white text-slate-800 p-4 rounded-xl border border-slate-300 text-xs md:text-sm space-y-2\">\n                    <div class=\"border-b border-slate-200 pb-2 text-xs text-slate-500\">\n                        <p><strong>Para:</strong> secretaria.academica@campus.edu.br</p>\n                        <p><strong>Assunto:</strong> Solicitação de 2ª via de declaração de matrícula</p>\n                    </div>\n                    <p>Prezada Coordenação,</p>\n                    <p>Venho, por meio deste e-mail, solicitar a emissão da segunda via da minha declaração de vínculo escolar, necessária para renovação do passe estudantil. Seguem em anexo meu documento de identidade e o número de matrícula (2026-0419).</p>\n                    <p>Agradeço antecipadamente pela atenção.<br>Atenciosamente, <strong>Mariana Alves</strong>.</p>\n                </div>\n\n                <div class=\"bg-white text-slate-800 p-4 rounded-xl border border-slate-300 text-xs md:text-sm space-y-2\">\n                    <div class=\"flex items-center justify-between border-b border-slate-200 pb-2\">\n                        <span class=\"font-extrabold text-slate-900\">Avaliação verificada • App LojaTech</span>\n                        <span class=\"text-amber-500 font-black\">★★★★☆ 4,0</span>\n                    </div>\n                    <p class=\"font-bold text-slate-900\">“Fone confortável, mas o cabo poderia ser mais resistente”</p>\n                    <p class=\"text-slate-700\">Uso há 3 semanas para assistir às videoaulas e o isolamento acústico é excelente pelo preço. Porém, o fio enrola com facilidade na mochila. Recomendo para quem estuda em casa, mas sugiro guardar sempre no estojo.</p>\n                    <p class=\"text-[11px] text-slate-400\">👍 47 pessoas acharam esta avaliação útil</p>\n                </div>\n            </div>\n        </div>\n    ", "T10": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto 10 • Conto Curto vs. Fábula (Questões 35 a 37)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Gêneros Narrativos &amp; Intencionalidade</span>\n            </div>\n            <div class=\"bg-slate-800/80 border border-slate-700 rounded-xl p-5 space-y-3 text-xs md:text-sm text-slate-200 leading-relaxed italic\">\n                <p class=\"not-italic font-extrabold text-emerald-400\">O Bem-te-vi e o Espelho d’Água</p>\n                <p>Orgulhoso do canto afinado, um bem-te-vi pousou na beira de um açude e viu seu reflexo na água calma. Julgando tratar-se de um rival invasor, passou a manhã inteira bicando a superfície e gritando ameaças, sem perceber que perdia a hora de colher os frutos maduros da goiabeira vizinha. Quando o sol baixou, o pássaro estava rouco, faminto e cercado apenas pelas ondas que ele próprio agitara.</p>\n                <p class=\"not-italic font-bold text-amber-300\">Moral: Quem gasta toda a energia combatendo inimigos imaginários acaba negligenciando o que realmente o sustenta.</p>\n            </div>\n        </div>\n    ", "T11": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto 11 • Poema Metalinguístico &amp; Funções da Linguagem (Questões 38 a 40)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Funções da Linguagem &amp; Síntese Geral</span>\n            </div>\n            <div class=\"bg-slate-800/80 border border-slate-700 rounded-xl p-5 max-w-xl mx-auto text-sm text-slate-100 leading-relaxed italic space-y-2\">\n                <p class=\"not-italic font-extrabold text-indigo-300 text-base\">Ofício do Verso</p>\n                <p>Escrever um poema não é enfeitar o vento:<br>\n                é escolher o verbo exato, podar o excesso,<br>\n                escutar o peso de cada sílaba no silêncio<br>\n                até que a palavra simples acenda o papel.</p>\n                <p>Se a frase mente, o ritmo tropeça;<br>\n                se o verso respira, a língua inteira desperta.</p>\n            </div>\n        </div>\n    "};
+        const QUESTIONS = [{"id": 1, "beforeText": "T01", "skill": "Tipo vs. Gênero e Heterogeneidade", "level": "Essencial", "prompt": "O Texto 01 (<em>“O relógio parado da estação antiga”</em>) é um exemplo clássico de <strong>heterogeneidade tipológica</strong>. Observando a progressão dos três parágrafos, assinale a alternativa que identifica corretamente a sequência tipológica predominante em cada um deles, respectivamente (1º, 2º e 3º).", "options": {"A": "Descritivo — Narrativo — Argumentativo.", "B": "Narrativo — Injuntivo — Descritivo.", "C": "Argumentativo — Descritivo — Expositivo.", "D": "Expositivo — Prescritivo — Narrativo.", "E": "Descritivo — Expositivo — Injuntivo."}, "answer": "A", "explanation": "<p><strong>Gabarito A:</strong> O 1º parágrafo retrata o cenário estático da estação (<em>descritivo</em>); o 2º relata o episódio com ações sucessivas no pretérito perfeito (<em>narrativo</em>); o 3º defende uma tese explícita sobre a preservação de prédios históricos (<em>argumentativo</em>).</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>B, D, E:</strong> Não há sequências injuntivas ou prescritivas (ordens/normas) no texto.</li><li><strong>C:</strong> Inverte completamente a ordem — o texto abre descrevendo o espaço e só argumenta no fechamento.</li></ul>"}, {"id": 2, "skill": "Narração e Descrição", "level": "Essencial", "prompt": "No <strong>primeiro parágrafo</strong> do Texto 01, a atmosfera nostálgica da estação ferroviária é construída por marcas linguísticas próprias da descrição. Qual opção comprova essa afirmação?", "options": {"A": "Verbos no imperativo afirmativo convocando o leitor a restaurar o prédio.", "B": "Emprego de verbos no pretérito imperfeito (“conservava”, “tinham”, “brilhavam”, “marcava”) aliado a adjetivos e locuções adjetivas (“verde-escura”, “pesada”, “circular”).", "C": "Sequência de verbos de ação pontual no pretérito perfeito (“saltei”, “corri”, “consegui”) acelerando o ritmo.", "D": "Citação de dados estatísticos e entrevistas com arquitetos especializados em ferrovias.", "E": "Presença exclusiva de conectivos de finalidade e conclusão típicos de textos jurídicos."}, "answer": "B", "explanation": "<p><strong>Gabarito B:</strong> A descrição “congela” o tempo por meio de <strong>verbos no pretérito imperfeito</strong> (indicando estado/duração) combinados a forte <strong>caracterização adjetiva</strong>.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A e E:</strong> Marcas de textos injuntivos/prescritivos, ausentes no 1º parágrafo.</li><li><strong>C:</strong> Esses verbos pertencem ao <em>2º parágrafo</em> (sequência narrativa), pegadinha clássica de localização.</li><li><strong>D:</strong> Característica de reportagem investigativa, inexistente no texto.</li></ul>"}, {"id": 3, "skill": "Narração e Descrição", "level": "Intermediário", "prompt": "Quanto ao <strong>foco narrativo</strong> e à estrutura do enredo no segundo parágrafo do Texto 01, é correto afirmar que o texto apresenta", "options": {"A": "narrador observador em 3ª pessoa, distante dos fatos e alheio às lembranças familiares.", "B": "narrador onisciente neutro que nunca participa das ações relatadas.", "C": "narrador-personagem em 1ª pessoa (“cheguei”, “Sentei-me”, “Saltei”) que vivencia um pequeno conflito (a folha levada pelo vento) e descobre um objeto afetivo no desfecho.", "D": "estrutura puramente poética em versos livres, sem marcação de tempo ou espaço.", "E": "relato jornalístico impessoal voltado a noticiar o fechamento de linhas férreas em 1978."}, "answer": "C", "explanation": "<p><strong>Gabarito C:</strong> Os verbos e pronomes em 1ª pessoa (<em>cheguei, meu avô, Sentei-me, corri</em>) confirmam o <strong>narrador-personagem</strong>; o vento levando a folha inaugura o conflito/clímax, resolvido ao recuperar o bilhete de 1978.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A e B:</strong> Contrariam a presença inequívoca da 1ª pessoa.</li><li><strong>D:</strong> O texto está em prosa e demarca tempo (“Naquela terça-feira”) e espaço (“plataforma”).</li><li><strong>E:</strong> O bilhete de 1978 é memória afetiva, não notícia de fechamento de ferrovias.</li></ul>"}, {"id": 4, "skill": "Tipo vs. Gênero e Heterogeneidade", "level": "Intermediário", "prompt": "Embora incorpore descrição e reflexão final, o Texto 01 classifica-se, quanto ao <strong>gênero textual</strong>, como uma <strong>crônica</strong>. Qual conjunto de traços confirma esse gênero?", "options": {"A": "Obrigatoriedade de assinatura de um conselho editorial e linguagem jurídica.", "B": "Presença de personagens animais falantes e uma moral explícita ao final.", "C": "Foco exclusivo em explicar cientificamente o funcionamento mecânico de relógios antigos.", "D": "Recorte breve do cotidiano (espera na estação), tom intimista/reflexivo e transição natural de um episódio banal para uma reflexão sobre a memória urbana.", "E": "Estrutura rígida em artigos e parágrafos numerados com penalidades administrativas."}, "answer": "D", "explanation": "<p><strong>Gabarito D:</strong> A <strong>crônica</strong> nasce de fatos simples do cotidiano (esperar o avô na estação), tem linguagem acessível/intimista e frequentemente desemboca em uma reflexão humana ou social.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A:</strong> Traço de editorial/lei.</li><li><strong>B:</strong> Traço da <em>fábula</em>.</li><li><strong>C:</strong> Traço de texto expositivo/técnico.</li><li><strong>E:</strong> Traço de texto normativo/prescritivo.</li></ul>"}, {"id": 5, "skill": "Gêneros Jornalísticos, Literários e Multimodais", "level": "Essencial", "prompt": "Comparando os Textos 02-A e 02-B, ambos da esfera jornalística, assinale a alternativa que identifica corretamente seus gêneros e a principal diferença entre eles.", "options": {"A": "Ambos são editoriais opinativos, pois defendem a privatização das bibliotecas públicas.", "B": "O Texto 02-A é uma crônica humorística e o Texto 02-B é um verbete de enciclopédia.", "C": "O Texto 02-A é um anúncio publicitário pago e o Texto 02-B é uma carta do leitor.", "D": "O Texto 02-A é uma reportagem investigativa de fôlego e o Texto 02-B é uma nota de rodapé.", "E": "O Texto 02-A é uma <strong>notícia</strong> (relato curto e imediato de um fato pontual), enquanto o Texto 02-B é uma <strong>reportagem</strong> (aprofundamento temático com dados, visitas e depoimentos)."}, "answer": "E", "explanation": "<p><strong>Gabarito E:</strong> A <strong>notícia</strong> (02-A) informa rapidamente um fato recém-ocorrido (reabertura da biblioteca na segunda-feira). A <strong>reportagem</strong> (02-B) investiga uma tendência mais ampla (jovens nas bibliotecas), trazendo levantamento de 3 anos, visita a 7 unidades e entrevistas.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A, B, C:</strong> Gêneros totalmente incompatíveis com a estrutura jornalística informativa dos textos.</li><li><strong>D:</strong> Inverte os conceitos de notícia e reportagem.</li></ul>"}, {"id": 6, "skill": "Gêneros Jornalísticos, Literários e Multimodais", "level": "Essencial", "prompt": "No jornalismo informativo, o primeiro parágrafo de uma notícia costuma concentrar as informações essenciais do fato — recurso conhecido como <strong>lide (lead)</strong>. No Texto 02-A, quais perguntas do lide são respondidas diretamente?", "options": {"A": "O quê (reabertura da Biblioteca Municipal), quando (manhã de segunda-feira, 14), por que/após quê (oito meses de obras) e como funciona o atendimento.", "B": "Apenas a biografia completa do secretário de cultura e suas preferências literárias.", "C": "Somente a opinião pessoal do repórter sobre a qualidade arquitetônica da rampa.", "D": "Um passo a passo detalhado de como construir estantes de madeira em casa.", "E": "Uma crítica cinematográfica sobre filmes gravados em bibliotecas históricas."}, "answer": "A", "explanation": "<p><strong>Gabarito A:</strong> O lide jornalístico responde às perguntas básicas (<em>O quê? Quem? Quando? Onde? Como? Por quê?</em>) logo na abertura para garantir leitura rápida e objetiva.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>B, C, D, E:</strong> Trazem informações inexistentes no texto (extrapolação) ou incompatíveis com a imparcialidade da notícia.</li></ul>"}, {"id": 7, "skill": "Exposição vs. Argumentação", "level": "Intermediário", "prompt": "No Texto 02-B, a inserção da fala entre aspas de Beatriz (“Aqui ninguém me interrompe com notificações”) e da análise da pesquisadora Lúcia Nogueira cumpre a função discursiva de", "options": {"A": "transformar o texto em ficção fantástica sem compromisso com a realidade.", "B": "dar polifonia, credibilidade e aprofundamento investigativo à reportagem, combinando depoimento de personagem real e explicação de especialista.", "C": "impor regras obrigatórias sob pena de multa aos usuários das bibliotecas.", "D": "substituir todos os dados numéricos por sentimentos íntimos do jornalista em 1ª pessoa.", "E": "provar que as redes sociais destruíram completamente o hábito da leitura jovem."}, "answer": "B", "explanation": "<p><strong>Gabarito B:</strong> Ouvir <em>fontes diversificadas</em> (um leitor comum + uma especialista) é marca registrada da reportagem, ampliando a confiabilidade e explicando o fenômeno investigado.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A e C:</strong> Não há ficção nem norma punitiva.</li><li><strong>D:</strong> O texto traz dados numéricos (“38%”, “sete unidades”) e não expressa sentimentos do repórter.</li><li><strong>E (Contradição):</strong> A pesquisadora diz exatamente o oposto — que clubes de leitura em redes sociais <em>impulsionaram</em> a busca por bibliotecas.</li></ul>"}, {"id": 8, "skill": "Finalidade, Suporte, Digitais e Funções da Linguagem", "level": "Essencial", "prompt": "Tanto no Texto 02-A quanto no Texto 02-B, qual <strong>função da linguagem</strong> predomina em razão da finalidade comunicativa central desses gêneros?", "options": {"A": "Função emotiva, pois o foco recai sobre os desabafos subjetivos do autor.", "B": "Função fática, pois os textos servem apenas para testar se o canal de áudio funciona.", "C": "Função referencial (ou denotativa), pois ambos privilegiam a transmissão objetiva de informações sobre fatos e fenômenos da realidade.", "D": "Função metalinguística, pois explicam regras gramaticais de concordância verbal.", "E": "Função poética, pois são estruturados em versos rimados com ritmo musical."}, "answer": "C", "explanation": "<p><strong>Gabarito C:</strong> Notícias e reportagens têm foco no <strong>referente/contexto</strong> (fatos reais, horários, dados, depoimentos), caracterizando a <strong>função referencial</strong>.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A:</strong> Foco no emissor (1ª pessoa emotiva) não domina o jornalismo informativo.</li><li><strong>B, D, E:</strong> Não há teste de canal, explicação do código linguístico nem estrutura em versos.</li></ul>"}, {"id": 9, "skill": "Gêneros Jornalísticos, Literários e Multimodais", "level": "Essencial", "prompt": "Os Textos 03-A e 03-B pertencem à esfera jornalística opinativa e defendem pontos de vista sobre educação. O que distingue <strong>precisamente</strong> o gênero do Texto 03-A em relação ao Texto 03-B?", "options": {"A": "O Texto 03-A é uma notícia neutra, enquanto o Texto 03-B é uma entrevista.", "B": "O Texto 03-A é uma biografia, enquanto o Texto 03-B é um edital escolar.", "C": "Ambos são textos puramente descritivos, sem qualquer tese ou opinião.", "D": "O Texto 03-A é um <strong>editorial</strong> (voz institucional do jornal, sem assinatura individual), enquanto o Texto 03-B é um <strong>artigo de opinião</strong> (assinado por um autor específico em 1ª pessoa).", "E": "O Texto 03-A é um conto ficcional, enquanto o Texto 03-B é uma bula informativa."}, "answer": "D", "explanation": "<p><strong>Gabarito D:</strong> A diferença clássica entre <strong>editorial</strong> (03-A: “Este jornal defende”, sem assinatura individual) e <strong>artigo de opinião</strong> (03-B: assinado pelo Prof. Henrique Vasconcelos, com marcas de experiência pessoal em 1ª pessoa) é uma das questões mais recorrentes no IFPE e CAp/UPE.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A, B, C, E:</strong> Atribuem gêneros ou neutralidade incompatíveis com textos explicitamente argumentativos.</li></ul>"}, {"id": 10, "skill": "Exposição vs. Argumentação", "level": "Intermediário", "prompt": "Que expressões presentes nos Textos 03-A e 03-B funcionam como <strong>marcas explícitas de argumentatividade</strong> (tese, modalização e articulação lógica)?", "options": {"A": "Apenas a menção ao substantivo “laboratórios” e ao número “vinte anos”.", "B": "Somente o título “Prof.” antes do nome do autor do segundo texto.", "C": "A presença exclusiva de verbos no pretérito imperfeito descrevendo paredes da escola.", "D": "A ausência total de operadores argumentativos em ambos os parágrafos.", "E": "Expressões como “precisa deixar de ser promessa”, “Este jornal defende”, “equivale a desperdiçar” (03-A) e “Defendo, portanto” (03-B)."}, "answer": "E", "explanation": "<p><strong>Gabarito E:</strong> Verbos de posicionamento (<em>defende / Defendo</em>), modalizadores de necessidade/juízo (<em>precisa deixar, desperdiçar</em>) e conectivos conclusivos (<em>portanto</em>) comprovam a tipologia <strong>dissertativo-argumentativa</strong>.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A e B:</strong> Isoladamente, substantivos ou títulos acadêmicos não garantem argumentação.</li><li><strong>C e D:</strong> Contrariam diretamente a materialidade dos dois textos.</li></ul>"}, {"id": 11, "skill": "Exposição vs. Argumentação", "level": "Intermediário", "prompt": "No Texto 03-B, o autor inicia escrevendo: <em>“Em meus vinte anos lecionando na rede pública, aprendi que nenhum currículo funciona quando ignora a realidade dos alunos.”</em> Essa estratégia argumentativa busca reforçar a persuasão principalmente por meio de", "options": {"A": "argumento de experiência/autoridade profissional, legitimando sua fala pela vivência prática em sala de aula.", "B": "ameaça jurídica com sanções penais contra professores que não concordem com ele.", "C": "enumeração de receitas culinárias para atrair a atenção do leitor.", "D": "ironia humorística típica de tirinhas de jornal.", "E": "neutralidade enciclopédica sem envolvimento do enunciador."}, "answer": "A", "explanation": "<p><strong>Gabarito A:</strong> Ao invocar seus “vinte anos lecionando na rede pública”, o articulista constrói seu <em>ethos</em> (credibilidade/autoridade experiencial) para sustentar a tese sobre contextualização do currículo.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>B, C, D:</strong> Elementos completamente estranhos ao texto.</li><li><strong>E:</strong> O enunciador se envolve diretamente em 1ª pessoa (“meus”, “aprendi”, “Defendo”).</li></ul>"}, {"id": 12, "skill": "Exposição vs. Argumentação", "level": "Avançado", "prompt": "Se um estudante precisasse reescrever o Texto 03-A transformando-o em um texto <strong>predominantemente expositivo</strong> (mantendo o assunto “ensino técnico”), que alteração seria <strong>indispensável</strong>?", "options": {"A": "Acrescentar exclamações indignadas e convocar manifestações de rua no último período.", "B": "Remover os juízos de valor e cobranças (“promessa de campanha”, “desperdiçar potencial”), limitando-se a explicar o que é o ensino médio integrado e apresentar dados objetivos sobre matrículas.", "C": "Transformar o texto em um diálogo fictício entre dois estudantes esperando o ônibus.", "D": "Substituir todos os verbos pelo modo imperativo para ensinar o aluno a se inscrever.", "E": "Inserir rimas alternadas e metáforas líricas sobre a juventude."}, "answer": "B", "explanation": "<p><strong>Gabarito B:</strong> Passar de <em>argumentativo</em> para <em>expositivo</em> exige retirar a defesa de tese e as avaliações subjetivas, priorizando definições, explicações e dados neutros.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A:</strong> Intensificaria ainda mais a argumentação/apelo.</li><li><strong>C:</strong> Transformaria em <em>narração</em>.</li><li><strong>D:</strong> Transformaria em <em>injunção</em>.</li><li><strong>E:</strong> Transformaria em gênero lírico/<em>função poética</em>.</li></ul>"}, {"id": 13, "skill": "Injunção e Prescrição", "level": "Essencial", "prompt": "Analise os três fragmentos do Texto 04 (04-A, 04-B e 04-C). O que os aproxima tipologicamente é o fato de pertencerem ao grande campo da <strong>injunção</strong>, pois todos", "options": {"A": "narram memórias de infância ocorridas em Pernambuco.", "B": "defendem uma tese política controversa por meio de estatísticas.", "C": "orientam ou determinam condutas e procedimentos a serem executados pelo destinatário.", "D": "retratam paisagens naturais usando verbos no pretérito imperfeito.", "E": "constroem humor ácido sobre celebridades contemporâneas."}, "answer": "C", "explanation": "<p><strong>Gabarito C:</strong> Receita (04-A), bula (04-B) e regimento (04-C) compartilham o propósito injuntivo de guiar ou regular o comportamento futuro do leitor.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A, B, D, E:</strong> Referem-se respectivamente a narração, argumentação, descrição e charge/humor.</li></ul>"}, {"id": 14, "skill": "Injunção e Prescrição", "level": "Intermediário", "prompt": "Considerando a distinção rigorosa entre <strong>injuntivo instrucional</strong> (orientativo) e <strong>prescritivo</strong> (coercitivo/normativo), assinale a alternativa correta acerca dos fragmentos do Texto 04.", "options": {"A": "O Fragmento 04-A é prescritivo, pois quem errar a receita do bolo sofre processo administrativo.", "B": "Nenhum dos três fragmentos possui caráter normativo ou obrigatório.", "C": "Os três fragmentos são igualmente prescritivos com força de lei federal.", "D": "O Fragmento 04-C destaca-se como <strong>prescritivo</strong>, pois impõe conduta obrigatória (“É obrigatório”) associada a sanção institucional (“impedirá a permanência... com registro em ata”).", "E": "O Fragmento 04-C é estritamente narrativo por mencionar aulas práticas no laboratório."}, "answer": "D", "explanation": "<p><strong>Gabarito D:</strong> O traço decisivo da <strong>prescrição</strong> é a obrigatoriedade institucional acompanhada de consequência/penalidade em caso de descumprimento — exatamente o que consta no Art. 7º e seu parágrafo único do Fragmento 04-C.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A e C:</strong> Receita culinária (04-A) é injunção instrucional/opcional, sem punição legal.</li><li><strong>B:</strong> Ignora a força normativa explícita de 04-C.</li><li><strong>E:</strong> Não relata história ocorrida no laboratório, mas dita regra permanente.</li></ul>"}, {"id": 15, "skill": "Injunção e Prescrição", "level": "Essencial", "prompt": "Observe as formas verbais usadas nos Fragmentos 04-A (“Bata”, “Adicione”, “Asse”) e 04-B (“Ingerir”, “Conservar”, “Manter”). Em termos morfossintáticos, essas escolhas mostram que a tipologia injuntiva pode se realizar respectivamente por meio de", "options": {"A": "pretérito mais-que-perfeito e futuro do pretérito.", "B": "gerúndio contínuo e particípio irregular.", "C": "pretérito imperfeito do subjuntivo e presente do indicativo narrativo.", "D": "locuções passivas analíticas e interjeições emotivas.", "E": "modo <strong>imperativo</strong> (instrução direta ao interlocutor) e <strong>infinitivo impessoal</strong> (orientação técnica generalizada)."}, "answer": "E", "explanation": "<p><strong>Gabarito E:</strong> Receitas costumam falar diretamente ao leitor com <strong>imperativo</strong> (<em>Bata, Adicione, Asse</em>); bulas e avisos técnicos frequentemente adotam o <strong>infinitivo impessoal</strong> com valor de ordem/recomendação (<em>Ingerir, Conservar, Manter</em>).</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A, B, C, D:</strong> Classificam incorretamente os tempos/modos verbais presentes nos trechos.</li></ul>"}, {"id": 16, "skill": "Injunção e Prescrição", "level": "Intermediário", "prompt": "Apesar de conter instruções no trecho apresentado (Fragmento 04-B), uma <strong>bula de medicamento</strong> completa costuma apresentar seções como “Composição” e “Como este medicamento funciona”. Isso demonstra que o gênero bula", "options": {"A": "articula sequências <strong>injuntivas</strong> (modo de usar, cuidados) com sequências <strong>expositivas/descritivas</strong> (composição química e mecanismo de ação).", "B": "é um gênero literário ficcional voltado ao entretenimento do paciente.", "C": "nunca admite outra tipologia além de ordens no imperativo.", "D": "possui função prioritariamente poética por utilizar termos técnicos da Farmacologia.", "E": "classifica-se como crônica médica por conter relatos pessoais do farmacêutico."}, "answer": "A", "explanation": "<p><strong>Gabarito A:</strong> Mais um caso clássico de heterogeneidade tipológica em gêneros reais: a bula instrui como tomar (<em>injunção</em>) e explica cientificamente a composição e os efeitos (<em>exposição</em>).</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>B, D, E:</strong> Atribuem caráter literário, poético ou cronístico inexistente.</li><li><strong>C (Termo Extremo):</strong> “Nunca admite” contraria a própria estrutura das seções citadas no enunciado.</li></ul>"}, {"id": 17, "skill": "Gêneros Jornalísticos, Literários e Multimodais", "level": "Essencial", "prompt": "Observe atentamente as Imagens 05-A e 05-B. Considerando o vínculo temporal com acontecimentos específicos e o alvo da crítica, assinale a classificação correta de cada gênero.", "options": {"A": "Ambas são tirinhas seriadas de ficção científica.", "B": "A Imagem 05-A é um <strong>cartum</strong> (crítica atemporal de costumes em quadro único), enquanto a Imagem 05-B é uma <strong>charge</strong> (sátira jornalística vinculada a fato urbano/político específico).", "C": "A Imagem 05-A é uma charge eleitoral datada e a Imagem 05-B é um gráfico estatístico.", "D": "Ambas são propagandas institucionais da prefeitura e de um restaurante.", "E": "A Imagem 05-A é um infográfico instrucional e a Imagem 05-B é uma fotografia documental."}, "answer": "B", "explanation": "<p><strong>Gabarito B:</strong> O <strong>cartum</strong> (05-A) critica um comportamento humano universal/atemporal (casais desconectados no jantar por causa do celular). A <strong>charge</strong> (05-B) satiriza uma contradição político-administrativa ligada a um fato noticioso datado (alagamento logo após anúncio de obra de drenagem).</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A:</strong> Ambas são de quadro único, não tirinhas seriadas.</li><li><strong>C:</strong> Inverte o conceito de charge e erra o segundo gênero.</li><li><strong>D e E:</strong> Ignoram completamente o caráter humorístico e crítico das ilustrações.</li></ul>"}, {"id": 18, "skill": "Gêneros Jornalísticos, Literários e Multimodais", "level": "Intermediário", "prompt": "Na Imagem 05-B, o efeito de humor crítico e ironia constrói-se fundamentalmente a partir", "options": {"A": "apenas do texto verbal do balão, sendo o desenho totalmente dispensável para entender a crítica.", "B": "da concordância harmônica entre a placa da prefeitura e a eficiência real do escoamento da água.", "C": "do contraste entre a linguagem verbal da placa (“DRENAGEM 100% PRONTA!”) e a linguagem não verbal (rua completamente alagada com cidadão remando).", "D": "de uma aula expositiva sobre o ciclo hidrológico das chuvas tropicais.", "E": "da defesa entusiasmada do transporte fluvial como opção turística da prefeitura."}, "answer": "C", "explanation": "<p><strong>Gabarito C:</strong> Em textos multimodais (charges/cartuns/tirinhas), o sentido nasce da <strong>integração verbal + não verbal</strong>. A ironia explode no choque entre o discurso oficial da placa (“100% pronta”) e a cena visual da enchente.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A:</strong> Sem ver a água e a placa, perde-se a contradição central.</li><li><strong>B e E (Leitura Literal):</strong> Não percebem a ironia crítica.</li><li><strong>D:</strong> Não se trata de texto didático sobre o ciclo da água.</li></ul>"}, {"id": 19, "skill": "Gêneros Jornalísticos, Literários e Multimodais", "level": "Intermediário", "prompt": "Na Imagem 05-A, a pergunta do garçom (<em>“o casal prefere vinho tinto ou um carregador turbo?”</em>) provoca humor por quebra de expectativa porque", "options": {"A": "mostra que o restaurante ficou sem energia elétrica devido a uma tempestade.", "B": "comprova que carregadores de celular são proibidos em locais públicos.", "C": "defende que jantares à luz de velas deveriam ser substituídos por reuniões virtuais.", "D": "substitui um item tradicional de romantismo (vinho) por um acessório tecnológico (carregador), satirizando a hiperconexão que esvazia a convivência presencial.", "E": "apresenta uma receita culinária passo a passo de harmonização de bebidas."}, "answer": "D", "explanation": "<p><strong>Gabarito D:</strong> A vela no centro da mesa cria o cenário de “jantar romântico”, mas os rostos presos às telas levam o garçom a oferecer uma régua de tomadas/carregador como se fosse parte do cardápio — crítica fina aos hábitos digitais.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A, B, C, E:</strong> Extrapolam ou distorcem completamente o sentido satírico da cena.</li></ul>"}, {"id": 20, "skill": "Tipo vs. Gênero e Heterogeneidade", "level": "Avançado", "prompt": "Por que uma <strong>charge</strong> publicada hoje sobre um decreto municipal recente pode se tornar difícil de compreender para um leitor daqui a vinte anos, ao contrário de um <strong>cartum</strong>?", "options": {"A": "Porque a charge é sempre escrita em língua estrangeira, enquanto o cartum usa apenas português.", "B": "Porque a charge nunca utiliza elementos visuais, dependendo somente de notas de rodapé.", "C": "Porque o cartum só pode ser publicado em livros de História, enquanto a charge só existe em redes sociais.", "D": "Porque a charge não possui nenhuma intenção crítica, ao passo que o cartum é sempre um documento legal.", "E": "Porque a charge exige <strong>conhecimento contextual datado</strong> (o fato noticioso do momento), enquanto o cartum aborda situações humanas universais e atemporais."}, "answer": "E", "explanation": "<p><strong>Gabarito E:</strong> A temporalidade é o divisor de águas cobrado nas provas: a <strong>charge</strong> dialoga com a agenda do dia (noticiário político/social imediato) e “envelhece” sem contexto histórico; o <strong>cartum</strong> permanece compreensível por décadas por tratar de costumes universais.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A, B, C, D:</strong> Contêm afirmações falsas ou extremos (“sempre”, “nunca”, “só”) sobre os dois gêneros.</li></ul>"}, {"id": 21, "skill": "Exposição vs. Argumentação", "level": "Essencial", "prompt": "Os Textos 06-A (verbete) e 06-B (divulgação científica) compartilham o mesmo tema (manguezal) e a predominância da tipologia <strong>dissertativo-expositiva</strong>. Contudo, eles se diferenciam quanto à linguagem e ao público-alvo porque", "options": {"A": "o Texto 06-A oferece definição concisa, metalinguística e padronizada (com silabação, classe gramatical e plural), enquanto o Texto 06-B usa tom mais dialogado (“Você sabia...?”), analogia (“berçário natural”) e dados de pesquisa para cativar o leitor leigo.", "B": "o Texto 06-A tenta convencer o leitor a comprar terrenos alagadiços, enquanto o Texto 06-B é um poema rimado.", "C": "o Texto 06-A narra uma aventura de pescadores e o Texto 06-B impõe multas ambientais em artigos numerados.", "D": "ambos empregam gírias informais e exclamações emocionais para desabafar sobre o clima.", "E": "o Texto 06-B evita qualquer referência científica para manter caráter puramente ficcional."}, "answer": "A", "explanation": "<p><strong>Gabarito A:</strong> Ambos pertencem ao eixo expositivo, mas cada gênero adapta o estilo à sua função: o <strong>verbete</strong> traz marcações lexicográficas rígidas (<em>man.gue.zal, s.m., Pl.</em>); a <strong>divulgação científica</strong> aproxima a ciência do público geral com pergunta retórica, metáfora didática e fonte universitária (UFPE).</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>B, C, D, E:</strong> Falsificam tanto o conteúdo quanto a linguagem dos dois textos.</li></ul>"}, {"id": 22, "skill": "Finalidade, Suporte, Digitais e Funções da Linguagem", "level": "Essencial", "prompt": "No Texto 06-A, a presença de informações sobre a própria palavra — separação silábica <em>(man.gue.zal)</em>, classe gramatical <em>(s.m.)</em>, acepções numeradas e forma de plural <em>([Pl.: manguezais.])</em> — evidencia o predomínio da função da linguagem", "options": {"A": "fática, centrada na manutenção do contato telefônico.", "B": "metalinguística, pois o código verbal é usado para explicar e descrever o próprio código (uma palavra da língua).", "C": "apelativa, voltada a ordenar que o leitor plante mudas de mangue.", "D": "emotiva, dedicada a expor as memórias afetivas do autor do dicionário.", "E": "poética, construída por jogos musicais de aliteração e assonância."}, "answer": "B", "explanation": "<p><strong>Gabarito B:</strong> O verbete de dicionário é o exemplo canônico de <strong>função metalinguística</strong> (junto à função referencial): a língua explicando a própria língua (morfologia, ortografia, sentido).</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A, C, D, E:</strong> Não correspondem ao foco centrado no código linguístico.</li></ul>"}, {"id": 23, "skill": "Exposição vs. Argumentação", "level": "Intermediário", "prompt": "No Texto 06-B, o autor abre com a pergunta <em>“Você sabia que o manguezal funciona como uma espécie de ‘berçário natural’ do oceano?”</em>. Qual é o efeito comunicativo dessa escolha em um texto de <strong>divulgação científica</strong>?", "options": {"A": "Provar que o autor desconhece a resposta e pede ajuda ao leitor para terminar o estudo.", "B": "Substituir o rigor científico por boatos populares sem base acadêmica.", "C": "Interagir diretamente com o leitor e traduzir um conceito ecológico complexo por meio de uma analogia acessível (“berçário natural”), sem perder a precisão da fonte (biólogos da UFPE).", "D": "Transformar o texto em uma entrevista pingue-pongue com um biólogo.", "E": "Dar uma ordem coercitiva sobre a pesca em áreas litorâneas."}, "answer": "C", "explanation": "<p><strong>Gabarito C:</strong> A divulgação científica faz a ponte entre a academia e o cidadão comum: usa perguntas engajadoras e metáforas didáticas (“berçário natural”) apoiadas em fontes científicas reais (UFPE).</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A:</strong> Trata-se de pergunta retórica/didática, não de dúvida real do autor.</li><li><strong>B:</strong> O texto cita pesquisa de biólogos da UFPE, mantendo rigor.</li><li><strong>D e E:</strong> Não há estrutura de entrevista nem comando normativo.</li></ul>"}, {"id": 24, "skill": "Tipo vs. Gênero e Heterogeneidade", "level": "Intermediário", "prompt": "Em qual dos pares abaixo temos, <strong>nesta exata ordem</strong>, um <em>tipo textual</em> seguido de um <em>gênero textual</em> que costuma utilizá-lo de forma predominante?", "options": {"A": "Verbete — Notícia.", "B": "Crônica — Conto.", "C": "Artigo de divulgação científica — Expositivo.", "D": "Dissertativo-expositivo — Verbete de dicionário.", "E": "Receita culinária — Bula de remédio."}, "answer": "D", "explanation": "<p><strong>Gabarito D:</strong> <em>Dissertativo-expositivo</em> é um <strong>tipo textual</strong>; <em>verbete de dicionário</em> é um <strong>gênero textual</strong> que o materializa socialmente.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A, B, E:</strong> Trazem dois gêneros em cada par.</li><li><strong>C (Pegadinha de ordem):</strong> Apresenta primeiro o <em>gênero</em> e depois o <em>tipo</em>, invertendo o comando.</li></ul>"}, {"id": 25, "skill": "Gêneros Jornalísticos, Literários e Multimodais", "level": "Essencial", "prompt": "Os Textos 07-A e 07-B tratam do romance <em>“Vidas Secas”</em>, de Graciliano Ramos. A diferença estrutural entre os dois permite classificá-los corretamente como", "options": {"A": "crônica (07-A) e editorial (07-B).", "B": "resenha crítica (07-A) e resumo escolar (07-B).", "C": "notícia policial (07-A) e manual de redação (07-B).", "D": "biografia do autor (07-A) e carta aberta (07-B).", "E": "<strong>sinopse / resumo</strong> (07-A, focado em apresentar objetivamente o enredo e a estrutura) e <strong>resenha crítica</strong> (07-B, que une contextualização à avaliação valorativa e recomendação)."}, "answer": "E", "explanation": "<p><strong>Gabarito E:</strong> O Texto 07-A (quarta capa) apenas sintetiza personagens, enredo e estrutura (13 capítulos), caracterizando a <strong>sinopse/resumo</strong>. O Texto 07-B julga a obra (“obras-primas mais contundentes”, “momentos mais comoventes”, “Leitura obrigatória”), definindo a <strong>resenha crítica</strong>.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>B (Inversão):</strong> Troca exatamente um gênero pelo outro.</li><li><strong>A, C, D:</strong> Completamente distantes da esfera literária/cultural dos textos.</li></ul>"}, {"id": 26, "skill": "Exposição vs. Argumentação", "level": "Intermediário", "prompt": "No Texto 07-B, o trecho <em>“Embora alguns leitores jovens estranhem inicialmente a ausência de diálogos longos, o capítulo dedicado à cachorra Baleia entrega um dos momentos mais comoventes do romance moderno”</em> revela uma estratégia argumentativa típica da resenha crítica. Qual é ela?", "options": {"A": "Concessão argumentativa: o resenhista reconhece uma possível dificuldade de leitura (“Embora... estranhem”) para, em seguida, reforçar o mérito estético superior da obra.", "B": "Contradição involuntária que invalida a recomendação final de leitura.", "C": "Cópia literal do último capítulo do romance sem intervenção do crítico.", "D": "Uso de linguagem prescritiva para proibir que jovens leiam livros sem diálogos.", "E": "Substituição da crítica literária por uma propaganda comercial de animais de estimação."}, "answer": "A", "explanation": "<p><strong>Gabarito A:</strong> O operador <strong>“Embora”</strong> introduz uma <em>concessão</em> (contra-argumento antecipado), estratégia sofisticada que mostra ponderação crítica e torna o elogio subsequente ainda mais convincente.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>B:</strong> Não há contradição, mas nuance crítica bem construída.</li><li><strong>C, D, E:</strong> Leitura distorcida ou absurda do trecho.</li></ul>"}, {"id": 27, "skill": "Finalidade, Suporte, Digitais e Funções da Linguagem", "level": "Intermediário", "prompt": "Observe o suporte indicado acima do Texto 07-A (<em>“Quarta capa do livro”</em>). De que modo esse suporte condiciona a finalidade comunicativa da sinopse?", "options": {"A": "Obriga a revelar integralmente o desfecho surpreendente de todos os capítulos (spoilers).", "B": "Direciona o texto a ser breve e instigante, apresentando a premissa central da obra para despertar o interesse de compra ou leitura na livraria/biblioteca.", "C": "Exige que o texto contenha pelo menos cinco páginas de referências bibliográficas acadêmicas.", "D": "Impede que sejam citados o nome do autor e os personagens principais.", "E": "Transforma a sinopse em um contrato jurídico assinado entre editora e leitor."}, "answer": "B", "explanation": "<p><strong>Gabarito B:</strong> O espaço físico restrito da quarta capa (contracapa) exige síntese precisa e atrativa para situar o potencial leitor em poucos segundos sem entregar tudo.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A:</strong> Sinopses evitam spoilers justamente para estimular a leitura.</li><li><strong>C, D, E:</strong> Contrariam frontalmente o formato real da contracapa apresentada.</li></ul>"}, {"id": 28, "skill": "Exposição vs. Argumentação", "level": "Essencial", "prompt": "O Texto 08 exemplifica o gênero <strong>carta aberta</strong>. Diferentemente de uma carta pessoal íntima, esse gênero pertence à esfera pública e caracteriza-se por", "options": {"A": "circular em sigilo absoluto entre dois familiares, sem qualquer intenção de repercussão social.", "B": "relatar ficcionalmente uma viagem escolar em linguagem repleta de gírias.", "C": "dirigir-se publicamente a autoridades e à sociedade, combinando voz coletiva (“Nós...”), exposição de um problema comunitário e reivindicações argumentadas.", "D": "limitar-se a listar os horários das aulas da Escola Estadual Parque das Águas.", "E": "aplicar multas automáticas aos motoristas da avenida, substituindo o Código de Trânsito."}, "answer": "C", "explanation": "<p><strong>Gabarito C:</strong> A <strong>carta aberta</strong> usa a estrutura epistolar (local, data, destinatário, saudação, despedida, assinatura coletiva) para levar uma demanda de interesse público ao debate social e pressionar autoridades.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A:</strong> Define a carta pessoal privada, oposta à carta aberta.</li><li><strong>B, D, E:</strong> Não correspondem nem ao registro formal nem ao poder jurídico do gênero (a carta <em>solicita</em>, não aplica multas).</li></ul>"}, {"id": 29, "skill": "Injunção e Prescrição", "level": "Intermediário", "prompt": "No terceiro parágrafo do Texto 08, a comunidade escolar afirma: <em>“Solicitamos, portanto, a pintura imediata da faixa elevada, o reparo do semáforo e a presença de agentes de trânsito...”</em>. Esse trecho combina", "options": {"A": "descrição de paisagem natural e lirismo nostálgico.", "B": "narração de contos folclóricos e suspense dramático.", "C": "metalinguagem gramatical e definição de dicionário.", "D": "articulação conclusiva (“portanto”) com caráter <strong>apelativo/reivindicatório</strong>, direcionando ações concretas ao poder público sem perder o tom formal.", "E": "injunção culinária em modo imperativo informal."}, "answer": "D", "explanation": "<p><strong>Gabarito D:</strong> A carta aberta encadeia o diagnóstico do problema (2º parágrafo) com o pedido formal de soluções (“Solicitamos, portanto...”), unindo argumentação e apelo cívico respeitoso ao interlocutor institucional.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A, B, C, E:</strong> Descrevem sequências ou registros ausentes no documento.</li></ul>"}, {"id": 30, "skill": "Finalidade, Suporte, Digitais e Funções da Linguagem", "level": "Avançado", "prompt": "Em relação ao <strong>nível de registro linguístico</strong> e ao <strong>interlocutor</strong> no Texto 08, assinale a análise correta.", "options": {"A": "O texto adota registro excessivamente coloquial por ser assinado também pelo Grêmio Estudantil.", "B": "O uso da 1ª pessoa do plural (“Nós... vimos a público”, “Solicitamos”) expressa indecisão dos signatários quanto ao problema.", "C": "O gênero carta aberta proíbe a menção a datas, locais e assinaturas para proteger o anonimato.", "D": "O último período (“não é favor: é dever básico do poder público”) quebra a formalidade com uma ofensa pessoal gratuita.", "E": "O emprego da norma-padrão formal (“vimos a público”, “Atenciosamente”) adequa-se à esfera institucional e confere seriedade à reivindicação coletiva."}, "answer": "E", "explanation": "<p><strong>Gabarito E:</strong> A adequação linguística ao gênero e ao interlocutor (Secretaria de Mobilidade e comunidade) justifica o emprego da norma-padrão formal e do plural representativo (“Nós”).</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A:</strong> O registro é formal, mesmo envolvendo estudantes.</li><li><strong>B:</strong> O plural marca força coletiva, não indecisão.</li><li><strong>C:</strong> Carta aberta exige identificação pública dos signatários para ter legitimidade.</li><li><strong>D:</strong> O fechamento é firme e cidadão, sem ofensa pessoal.</li></ul>"}, {"id": 31, "skill": "Finalidade, Suporte, Digitais e Funções da Linguagem", "level": "Essencial", "prompt": "Os dois textos reunidos no Texto 09 circulam em <strong>ambientes digitais</strong>, mas pertencem a gêneros e situações comunicativas diferentes. Assinale a alternativa que os caracteriza corretamente.", "options": {"A": "O primeiro é um <strong>e-mail formal institucional</strong> (solicitação acadêmica com campo de assunto, vocativo formal e despedida), e o segundo é uma <strong>avaliação/resenha de consumidor</strong> (classificação por estrelas + prós e contras de um produto).", "B": "Ambos são mensagens instantâneas íntimas sem nenhuma organização estrutural.", "C": "O primeiro é uma notícia esportiva e o segundo é um edital de licitação pública.", "D": "O primeiro é uma propaganda de loja virtual e o segundo é uma reclamação jurídica oficial em cartório.", "E": "Ambos pertencem exclusivamente ao gênero literário crônica digital."}, "answer": "A", "explanation": "<p><strong>Gabarito A:</strong> Os dois textos mostram a diversidade da esfera digital: o <strong>e-mail formal</strong> mantém convenções da correspondência institucional adaptadas ao suporte (Para/Assunto/Anexo); a <strong>avaliação de produto</strong> mistura sistema multimodal (estrelas, ícone de utilidade) com mini-resenha crítica de uso real.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>B, C, D, E:</strong> Descaracterizam os gêneros digitais claramente exibidos no Texto 09.</li></ul>"}, {"id": 32, "skill": "Finalidade, Suporte, Digitais e Funções da Linguagem", "level": "Intermediário", "prompt": "Na avaliação do aplicativo LojaTech (Texto 09), o usuário concede 4 estrelas, destaca o conforto e o isolamento acústico, mas ressalva que o cabo enrola com facilidade, concluindo com uma recomendação condicionada. Essa construção revela predomínio da tipologia", "options": {"A": "estritamente prescritiva, impondo sanções criminais à fabricante do fone.", "B": "argumentativo-avaliativa (com apoio descritivo/experiencial), pois emite juízos de valor justificados pela experiência de uso para orientar futuros compradores.", "C": "puramente narrativa de ficção fantástica, sem conexão com a realidade comercial.", "D": "exclusivamente metalinguística, explicando a etimologia da palavra “acústico”.", "E": "fática, dedicada apenas a cumprimentar outros usuários do aplicativo."}, "answer": "B", "explanation": "<p><strong>Gabarito B:</strong> Avaliações de consumidores funcionam como <em>pequenas resenhas críticas</em> digitais: apresentam ponderação (“excelente pelo preço. Porém, o fio enrola...”) e recomendação fundamentada.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A, C, D, E:</strong> Atribuem funções ou tipologias incompatíveis com a finalidade do gênero.</li></ul>"}, {"id": 33, "skill": "Finalidade, Suporte, Digitais e Funções da Linguagem", "level": "Essencial", "prompt": "No e-mail enviado por Mariana Alves (Texto 09), o preenchimento claro do campo <strong>“Assunto: Solicitação de 2ª via de declaração de matrícula”</strong> cumpre papel fundamental no gênero porque", "options": {"A": "substitui integralmente a necessidade de escrever o corpo da mensagem e informar o número de matrícula.", "B": "serve apenas como enfeite estético exigido pelos servidores de internet.", "C": "sintetiza de imediato o objetivo comunicativo da mensagem, facilitando a triagem e o atendimento rápido pela secretaria.", "D": "restringe o e-mail a um público infantil que não lê textos longos.", "E": "comprova que o e-mail só pode ser utilizado em situações de extrema informalidade."}, "answer": "C", "explanation": "<p><strong>Gabarito C:</strong> O campo <em>Assunto</em> é um elemento composicional próprio do gênero e-mail: resume a finalidade da mensagem antes mesmo de sua abertura, otimizando a comunicação institucional.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A:</strong> O corpo do e-mail continua essencial para detalhar o pedido e os anexos.</li><li><strong>B, D, E:</strong> Contrariam a funcionalidade e a formalidade do gênero.</li></ul>"}, {"id": 34, "skill": "Tipo vs. Gênero e Heterogeneidade", "level": "Avançado", "prompt": "Em relação ao surgimento dos <strong>gêneros digitais</strong> (como e-mail, podcast, meme, tutorial em vídeo e avaliação em loja online), a linguística textual ensina que eles", "options": {"A": "aboliram definitivamente os cinco tipos textuais tradicionais (narrar, descrever, expor, argumentar e injungir).", "B": "não podem ser considerados gêneros textuais verdadeiros, pois existem apenas em telas eletrônicas.", "C": "dispensam qualquer convenção comunicativa, sendo produzidos sem nenhum propósito social.", "D": "ampliam o conjunto aberto de gêneros ao adaptar práticas comunicativas já existentes (como cartas, resenhas e programas de rádio) às possibilidades interativas e multimodais da internet.", "E": "eliminam totalmente a norma-padrão da língua portuguesa em todas as esferas profissionais."}, "answer": "D", "explanation": "<p><strong>Gabarito D:</strong> Como mostra a teoria de gêneros (Marcuschi/Bakhtin), os gêneros são <em>dinâmicos e historicamente situados</em>: muitos gêneros digitais reconfiguram gêneros anteriores (e-mail &harr; carta; avaliação online &harr; resenha; thread &harr; artigo curto), incorporando hipertexto e interatividade sem abolir as tipologias clássicas.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A, B, C, E:</strong> Reproduzem preconceitos comuns ou afirmações falsas sobre a cultura escrita digital.</li></ul>"}, {"id": 35, "skill": "Narração e Descrição", "level": "Essencial", "prompt": "O Texto 10 (<em>“O Bem-te-vi e o Espelho d’Água”</em>) pertence ao gênero <strong>fábula</strong>. Que conjunto de características estruturais confirma inequivocamente essa classificação?", "options": {"A": "Narrativa extensa em dezenas de capítulos, com análise psicológica realista de personagens históricos.", "B": "Relato jornalístico de um caso verídico registrado por biólogos em um açude.", "C": "Texto injuntivo que ensina técnicas de observação de aves silvestres.", "D": "Estrutura dramática escrita em diálogos teatrais com rubricas de iluminação.", "E": "Narrativa breve e alegórica protagonizada por animal com comportamentos humanos (orgulho, rivalidade), encerrada por uma <strong>moral</strong> explícita de caráter educativo."}, "answer": "E", "explanation": "<p><strong>Gabarito E:</strong> A <strong>fábula</strong> distingue-se entre os gêneros narrativos curtos pela <em>personificação (prosopopeia)</em> de animais que encarnam vícios/virtudes humanos e pela intenção didático-moralizante (muitas vezes resumida na frase final “Moral:”).</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A:</strong> Descreve o <em>romance realista</em>.</li><li><strong>B, C, D:</strong> Referem-se respectivamente a notícia, manual e peça teatral.</li></ul>"}, {"id": 36, "skill": "Narração e Descrição", "level": "Intermediário", "prompt": "No Texto 10, embora a sequência global seja narrativa, a frase final (<em>“Moral: Quem gasta toda a energia combatendo inimigos imaginários acaba negligenciando o que realmente o sustenta”</em>) introduz uma guinada tipológica porque", "options": {"A": "generaliza a lição da história particular em uma sentença reflexiva/expositivo-argumentativa de alcance universal, usando verbos no presente atemporal (“gasta”, “acaba”, “sustenta”).", "B": "inicia uma nova sequência de ações no pretérito perfeito com outros animais do açude.", "C": "descreve minuciosamente as cores das penas do bem-te-vi e o formato das folhas da goiabeira.", "D": "apresenta um conjunto de artigos jurídicos com multas ambientais.", "E": "contradiz o desfecho da história, afirmando que o pássaro fez bem em brigar com o reflexo."}, "answer": "A", "explanation": "<p><strong>Gabarito A:</strong> Na fábula, o corpo da narrativa usa o passado (<em>pousou, viu, passou</em>) para contar um caso singular; a moral muda para o <strong>presente gnômico/atemporal</strong> (<em>gasta, acaba, sustenta</em>) para formular um ensinamento geral válido para qualquer época.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>B, C, D:</strong> Não ocorrem na frase final.</li><li><strong>E (Contradição):</strong> A moral critica exatamente a atitude do pássaro.</li></ul>"}, {"id": 37, "skill": "Narração e Descrição", "level": "Avançado", "prompt": "Se compararmos a <strong>fábula</strong> (Texto 10) a um <strong>conto moderno</strong> de ficção, qual afirmação estabelece corretamente uma diferença frequente entre esses dois gêneros narrativos?", "options": {"A": "A fábula nunca possui enredo nem conflito, enquanto o conto sempre traz animais falantes.", "B": "A fábula possui intenção alegórica e didático-moral explicitamente voltada a ensinar uma conduta, ao passo que o conto moderno geralmente dispensa a “moral” fechada, deixando a interpretação aberta ao leitor.", "C": "O conto é sempre um texto jornalístico real, enquanto a fábula é um relatório científico.", "D": "Ambos os gêneros pertencem exclusivamente à tipologia prescritiva.", "E": "A fábula exige necessariamente versos decassílabos, enquanto o conto proíbe o uso de narrador em 3ª pessoa."}, "answer": "B", "explanation": "<p><strong>Gabarito B:</strong> Ambos são gêneros narrativos curtos, mas a <strong>fábula</strong> tem finalidade exemplar/pedagógica (alegoria + ensinamento moral), enquanto o <strong>conto moderno</strong> prioriza a condensação dramática, a sugestão e a abertura interpretativa.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A:</strong> Inverte os traços dos dois gêneros.</li><li><strong>C, D, E:</strong> Afirmações falsas sobre conto e fábula (ambos são ficcionais narrativos e podem usar 3ª pessoa).</li></ul>"}, {"id": 38, "skill": "Finalidade, Suporte, Digitais e Funções da Linguagem", "level": "Intermediário", "prompt": "Leia o poema <em>“Ofício do Verso”</em> (Texto 11). Além da evidente <strong>função poética</strong> (trabalho estético com ritmo e imagens como “acenda o papel”), que outra função da linguagem estrutura centralmente o tema desse poema?", "options": {"A": "Função fática, pois o eu lírico apenas testa se o leitor consegue ouvi-lo.", "B": "Função apelativa comercial, pois tenta vender um curso pago de caligrafia.", "C": "Função <strong>metalinguística</strong>, pois o poema reflete sobre o próprio ato de escrever poemas, escolhendo verbos, sílabas e ritmo.", "D": "Função referencial jornalística, pois noticia a publicação de um livro em 2026.", "E": "Função prescritiva jurídica, pois regulamenta os direitos autorais no Brasil."}, "answer": "C", "explanation": "<p><strong>Gabarito C:</strong> Um poema que fala sobre <em>como fazer um poema</em> (“Escrever um poema... escolher o verbo exato, podar o excesso, escutar o peso de cada sílaba”) é o exemplo clássico de <strong>função metalinguística</strong> combinada à <strong>função poética</strong>.</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A, B, D, E:</strong> Não guardam qualquer relação com a temática autorreflexiva dos versos.</li></ul>"}, {"id": 39, "skill": "Tipo vs. Gênero e Heterogeneidade", "level": "Avançado", "prompt": "Em provas de Língua Portuguesa, é fundamental não confundir <strong>suporte textual</strong> com <strong>gênero textual</strong>. Assinale a alternativa em que os três itens listados são <strong>exclusivamente suportes textuais</strong> (e não gêneros).", "options": {"A": "Crônica — Bula — Editorial.", "B": "Jornal impresso — Outdoor — Resenha crítica.", "C": "Notícia — Cartum — Podcast.", "D": "Livro impresso — Outdoor — Embalagem de produto.", "E": "Fábula — Carta aberta — Revista eletrônica."}, "answer": "D", "explanation": "<p><strong>Gabarito D:</strong> <strong>Suporte</strong> é o meio físico ou virtual que fixa e faz circular os gêneros (<em>livro, outdoor, embalagem, jornal, site, mural</em>). Um mesmo suporte pode abrigar vários gêneros (o livro pode conter contos, receitas ou poemas; a embalagem carrega tabela nutricional, modo de preparo e propaganda).</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>A e C:</strong> Trazem apenas <em>gêneros</em>.</li><li><strong>B e E:</strong> Misturam suportes (jornal, outdoor, revista) com gêneros (resenha crítica, fábula, carta aberta).</li></ul>"}, {"id": 40, "skill": "Tipo vs. Gênero e Heterogeneidade", "level": "Avançado", "prompt": "Para encerrar o simulado, analise as quatro situações comunicativas abaixo:<br>\n        <div class=\"my-3 space-y-2 text-xs md:text-sm bg-slate-50 p-4 rounded-xl border border-slate-200 font-normal text-slate-700\">\n            <p><strong>1.</strong> Um guia de museu detalha a arquitetura, as cores e as texturas de um painel de azulejos do século XVII.</p>\n            <p><strong>2.</strong> Um edital de processo seletivo determina os documentos obrigatórios e prevê desclassificação para quem descumprir o prazo.</p>\n            <p><strong>3.</strong> Um colunista assina um texto semanal sustentando que o transporte escolar gratuito deveria alcançar também o turno noturno.</p>\n            <p><strong>4.</strong> Uma enciclopédia escolar explica o processo de fotossíntese em linguagem impessoal e clara, sem defesa de tese polêmica.</p>\n        </div>\n        Assinale a alternativa que associa corretamente, <strong>na ordem (1, 2, 3 e 4)</strong>, a tipologia textual predominante em cada situação.", "options": {"A": "Narrativa — Injuntiva opcional — Expositiva — Argumentativa.", "B": "Expositiva — Narrativa — Descritiva — Prescritiva.", "C": "Descritiva — Argumentativa — Prescritiva — Narrativa.", "D": "Injuntiva — Expositiva — Argumentativa — Descritiva.", "E": "Descritiva — Prescritiva — Argumentativa — Expositiva."}, "answer": "E", "explanation": "<p><strong>Gabarito E:</strong> Mapeamento exato das quatro situações:</p><ul class='list-disc pl-5 mt-1 space-y-1 text-xs'><li><strong>1 (Descritiva):</strong> Detalhamento visual/sensorial de um objeto (cores, texturas, arquitetura).</li><li><strong>2 (Prescritiva):</strong> Normas obrigatórias de edital com penalidade (desclassificação).</li><li><strong>3 (Argumentativa):</strong> Colunista sustentando ponto de vista (“deveria alcançar”).</li><li><strong>4 (Expositiva):</strong> Explicação impessoal de fenômeno científico sem polêmica.</li></ul>"}];
+
+        let state = {
+            mode: 'treino', // 'treino' | 'prova'
+            answers: {},
+            eliminated: {},
+            flagged: {},
+            checked: {},
+            submitted: false,
+            elapsedSeconds: 0
+        };
+
+        let activeFilter = 'all';
+        let activeSkill = 'all';
+        let timerInterval = null;
+        let timerRunning = false;
+
+        // ============================================================
+        // PERSISTÊNCIA LOCAL
+        // ============================================================
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = {
+                        mode: parsed.mode || 'treino',
+                        answers: parsed.answers || {},
+                        eliminated: parsed.eliminated || {},
+                        flagged: parsed.flagged || {},
+                        checked: parsed.checked || {},
+                        submitted: Boolean(parsed.submitted),
+                        elapsedSeconds: Number(parsed.elapsedSeconds || 0)
+                    };
+                }
+            } catch (e) {
+                console.warn('Falha ao carregar progresso:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Falha ao salvar progresso:', e);
+            }
+        }
+
+        // ============================================================
+        // CRONÔMETRO
+        // ============================================================
+        function formatTime(totalSec) {
+            const safe = Math.max(0, totalSec);
+            const mins = Math.floor(safe / 60);
+            const secs = safe % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function updateTimerDisplay() {
+            const remaining = Math.max(0, TOTAL_TIME_SECONDS - state.elapsedSeconds);
+            const el = document.getElementById('timer-display');
+            el.textContent = formatTime(remaining);
+            if (remaining <= 600) {
+                el.classList.remove('text-indigo-300');
+                el.classList.add('text-rose-400');
+            } else {
+                el.classList.remove('text-rose-400');
+                el.classList.add('text-indigo-300');
+            }
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-toggle-btn');
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                btn.textContent = '▶ Retomar';
+            } else {
+                timerRunning = true;
+                btn.textContent = '⏸ Pausar';
+                timerInterval = setInterval(() => {
+                    state.elapsedSeconds++;
+                    updateTimerDisplay();
+                    if (state.elapsedSeconds % 5 === 0) saveState();
+                    if (state.elapsedSeconds >= TOTAL_TIME_SECONDS) {
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        btn.textContent = 'Tempo esgotado';
+                        alert('Tempo oficial de 80 minutos encerrado! Você ainda pode finalizar e corrigir o simulado.');
+                    }
+                }, 1000);
+            }
+        }
+
+        function stopTimer() {
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                document.getElementById('timer-toggle-btn').textContent = '▶ Retomar';
+            }
+        }
+
+        // ============================================================
+        // MODO TREINO VS. MODO PROVA
+        // ============================================================
+        function setMode(newMode) {
+            state.mode = newMode;
+            saveState();
+            updateModeUI();
+            if (newMode === 'prova' && !timerRunning && !state.submitted) {
+                toggleTimer();
+            }
+            renderAllQuestions();
+        }
+
+        function updateModeUI() {
+            const tBtn = document.getElementById('mode-treino-btn');
+            const pBtn = document.getElementById('mode-prova-btn');
+            if (state.mode === 'treino') {
+                tBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm';
+                pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900';
+            } else {
+                pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-slate-900 text-white shadow-sm';
+                tBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900';
+            }
+        }
+
+        // ============================================================
+        // FILTROS E MAPA NAVEGÁVEL
+        // ============================================================
+        function toggleMapDrawer() {
+            document.getElementById('question-map-drawer').classList.toggle('hidden');
+        }
+
+        function setFilter(flt) {
+            activeFilter = flt;
+            updateFilterButtons();
+            applyFilters();
+        }
+
+        function onSkillFilterChange(val) {
+            activeSkill = val;
+            applyFilters();
+        }
+
+        function clearAllFilters() {
+            activeFilter = 'all';
+            activeSkill = 'all';
+            document.getElementById('skill-filter').value = 'all';
+            updateFilterButtons();
+            applyFilters();
+        }
+
+        function updateFilterButtons() {
+            const ids = ['all', 'unanswered', 'flagged', 'wrong'];
+            ids.forEach(id => {
+                const btn = document.getElementById('flt-' + id);
+                if (!btn) return;
+                if (id === activeFilter) {
+                    btn.classList.add('ring-2', 'ring-indigo-500', 'ring-offset-1');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-indigo-500', 'ring-offset-1');
+                }
+            });
+        }
+
+        function applyFilters() {
+            let visibleCount = 0;
+            const visibleTextGroups = new Set();
+
+            // Primeiro determinar quais questões ficam visíveis
+            QUESTIONS.forEach((q, idx) => {
+                const card = document.getElementById(`q-card-${q.id}`);
+                if (!card) return;
+
+                let matchFilter = true;
+                const ans = state.answers[q.id];
+                if (activeFilter === 'unanswered') matchFilter = !ans;
+                else if (activeFilter === 'flagged') matchFilter = Boolean(state.flagged[q.id]);
+                else if (activeFilter === 'wrong') matchFilter = state.submitted && ans !== q.answer;
+
+                const matchSkill = activeSkill === 'all' || q.skill === activeSkill;
+
+                if (matchFilter && matchSkill) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                    // Identifica qual texto base pertence a essa questão
+                    const textId = getQuestionTextGroup(q.id);
+                    if (textId) visibleTextGroups.add(textId);
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Mostrar/esconder textos base conforme haja ao menos 1 questão visível daquele bloco
+            Object.keys(TEXT_BLOCKS).forEach(tKey => {
+                const el = document.getElementById(`text-block-${tKey}`);
+                if (!el) return;
+                if (visibleTextGroups.has(tKey)) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+
+            const emptyMsg = document.getElementById('empty-filter-msg');
+            if (visibleCount === 0) emptyMsg.classList.remove('hidden');
+            else emptyMsg.classList.add('hidden');
+        }
+
+        function getQuestionTextGroup(qId) {
+            let current = null;
+            for (const q of QUESTIONS) {
+                if (q.beforeText) current = q.beforeText;
+                if (q.id === qId) return current;
+            }
+            return null;
+        }
+
+        function renderQuestionMap() {
+            const grid = document.getElementById('question-map-grid');
+            grid.innerHTML = QUESTIONS.map(q => {
+                const ans = state.answers[q.id];
+                const isFlag = Boolean(state.flagged[q.id]);
+                const isChecked = state.submitted || (state.mode === 'treino' && state.checked[q.id]);
+
+                let cls = 'bg-slate-100 text-slate-700 border-slate-300';
+                if (isChecked && ans) {
+                    cls = ans === q.answer
+                        ? 'bg-emerald-500 text-white border-emerald-600'
+                        : 'bg-rose-500 text-white border-rose-600';
+                } else if (isFlag) {
+                    cls = 'bg-amber-400 text-amber-950 border-amber-500';
+                } else if (ans) {
+                    cls = 'bg-indigo-600 text-white border-indigo-700';
+                }
+
+                return `
+                    <button type="button" onclick="jumpToQuestion(${q.id})" class="nav-dot text-xs font-extrabold py-1.5 rounded-lg border ${cls}" title="Questão ${String(q.id).padStart(2,'0')} • ${q.skill}">
+                        ${String(q.id).padStart(2, '0')}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function jumpToQuestion(qId) {
+            // Se a questão estiver oculta por filtro, limpa filtros antes
+            const card = document.getElementById(`q-card-${qId}`);
+            if (card && card.classList.contains('hidden')) {
+                clearAllFilters();
+            }
+            const target = document.getElementById(`q-card-${qId}`);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // ============================================================
+        // RENDERIZAÇÃO DAS 40 QUESTÕES
+        // ============================================================
+        function renderAllQuestions() {
+            const container = document.getElementById('simulado-container');
+            container.innerHTML = '';
+
+            QUESTIONS.forEach(q => {
+                if (q.beforeText && TEXT_BLOCKS[q.beforeText]) {
+                    const wrapper = document.createElement('div');
+                    wrapper.id = `text-block-${q.beforeText}`;
+                    wrapper.innerHTML = TEXT_BLOCKS[q.beforeText].trim();
+                    container.appendChild(wrapper);
+                }
+
+                const levelColor =
+                    q.level === 'Essencial' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                    q.level === 'Intermediário' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
+                    'bg-purple-50 text-purple-700 border-purple-200';
+
+                const isFlagged = Boolean(state.flagged[q.id]);
+                const card = document.createElement('article');
+                card.id = `q-card-${q.id}`;
+                card.className = 'bg-white p-5 md:p-7 rounded-2xl shadow-sm border border-slate-200 transition-colors duration-200';
+
+                let optionsHtml = '';
+                ['A', 'B', 'C', 'D', 'E'].forEach(letter => {
+                    const isSelected = state.answers[q.id] === letter;
+                    const isElim = Boolean(state.eliminated[`${q.id}-${letter}`]);
+                    optionsHtml += `
+                        <div class="flex items-stretch gap-2">
+                            <label id="opt-lbl-${q.id}-${letter}" class="flex-1 flex items-start p-3.5 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition ${isElim ? 'option-eliminated' : ''}">
+                                <input type="radio" name="q${q.id}" value="${letter}" ${isSelected ? 'checked' : ''} onchange="selectAnswer(${q.id}, '${letter}')" class="mt-1 mr-3 text-indigo-600 focus:ring-indigo-500">
+                                <span class="text-sm md:text-base text-slate-700 leading-snug"><strong class="text-slate-900 mr-1">${letter})</strong> ${q.options[letter]}</span>
+                            </label>
+                            <button type="button" onclick="toggleEliminate(${q.id}, '${letter}')" title="Riscar alternativa" class="px-2.5 rounded-xl border border-slate-200 text-slate-400 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50 transition text-xs font-bold flex items-center justify-center" aria-label="Riscar alternativa ${letter}">
+                                ✂
+                            </button>
+                        </div>
+                    `;
+                });
+
+                const showCheckBtn = state.mode === 'treino' && !state.submitted;
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-slate-900 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">Questão ${String(q.id).padStart(2, '0')}</span>
+                            <span class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-lg">${q.skill}</span>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${levelColor}">${q.level}</span>
+                        </div>
+                        <button type="button" id="flag-btn-${q.id}" onclick="toggleFlag(${q.id})" class="text-xs font-bold px-2.5 py-1 rounded-lg border transition ${isFlagged ? 'bg-amber-100 text-amber-900 border-amber-400' : 'bg-slate-50 text-slate-500 border-slate-200 hover:border-amber-300 hover:text-amber-700'}">
+                            🚩 ${isFlagged ? 'Marcada p/ revisão' : 'Revisar depois'}
+                        </button>
+                    </div>
+
+                    <div class="font-semibold text-slate-800 text-base md:text-lg mb-4 leading-relaxed">${q.prompt}</div>
+
+                    <div class="space-y-2.5">${optionsHtml}</div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-[11px] text-slate-400">Clique em ✂ para eliminar distratores.</span>
+                        ${showCheckBtn ? `
+                            <button type="button" onclick="checkSingle(${q.id})" class="text-xs font-bold text-indigo-700 hover:text-white bg-indigo-50 hover:bg-indigo-600 border border-indigo-200 px-3.5 py-1.5 rounded-lg transition">
+                                Conferir esta questão
+                            </button>
+                        ` : `
+                            <span class="text-[11px] font-bold text-slate-400">${state.submitted ? 'Simulado corrigido' : 'Modo Prova ativo (feedback ao entregar)'}</span>
+                        `}
+                    </div>
+
+                    <div id="feedback-${q.id}" class="hidden fade-in mt-4 p-4 rounded-xl border text-sm"></div>
+                `;
+
+                container.appendChild(card);
+
+                // Se já submetido ou já conferido no modo treino, renderiza o gabarito
+                if (state.submitted || (state.mode === 'treino' && state.checked[q.id] && state.answers[q.id])) {
+                    paintFeedback(q.id);
+                }
+            });
+
+            updateCounters();
+            renderQuestionMap();
+            applyFilters();
+        }
+
+        // ============================================================
+        // INTERAÇÕES POR QUESTÃO
+        // ============================================================
+        function selectAnswer(qId, letter) {
+            state.answers[qId] = letter;
+            const elimKey = `${qId}-${letter}`;
+            if (state.eliminated[elimKey]) {
+                delete state.eliminated[elimKey];
+                const lbl = document.getElementById(`opt-lbl-${qId}-${letter}`);
+                if (lbl) lbl.classList.remove('option-eliminated');
+            }
+            saveState();
+            updateCounters();
+            renderQuestionMap();
+        }
+
+        function toggleEliminate(qId, letter) {
+            const key = `${qId}-${letter}`;
+            const lbl = document.getElementById(`opt-lbl-${qId}-${letter}`);
+            if (state.eliminated[key]) {
+                delete state.eliminated[key];
+                lbl.classList.remove('option-eliminated');
+            } else {
+                state.eliminated[key] = true;
+                lbl.classList.add('option-eliminated');
+            }
+            saveState();
+        }
+
+        function toggleFlag(qId) {
+            const btn = document.getElementById(`flag-btn-${qId}`);
+            if (state.flagged[qId]) {
+                delete state.flagged[qId];
+                btn.className = 'text-xs font-bold px-2.5 py-1 rounded-lg border transition bg-slate-50 text-slate-500 border-slate-200 hover:border-amber-300 hover:text-amber-700';
+                btn.textContent = '🚩 Revisar depois';
+            } else {
+                state.flagged[qId] = true;
+                btn.className = 'text-xs font-bold px-2.5 py-1 rounded-lg border transition bg-amber-100 text-amber-900 border-amber-400';
+                btn.textContent = '🚩 Marcada p/ revisão';
+            }
+            saveState();
+            updateCounters();
+            renderQuestionMap();
+        }
+
+        function updateCounters() {
+            const answered = Object.keys(state.answers).length;
+            const flagged = Object.keys(state.flagged).length;
+            const pct = Math.round((answered / QUESTIONS.length) * 100);
+            document.getElementById('header-answered').textContent = answered;
+            document.getElementById('header-flagged').textContent = flagged;
+            document.getElementById('top-progress-bar').style.width = pct + '%';
+            document.getElementById('top-progress-pct').textContent = pct + '%';
+        }
+
+        function checkSingle(qId) {
+            if (!state.answers[qId]) {
+                alert(`Marque uma alternativa na Questão ${String(qId).padStart(2, '0')} antes de conferir.`);
+                return;
+            }
+            state.checked[qId] = true;
+            saveState();
+            paintFeedback(qId);
+            renderQuestionMap();
+        }
+
+        function paintFeedback(qId) {
+            const q = QUESTIONS.find(item => item.id === qId);
+            const selected = state.answers[qId];
+            const card = document.getElementById(`q-card-${qId}`);
+            const fb = document.getElementById(`feedback-${qId}`);
+            if (!card || !fb) return;
+
+            ['A', 'B', 'C', 'D', 'E'].forEach(l => {
+                const lbl = document.getElementById(`opt-lbl-${qId}-${l}`);
+                lbl.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50', 'ring-2', 'ring-emerald-200');
+            });
+
+            const correctLbl = document.getElementById(`opt-lbl-${qId}-${q.answer}`);
+            correctLbl.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+
+            card.classList.remove('border-slate-200', 'border-emerald-400', 'border-rose-400');
+
+            if (selected === q.answer) {
+                card.classList.add('border-emerald-400');
+                fb.className = 'fade-in mt-4 p-4 rounded-xl border border-emerald-300 bg-emerald-50/70 text-sm text-slate-800';
+                fb.innerHTML = `<div class="font-extrabold text-emerald-800 mb-1.5">✔ Acertou! Gabarito oficial: Letra ${q.answer}</div>${q.explanation}`;
+            } else {
+                if (selected) {
+                    const wrongLbl = document.getElementById(`opt-lbl-${qId}-${selected}`);
+                    wrongLbl.classList.add('border-rose-400', 'bg-rose-50');
+                }
+                card.classList.add('border-rose-400');
+                fb.className = 'fade-in mt-4 p-4 rounded-xl border border-rose-300 bg-rose-50/70 text-sm text-slate-800';
+                const statusText = selected ? `Você marcou ${selected}.` : 'Questão deixada em branco.';
+                fb.innerHTML = `<div class="font-extrabold text-rose-800 mb-1.5">✘ ${statusText} Gabarito oficial: Letra ${q.answer}</div>${q.explanation}`;
+            }
+        }
+
+        // ============================================================
+        // CORREÇÃO FINAL E BOLETIM DIAGNÓSTICO (40 QUESTÕES)
+        // ============================================================
+        function gradeSimulado() {
+            const unanswered = QUESTIONS.filter(q => !state.answers[q.id]).map(q => String(q.id).padStart(2, '0'));
+            if (unanswered.length > 0) {
+                const proceed = confirm(
+                    `Ainda há ${unanswered.length} questão(ões) em branco (${unanswered.slice(0, 10).join(', ')}${unanswered.length > 10 ? '...' : ''}).
+
+Deseja entregar e corrigir mesmo assim? (Clique em "Cancelar" para voltar e responder.)`
+                );
+                if (!proceed) return;
+            }
+
+            stopTimer();
+            state.submitted = true;
+            QUESTIONS.forEach(q => { state.checked[q.id] = true; });
+            saveState();
+
+            renderAllQuestions();
+            renderDiagnostics();
+
+            document.getElementById('flt-wrong').classList.remove('hidden');
+            const diag = document.getElementById('diagnostico');
+            diag.classList.remove('hidden');
+            diag.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function renderDiagnostics() {
+            let correct = 0;
+            const bySkill = {};
+            const byLevel = {
+                'Essencial': { ok: 0, total: 0 },
+                'Intermediário': { ok: 0, total: 0 },
+                'Avançado': { ok: 0, total: 0 }
+            };
+            const wrongList = [];
+
+            QUESTIONS.forEach(q => {
+                if (!bySkill[q.skill]) bySkill[q.skill] = { ok: 0, total: 0 };
+                bySkill[q.skill].total++;
+                byLevel[q.level].total++;
+
+                if (state.answers[q.id] === q.answer) {
+                    correct++;
+                    bySkill[q.skill].ok++;
+                    byLevel[q.level].ok++;
+                } else {
+                    wrongList.push(q);
+                }
+            });
+
+            const pct = Math.round((correct / QUESTIONS.length) * 100);
+            document.getElementById('final-score').textContent = `${correct}/40`;
+            document.getElementById('final-percent').textContent = `${pct}%`;
+            document.getElementById('final-wrong').textContent = wrongList.length;
+            document.getElementById('final-time').textContent = formatTime(state.elapsedSeconds);
+
+            const msg = document.getElementById('final-message');
+            if (pct >= 85) {
+                msg.textContent = 'Nível competitivo de aprovação! Você domina tipologias, gêneros e funções da linguagem com segurança de prova oficial.';
+            } else if (pct >= 70) {
+                msg.textContent = 'Bom aproveitamento! Revise o Caderno de Erros abaixo e os eixos abaixo de 75% para consolidar a nota máxima.';
+            } else {
+                msg.textContent = 'Diagnóstico valioso: priorize os eixos em vermelho no mapa abaixo, releia as abas da Parte 1 e refaça as questões erradas.';
+            }
+
+            // Mapa por Eixo
+            const skillBox = document.getElementById('skill-report');
+            skillBox.innerHTML = Object.entries(bySkill).map(([skill, data]) => {
+                const spct = Math.round((data.ok / data.total) * 100);
+                const barColor = spct >= 80 ? 'bg-emerald-500' : spct >= 60 ? 'bg-amber-400' : 'bg-rose-500';
+                const txtColor = spct >= 80 ? 'text-emerald-400' : spct >= 60 ? 'text-amber-300' : 'text-rose-400';
+                return `
+                    <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="text-xs font-bold text-slate-200 leading-snug">${skill}</p>
+                            <span class="text-xs font-black ${txtColor} shrink-0">${data.ok}/${data.total} (${spct}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+                            <div class="${barColor} h-2 rounded-full" style="width: ${spct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Mapa por Nível
+            const levelBox = document.getElementById('level-report');
+            levelBox.innerHTML = Object.entries(byLevel).map(([lvl, data]) => {
+                const lpct = Math.round((data.ok / data.total) * 100);
+                return `
+                    <div class="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase">${lvl}</p>
+                            <p class="text-sm font-extrabold text-white">${data.ok} de ${data.total} acertos</p>
+                        </div>
+                        <span class="text-lg font-black ${lpct >= 75 ? 'text-emerald-400' : 'text-amber-300'}">${lpct}%</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Caderno de Erros
+            const errListEl = document.getElementById('error-notebook-list');
+            if (wrongList.length === 0) {
+                errListEl.innerHTML = '<p class="text-sm font-bold text-emerald-400">Parabéns! Gabaritou 40/40 — nenhum erro registrado.</p>';
+            } else {
+                errListEl.innerHTML = wrongList.map(q => `
+                    <button type="button" onclick="jumpToQuestion(${q.id})" class="px-3 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-800 border border-rose-700 text-xs font-bold text-rose-200 transition">
+                        Q${String(q.id).padStart(2, '0')} • ${q.skill}
+                    </button>
+                `).join('');
+            }
+        }
+
+        // ============================================================
+        // ZERAR / REFAZER SIMULADO
+        // ============================================================
+        function resetSimulado() {
+            const ok = confirm('Deseja limpar todas as respostas, marcações e reiniciar o cronômetro deste simulado?');
+            if (!ok) return;
+            stopTimer();
+            state = {
+                mode: state.mode,
+                answers: {},
+                eliminated: {},
+                flagged: {},
+                checked: {},
+                submitted: false,
+                elapsedSeconds: 0
+            };
+            localStorage.removeItem(STORAGE_KEY);
+            document.getElementById('diagnostico').classList.add('hidden');
+            document.getElementById('flt-wrong').classList.add('hidden');
+            clearAllFilters();
+            updateTimerDisplay();
+            document.getElementById('timer-toggle-btn').textContent = '▶ Iniciar';
+            renderAllQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // INICIALIZAÇÃO
+        // ============================================================
+        loadState();
+        updateModeUI();
+        updateTimerDisplay();
+        renderAllQuestions();
+        updateFilterButtons();
+        if (state.submitted) {
+            document.getElementById('flt-wrong').classList.remove('hidden');
+            renderDiagnostics();
+            document.getElementById('diagnostico').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

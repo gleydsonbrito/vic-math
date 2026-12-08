@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tópico 1.2 (Parte 1) - Tipologias e Gêneros Textuais | Teoria Completa e Fixação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.35s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-eliminated {
+            opacity: 0.45;
+            text-decoration: line-through;
+            background-color: #f8fafc;
+        }
+        .tab-active {
+            background-color: #4f46e5;
+            color: #ffffff;
+            border-color: #4f46e5;
+        }
+        .tab-inactive {
+            background-color: #ffffff;
+            color: #334155;
+            border-color: #cbd5e1;
+        }
+        .tab-inactive:hover {
+            background-color: #eef2ff;
+            border-color: #818cf8;
+            color: #3730a3;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-24">
+
+    <!-- Header Padrão Dark Slate-900 -->
+    <header class="bg-slate-900 text-white p-6 md:p-8 shadow-xl rounded-b-3xl mb-6 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-44 h-44 bg-indigo-500 rounded-full opacity-30 blur-3xl"></div>
+        <div class="absolute left-1/3 -bottom-12 w-40 h-40 bg-emerald-500 rounded-full opacity-20 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto">
+            <div class="flex flex-wrap items-center gap-2 mb-6">
+                <a href="../index.html" class="inline-flex items-center text-slate-300 hover:text-white font-semibold transition-colors duration-200 text-sm bg-slate-800/80 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg border border-slate-700 w-fit">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Painel Inicial
+                </a>
+                <a href="aula-1-1-teoria-fixacao.html" class="inline-flex items-center text-slate-400 hover:text-white font-semibold transition-colors duration-200 text-xs bg-slate-800/50 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700/70 w-fit">
+                    &larr; Aula 1.1
+                </a>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Língua Portuguesa • 1.2</span>
+                        <span class="bg-slate-800 text-emerald-400 border border-slate-700 text-xs font-bold px-2.5 py-1 rounded-full">Parte 1 de 2 • Teoria + Fixação</span>
+                    </div>
+                    <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">Tipologias e Gêneros Textuais</h1>
+                    <p class="text-slate-400 text-sm md:text-base font-medium mt-1">Revisão Teórica Profunda (6 Pilares) + 10 Exercícios Padrão Banca (A–E)</p>
+                </div>
+
+                <div class="bg-slate-800/90 backdrop-blur border border-slate-700 px-4 py-3 rounded-2xl flex items-center gap-4 shadow-inner w-full md:w-auto justify-between md:justify-end">
+                    <div class="text-left md:text-right">
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Foco das Bancas</p>
+                        <p class="text-lg font-black text-indigo-400">CAp/UPE &amp; IFPE</p>
+                    </div>
+                    <div class="h-9 w-px bg-slate-700"></div>
+                    <div class="text-right">
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Respondidas</p>
+                        <p class="text-lg font-black text-emerald-400"><span id="header-progress">0</span>/10</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Navegação Rápida Sticky -->
+    <nav class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm mb-8">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 overflow-x-auto">
+            <div class="flex items-center gap-2 text-xs md:text-sm font-semibold whitespace-nowrap">
+                <a href="#teoria" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">1. Pilares Teóricos</a>
+                <a href="#pegadinhas" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 transition">2. Pegadinhas &amp; Método</a>
+                <a href="#exercicios" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">3. Fixação (10 Questões)</a>
+                <a href="#acoes-finais" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">4. Próxima Etapa</a>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 min-w-[140px]">
+                <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                    <div id="top-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <span id="top-progress-pct" class="text-xs font-bold text-slate-600">0%</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 space-y-10">
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 1: REVISÃO TEÓRICA COMPLETA (6 PILARES)         -->
+        <!-- ===================================================== -->
+        <section id="teoria" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Bloco Teórico Estruturado • Aula 1.2</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">Os 6 Pilares de Tipologias e Gêneros Textuais</h2>
+                </div>
+                <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full w-fit">Clique nas abas para dominar cada pilar</span>
+            </div>
+
+            <!-- Navegação por Abas dos Pilares -->
+            <div class="flex flex-wrap gap-2 mb-6" role="tablist">
+                <button type="button" onclick="switchTab(1)" id="tab-btn-1" class="tab-active px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">1. Tipo vs. Gênero</button>
+                <button type="button" onclick="switchTab(2)" id="tab-btn-2" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">2. Narração e Descrição</button>
+                <button type="button" onclick="switchTab(3)" id="tab-btn-3" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">3. Exposição vs. Argumentação</button>
+                <button type="button" onclick="switchTab(4)" id="tab-btn-4" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">4. Injunção e Prescrição</button>
+                <button type="button" onclick="switchTab(5)" id="tab-btn-5" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">5. Gêneros Campeões</button>
+                <button type="button" onclick="switchTab(6)" id="tab-btn-6" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">6. Finalidade, Suporte e Funções</button>
+            </div>
+
+            <!-- ABA 1: TIPO VS. GÊNERO -->
+            <div id="tab-panel-1" class="tab-panel fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    A confusão entre <strong>Tipo Textual</strong> e <strong>Gênero Textual</strong> é a fonte nº 1 de erros nessa matéria. Pense assim: o <em>tipo</em> é o “esqueleto linguístico” (poucos e fixos); o <em>gênero</em> é o “texto real da vida social” (inúmeros e em constante evolução).
+                </p>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-3.5 font-bold">Critério</th>
+                                <th class="p-3.5 font-bold">Tipo Textual (Tipologia)</th>
+                                <th class="p-3.5 font-bold">Gênero Textual (Gênero do Discurso)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-900">Definição</td>
+                                <td class="p-3.5 text-slate-700">Construção teórica definida por <strong>marcas linguísticas</strong> (tempos verbais, conectivos, estrutura sintática).</td>
+                                <td class="p-3.5 text-slate-700">Textos concretos que circulam na sociedade com <strong>propósito comunicativo</strong>, estilo e formato reconhecíveis.</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3.5 font-bold text-slate-900">Quantidade</td>
+                                <td class="p-3.5 text-indigo-700 font-bold">Conjunto fechado e limitado (5 grandes tipos).</td>
+                                <td class="p-3.5 text-emerald-700 font-bold">Conjunto aberto e incontável (nascem e mudam com a cultura/tecnologia).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-900">Exemplos</td>
+                                <td class="p-3.5 text-slate-700">Narração, Descrição, Exposição, Argumentação e Injunção (além da Prescrição).</td>
+                                <td class="p-3.5 text-slate-700">Crônica, notícia, editorial, receita, bula, edital, tirinha, charge, podcast, e-mail, thread, meme.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-xl text-sm text-indigo-950">
+                    <strong>Conceito-Chave de Prova — Heterogeneidade Tipológica:</strong> Um gênero real raramente tem apenas um tipo puro! Uma <em>crônica</em> (predominantemente narrativa) costuma conter parágrafos <em>descritivos</em> e reflexões <em>argumentativas</em>. Na prova, observe se o enunciado pergunta pelo tipo <strong>predominante no texto todo</strong> ou em um <strong>trecho específico</strong>.
+                </div>
+            </div>
+
+            <!-- ABA 2: NARRAÇÃO E DESCRIÇÃO -->
+            <div id="tab-panel-2" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    Enquanto a <strong>narração</strong> funciona como um <em>filme</em> (ações evoluindo no tempo), a <strong>descrição</strong> funciona como uma <em>fotografia</em> (características capturadas no espaço).
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-2.5">
+                        <span class="text-xs font-extrabold uppercase text-indigo-600">Filme • Eixo do Tempo</span>
+                        <h3 class="text-lg font-bold text-indigo-950">Sequência Narrativa</h3>
+                        <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+                            <li><strong>Elementos:</strong> Enredo, personagens, tempo, espaço e narrador (1ª pessoa = personagem; 3ª pessoa = observador ou onisciente).</li>
+                            <li><strong>Estrutura clássica:</strong> Situação inicial &rarr; Conflito &rarr; Clímax &rarr; Desfecho.</li>
+                            <li><strong>Marcas linguísticas:</strong> Verbos de ação no <strong>pretérito perfeito</strong> (<em>correu, decidiu, encontrou</em>) e marcadores temporais (<em>de repente, depois, no dia seguinte</em>).</li>
+                            <li><strong>Gêneros típicos:</strong> Conto, crônica, fábula, romance, notícia (relato factual), tirinha.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2.5">
+                        <span class="text-xs font-extrabold uppercase text-emerald-700">Fotografia • Eixo do Espaço</span>
+                        <h3 class="text-lg font-bold text-emerald-950">Sequência Descritiva</h3>
+                        <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+                            <li><strong>Objetivo:</strong> Retratar seres, objetos, cenários ou sentimentos sem avançar a linha do tempo.</li>
+                            <li><strong>Modalidades:</strong> <em>Objetiva</em> (fiel, técnica — ex.: laudo, anúncio de imóvel) ou <em>Subjetiva</em> (carregada de sensações e metáforas — ex.: poema, crônica).</li>
+                            <li><strong>Marcas linguísticas:</strong> Verbos de estado/ligação no <strong>presente</strong> ou <strong>pretérito imperfeito</strong> (<em>era, parecia, tinha, ficava</em>) e abundância de <strong>adjetivos</strong> sensoriais.</li>
+                            <li><strong>Gêneros típicos:</strong> Cardápio, classificado, retrato literário, guia turístico, sinopse visual.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 3: EXPOSIÇÃO VS. ARGUMENTAÇÃO -->
+            <div id="tab-panel-3" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    Ambas pertencem ao grande campo da <strong>dissertação</strong> (trabalham com ideias, conceitos e relações lógicas), mas têm intenções comunicativas completamente diferentes.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
+                        <h3 class="font-bold text-sky-950 text-lg">Dissertativo-Expositivo</h3>
+                        <p class="text-sm text-slate-700"><strong>Foco:</strong> Informar, conceituar, explicar e esclarecer um saber, sem tentar convencer o leitor de uma tese polêmica.</p>
+                        <ul class="list-disc pl-5 text-xs md:text-sm text-slate-700 space-y-1">
+                            <li>Linguagem clara, objetiva e predominantemente impessoal (3ª pessoa).</li>
+                            <li>Usa definições, classificações, comparações e dados.</li>
+                            <li><strong>Gêneros:</strong> Verbete, resumo, texto didático, notícia, artigo de divulgação científica, seminário.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+                        <h3 class="font-bold text-amber-950 text-lg">Dissertativo-Argumentativo</h3>
+                        <p class="text-sm text-slate-700"><strong>Foco:</strong> Defender uma <strong>tese</strong> (ponto de vista) e persuadir o leitor por meio de argumentos consistentes.</p>
+                        <ul class="list-disc pl-5 text-xs md:text-sm text-slate-700 space-y-1">
+                            <li>Usa <strong>operadores argumentativos</strong> (<em>embora, contudo, portanto, uma vez que</em>) e <strong>modalizadores</strong> (<em>é urgente, lamentavelmente, indispensável</em>).</li>
+                            <li>Constrói tese + provas (dados, autoridade, causa/consequência).</li>
+                            <li><strong>Gêneros:</strong> Artigo de opinião, editorial, resenha crítica, ensaio, carta aberta, redação dissertativa.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-slate-100 p-4 rounded-xl text-sm">
+                    <strong class="text-emerald-400">Teste Rápido de Diferenciação:</strong> Pergunte ao texto: <em>“Ele está apenas me explicando como algo funciona (Exposição) ou está tentando me convencer de que algo é bom, ruim, urgente ou injusto (Argumentação)?”</em>
+                </div>
+            </div>
+
+            <!-- ABA 4: INJUNÇÃO E PRESCRIÇÃO -->
+            <div id="tab-panel-4" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    Textos que orientam ou determinam ações futuras do leitor pertencem ao eixo <strong>injuntivo</strong>. Provas mais exigentes (como IFPE e CAp/UPE) costumam diferenciar a <strong>injunção orientativa</strong> da <strong>prescrição obrigatória</strong>.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+                        <span class="text-xs font-extrabold uppercase text-emerald-700">Orienta / Instrui / Aconselha</span>
+                        <h3 class="font-bold text-emerald-950 text-lg">Texto Injuntivo (Instrucional)</h3>
+                        <p class="text-sm text-slate-700">Indica como realizar uma tarefa ou convida o leitor a agir, mas <strong>não impõe punição legal</strong> se não for seguido.</p>
+                        <p class="text-xs bg-white p-3 rounded-lg border border-emerald-200 text-slate-700">
+                            <strong>Exemplos:</strong> Receita culinária, manual de montagem, tutorial, campanha educativa, dicas de estudo, horóscopo.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-rose-50 border border-rose-200 space-y-2">
+                        <span class="text-xs font-extrabold uppercase text-rose-700">Obriga / Regulamenta / Pune</span>
+                        <h3 class="font-bold text-rose-950 text-lg">Texto Prescritivo (Normativo)</h3>
+                        <p class="text-sm text-slate-700">Estabelece regras coercitivas de cumprimento obrigatório, prevendo <strong>sanções ou penalidades</strong> em caso de descumprimento.</p>
+                        <p class="text-xs bg-white p-3 rounded-lg border border-rose-200 text-slate-700">
+                            <strong>Exemplos:</strong> Edital do IFPE/CAp, Constituição, Código de Trânsito, regimento escolar, cláusulas de contrato.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-100 p-4 rounded-xl border border-slate-200 text-sm text-slate-700">
+                    <strong>Marcas verbais clássicas:</strong> Modo <strong>imperativo</strong> (<em>Misture, Leia, Descarte</em>), <strong>infinitivo impessoal</strong> (<em>Manter longe de crianças</em>) ou <strong>futuro do presente / locuções de dever</strong> (<em>O candidato deverá apresentar...</em>).
+                </div>
+            </div>
+
+            <!-- ABA 5: GÊNEROS CAMPEÕES NAS PROVAS -->
+            <div id="tab-panel-5" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    As bancas adoram colocar lado a lado gêneros “primos” que os estudantes costumam confundir. Guarde esta matriz de diferenciação direta:
+                </p>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-xs md:text-sm">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-3 font-bold">Dupla / Trio Confundido</th>
+                                <th class="p-3 font-bold">Diferença Decisiva na Prova</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-3 font-bold text-indigo-700">Notícia vs. Reportagem</td>
+                                <td class="p-3 text-slate-700"><strong>Notícia:</strong> curta, fato imediato, responde ao lide (o quê, quem, quando, onde, como, por quê).<br><strong>Reportagem:</strong> mais longa, investigativa, traz entrevistas, dados históricos e aprofundamento do tema.</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 font-bold text-indigo-700">Editorial vs. Artigo de Opinião</td>
+                                <td class="p-3 text-slate-700"><strong>Editorial:</strong> opinião oficial do veículo de imprensa, <em>sem assinatura individual</em>.<br><strong>Artigo de Opinião:</strong> opinião pessoal de um autor especialista ou colunista, <em>sempre assinado</em>.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-indigo-700">Crônica vs. Conto</td>
+                                <td class="p-3 text-slate-700"><strong>Crônica:</strong> parte de fatos banais do cotidiano com tom leve, irônico ou reflexivo e proximidade com o leitor.<br><strong>Conto:</strong> narrativa ficcional condensada com conflito bem marcado, tensão e desfecho impactante.</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 font-bold text-indigo-700">Resumo vs. Resenha Crítica</td>
+                                <td class="p-3 text-slate-700"><strong>Resumo:</strong> apenas sintetiza as ideias principais, <em>sem opinar</em>.<br><strong>Resenha Crítica:</strong> sintetiza <strong>e avalia</strong> (julga méritos, falhas e recomenda ou não a obra).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-indigo-700">Charge vs. Cartum vs. Tirinha</td>
+                                <td class="p-3 text-slate-700"><strong>Charge:</strong> crítica política/social <em>datada</em> (fato atual). <strong>Cartum:</strong> humor <em>atemporal</em> sobre costumes humanos (quadro único). <strong>Tirinha:</strong> sequência de 3–4 quadros com humor/crítica por quebra de expectativa.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ABA 6: FINALIDADE, SUPORTE E FUNÇÕES DA LINGUAGEM -->
+            <div id="tab-panel-6" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    Todo gênero circula em um <strong>suporte</strong> (livro, jornal, outdoor, embalagem, rede social) e cumpre uma <strong>finalidade comunicativa</strong>, que se conecta diretamente às <strong>6 Funções da Linguagem</strong>:
+                </p>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs md:text-sm">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-extrabold text-indigo-700">1. Referencial (Contexto)</p>
+                        <p class="text-slate-600 mt-1">Informar objetivamente. Típica de notícias, verbetes, gráficos e divulgação científica.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-extrabold text-emerald-700">2. Apelativa / Conativa (Receptor)</p>
+                        <p class="text-slate-600 mt-1">Persuadir ou dar ordens com imperativo. Típica de propagandas, campanhas e manuais.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-extrabold text-rose-700">3. Emotiva (Emissor)</p>
+                        <p class="text-slate-600 mt-1">Expressar sentimentos em 1ª pessoa. Típica de diários, cartas íntimas e relatos pessoais.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-extrabold text-purple-700">4. Poética (Mensagem)</p>
+                        <p class="text-slate-600 mt-1">Elaboração estética da forma (ritmo, metáforas, trocadilhos). Poemas, letras e slogans.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-extrabold text-amber-700">5. Fática (Canal)</p>
+                        <p class="text-slate-600 mt-1">Abrir, testar ou manter o contato. Cumprimentos, “Alô?”, “Entendeu?”, saudações.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-extrabold text-sky-700">6. Metalinguística (Código)</p>
+                        <p class="text-slate-600 mt-1">A linguagem explicando a própria linguagem. Dicionários, gramáticas, poemas sobre fazer poemas.</p>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-xl text-sm text-indigo-950">
+                    <strong>Olho nos Gêneros Digitais:</strong> Em redes sociais (threads, podcasts, memes, comentários), o suporte digital favorece textos curtos, hipertextuais, multimodais e interativos — mas eles <strong>continuam utilizando as mesmas tipologias clássicas</strong> (expor, argumentar, narrar ou instruir).
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 2: PEGADINHAS DAS BANCAS + MÉTODO EM 4 PASSOS   -->
+        <!-- ===================================================== -->
+        <section id="pegadinhas" class="grid md:grid-cols-12 gap-6">
+            <!-- 5 Pegadinhas -->
+            <div class="md:col-span-7 bg-amber-50 rounded-3xl border border-amber-200 p-6 shadow-sm">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Radar Anti-Erro • Aula 1.2</span>
+                <h2 class="text-xl font-extrabold text-amber-950 mt-1 mb-4">As 5 Pegadinhas Clássicas sobre Gêneros e Tipologias</h2>
+                <ul class="space-y-3 text-sm text-amber-950">
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>1. Trocar Tipo por Gênero:</strong> O comando pede a <em>tipologia</em> (ex.: injuntiva) e a pegadinha oferece o <em>gênero</em> (ex.: receita) — leia exatamente o que a pergunta exige.
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>2. Exigir “pureza tipológica”:</strong> Todo texto longo mistura sequências. Olhe se o enunciado se refere ao <em>texto inteiro</em> (predominante) ou a um <em>parágrafo isolado</em>.
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>3. Confundir Notícia com Editorial/Artigo:</strong> Notícia relata o fato; editorial (sem assinatura) e artigo (assinado) defendem opiniões com modalizadores.
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>4. Confundir Resumo com Resenha:</strong> Viu elogio, crítica ou recomendação (“vale a pena”, “roteiro fraco”)? Não é resumo — é <strong>resenha crítica</strong>.
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>5. Ignorar o suporte e a fonte no rodapé:</strong> A referência bibliográfica abaixo do texto frequentemente entrega o gênero (ex.: <em>“Folha de S.Paulo — Editorial”</em> ou <em>“Edital nº 04”</em>).
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Método 4 Passos -->
+            <div class="md:col-span-5 bg-slate-900 text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Protocolo de Resolução</span>
+                    <h2 class="text-xl font-extrabold mt-1 mb-5">Método dos 4 Passos (Gêneros)</h2>
+
+                    <ol class="space-y-4 text-sm">
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">1</span>
+                            <div>
+                                <p class="font-bold text-white">Inspecione o formato e a fonte</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Olhe título, assinatura, quadros, artigos numerados ou rodapé antes mesmo de ler a primeira linha.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">2</span>
+                            <div>
+                                <p class="font-bold text-white">Identifique a intenção principal</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Para que esse texto existe? Contar, retratar, informar, convencer, instruir ou obrigar?</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">3</span>
+                            <div>
+                                <p class="font-bold text-white">Cheque os verbos e conectivos</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Pretérito perfeito (narra), imperfeito + adjetivo (descreve), imperativo (injunção), modalizadores (argumenta).</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-xs">4</span>
+                            <div>
+                                <p class="font-bold text-white">Elimine usando a tesoura (✂)</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Descarte alternativas com termos absolutos (“exclusivamente”, “nunca”) ou gênero incompatível com o suporte.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400">
+                    Suas respostas e marcações ficam salvas automaticamente neste navegador enquanto você estuda.
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 3: 10 EXERCÍCIOS DE FIXAÇÃO (PADRÃO A-E)        -->
+        <!-- ===================================================== -->
+        <section id="exercicios" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Treino Orientado • Padrão Oficial (A–E)</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">10 Exercícios de Fixação — Aula 1.2</h2>
+                    <p class="text-sm text-slate-600 mt-1">Confira questão por questão ou responda todas para gerar seu mapa completo de domínio por habilidade.</p>
+                </div>
+                <button type="button" onclick="resetQuiz()" class="text-xs font-bold text-slate-600 hover:text-indigo-700 bg-white border border-slate-300 hover:border-indigo-400 px-3.5 py-2 rounded-xl transition w-fit">
+                    Limpar e Refazer
+                </button>
+            </div>
+
+            <!-- Container dinâmico das questões + textos base -->
+            <div id="quiz-container" class="space-y-8"></div>
+
+            <!-- Botão de Correção Final -->
+            <div class="pt-2">
+                <button type="button" id="finish-btn" onclick="gradeAll()" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg transition text-lg flex items-center justify-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Finalizar e Gerar Diagnóstico por Habilidade
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 4: DIAGNÓSTICO DE DESEMPENHO (APÓS CORRIGIR)    -->
+        <!-- ===================================================== -->
+        <section id="diagnostico" class="fade-in bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-xl border border-slate-700">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-6 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Relatório de Fixação • Tópico 1.2</span>
+                    <h3 class="text-2xl md:text-3xl font-extrabold mt-1">Seu Desempenho: <span id="final-score" class="text-indigo-400">0/10</span></h3>
+                    <p id="final-message" class="text-slate-300 text-sm mt-1"></p>
+                </div>
+                <div class="text-right bg-slate-800 px-5 py-3 rounded-2xl border border-slate-700">
+                    <p class="text-xs uppercase text-slate-400 font-bold">Aproveitamento</p>
+                    <p id="final-percent" class="text-3xl font-black text-emerald-400">0%</p>
+                </div>
+            </div>
+
+            <!-- Desempenho por Habilidade -->
+            <div class="mt-6">
+                <h4 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">Mapa de Domínio por Habilidade</h4>
+                <div id="skill-breakdown" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- AÇÕES FINAIS (SEMPRE VISÍVEL NA PÁGINA)               -->
+        <!-- ===================================================== -->
+        <section id="acoes-finais" class="bg-slate-900 text-white rounded-3xl p-6 md:p-7 border border-slate-700 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                <button type="button" onclick="resetQuiz()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm transition">
+                    Refazer Exercícios de Fixação
+                </button>
+                <a href="./aula-1-1-teoria-fixacao.html" class="w-full sm:w-auto text-center px-5 py-3 rounded-xl bg-slate-800/60 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold text-sm transition">
+                    &larr; Revisar Aula 1.1
+                </a>
+            </div>
+            <a href="./simulado-1-2-questoes-prova.html" class="w-full sm:w-auto inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 px-7 rounded-xl shadow-lg transition text-sm md:text-base">
+                Avançar para a Bateria de 40 Questões (1.2) &rarr;
+            </a>
+        </section>
+
+    </main>
+
+    <script>
+        const STORAGE_KEY = 'aula_1_2_teoria_fixacao_v1';
+
+        // ============================================================
+        // CONTROLE DAS ABAS TEÓRICAS
+        // ============================================================
+        function switchTab(tabIndex) {
+            for (let i = 1; i <= 6; i++) {
+                const panel = document.getElementById('tab-panel-' + i);
+                const btn = document.getElementById('tab-btn-' + i);
+                if (i === tabIndex) {
+                    panel.classList.remove('hidden');
+                    btn.classList.remove('tab-inactive');
+                    btn.classList.add('tab-active');
+                } else {
+                    panel.classList.add('hidden');
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('tab-inactive');
+                }
+            }
+        }
+
+        // ============================================================
+        // TEXTOS BASE E BANCO DE QUESTÕES
+        // ============================================================
+        const TEXT_BLOCKS = {
+  "texto1": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-3\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto I • Crônica Urbana (Questões 01 e 02)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Tipologia e Heterogeneidade</span>\n            </div>\n            <h3 class=\"text-xl font-extrabold text-white\">Chuva repentina na Rua da Aurora</h3>\n            <div class=\"space-y-3 text-sm md:text-base text-slate-200 leading-relaxed italic\">\n                <p>Naquela tarde de junho, o céu acima do Capibaribe era uma lona cinzenta e baixa, pesada de nuvens imóveis. Os casarões antigos exibiam fachadas úmidas em tons de ocre, azul desbotado e verde-musgo, refletidas como manchas tremidas na superfície escura do rio. O ar parecia parado, quente e silencioso.</p>\n                <p>De repente, o primeiro trovão sacudiu as vidraças e a chuva desabou em cortina fechada. Corri para a marquise da padaria, tropeçando numa poça rasa. Em segundos, uma senhora com sacolas de feira, dois estudantes de farda e um ciclista encharcado dividiam o mesmo metro quadrado de abrigo. Ninguém se conhecia, mas, quando o ciclista puxou um pano seco da mochila e ofereceu à senhora para enxugar os óculos, todos riram aliviados e começaram a conversar como velhos vizinhos até a tempestade passar.</p>\n            </div>\n            <p class=\"text-xs text-slate-400 not-italic pt-1\">Texto autoral elaborado no padrão das provas de seleção (IFPE / CAp-UPE).</p>\n        </div>\n    ",
+  "texto2": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto II • Comparação Tipológica (Questão 03)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Exposição vs. Argumentação</span>\n            </div>\n            <div class=\"grid md:grid-cols-2 gap-4\">\n                <div class=\"bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2\">\n                    <span class=\"inline-block text-[11px] font-extrabold uppercase tracking-wider text-sky-400 bg-sky-950/60 px-2.5 py-1 rounded-md border border-sky-800\">Texto II-A</span>\n                    <p class=\"text-sm text-slate-200 leading-relaxed\">\n                        A malha cicloviária é o conjunto de vias destinadas à circulação de bicicletas, podendo ser dividida em ciclovias (faixas com separação física do trânsito motorizado), ciclofaixas (delimitadas por pintura e sinalização no pavimento) e ciclorrotas (vias compartilhadas de baixa velocidade). Segundo o levantamento anual de mobilidade, a extensão total dessas vias no município alcançou 192 quilômetros no último trimestre.\n                    </p>\n                </div>\n                <div class=\"bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2\">\n                    <span class=\"inline-block text-[11px] font-extrabold uppercase tracking-wider text-amber-400 bg-amber-950/60 px-2.5 py-1 rounded-md border border-amber-800\">Texto II-B</span>\n                    <p class=\"text-sm text-slate-200 leading-relaxed\">\n                        Pintar faixas estreitas no asfalto e desconectadas entre si está longe de garantir segurança real aos ciclistas. É urgente que a gestão pública priorize ciclovias fisicamente protegidas, iluminadas e ligadas aos terminais de ônibus. Sem continuidade e proteção efetiva, a bicicleta continuará sendo tratada como lazer de domingo, e não como transporte diário digno.\n                    </p>\n                </div>\n            </div>\n        </div>\n    ",
+  "texto3": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-3\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto III • Documento Normativo (Questão 04)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Injunção vs. Prescrição</span>\n            </div>\n            <div class=\"bg-slate-800/90 border border-slate-600 rounded-xl p-5 font-mono text-xs md:text-sm text-slate-200 space-y-2.5 leading-relaxed\">\n                <p class=\"font-bold text-emerald-400 uppercase tracking-wider\">Extrato de Edital — Processo Seletivo Integrado</p>\n                <p><strong>Art. 14.</strong> Para ingresso na sala de aplicação da prova, o candidato deverá apresentar, obrigatoriamente, documento oficial de identificação com foto e caneta esferográfica de tinta preta fabricada em material transparente.</p>\n                <p><strong>Art. 15.</strong> Fica expressamente proibido o porte de aparelhos celulares ligados, relógios digitais ou qualquer equipamento eletrônico durante o exame, sob pena de eliminação automática do certame.</p>\n            </div>\n        </div>\n    ",
+  "texto4": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-3\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto IV • Imprensa Opinativa (Questão 05)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Gêneros Jornalísticos</span>\n            </div>\n            <div class=\"border-l-4 border-indigo-500 pl-4 space-y-2\">\n                <p class=\"text-[11px] font-extrabold uppercase tracking-widest text-indigo-300\">Opinião do Jornal • Sem assinatura individual</p>\n                <h3 class=\"text-lg md:text-xl font-extrabold text-white\">Saneamento não pode esperar a próxima enchente</h3>\n            </div>\n            <div class=\"space-y-3 text-sm md:text-base text-slate-200 leading-relaxed\">\n                <p>A cada inverno rigoroso, repetem-se as mesmas cenas de canais transbordando e vias bloqueadas na Região Metropolitana. Embora obras emergenciais de dragagem tragam alívio momentâneo, este jornal sustenta há anos que medidas paliativas não resolvem um déficit histórico de drenagem e esgotamento sanitário.</p>\n                <p>É imperativo que o orçamento estadual e as prefeituras firmem metas públicas verificáveis de ampliação da rede de saneamento básico. Tratar a água e preservar as margens dos rios não é gasto supérfluo: é o investimento mais racional em saúde pública e dignidade urbana.</p>\n            </div>\n        </div>\n    ",
+  "texto5": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-3\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto V • Cultura e Crítica (Questão 06)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Resumo vs. Resenha</span>\n            </div>\n            <h3 class=\"text-lg md:text-xl font-extrabold text-white\">“O Menino que Descobriu o Vento”: ciência, escassez e emoção na medida certa</h3>\n            <div class=\"space-y-3 text-sm md:text-base text-slate-200 leading-relaxed\">\n                <p>Baseado em fatos reais, o filme acompanha William Kamkwamba, um adolescente do Malawi que, impedido de frequentar a escola por falta de recursos durante uma seca severa, recorre aos livros da biblioteca local para construir uma turbina eólica com peças de sucata e levar água à lavoura de sua aldeia.</p>\n                <p>O grande mérito da direção está em evitar o melodrama fácil. Com ritmo paciente, atuações comoventes e fotografia luminosa, a obra emociona sem exageros e mostra o conhecimento científico como ferramenta concreta de transformação social. Trata-se de uma indicação indispensável para jovens leitores e estudantes.</p>\n            </div>\n        </div>\n    ",
+  "texto6": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto VI • Sequência Visual em Quadros (Questão 07)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Charge vs. Cartum vs. Tirinha</span>\n            </div>\n            <!-- Tirinha Vetorial SVG de 3 Quadros -->\n            <div class=\"bg-white rounded-xl p-3 border border-slate-300 overflow-x-auto\">\n                <svg viewBox=\"0 0 780 250\" class=\"w-full min-w-[540px] h-auto\" role=\"img\" aria-label=\"Tirinha de três quadros mostrando dois amigos conversando sobre instalar um aplicativo para descansar do celular\">\n                    <!-- QUADRO 1 -->\n                    <rect x=\"8\" y=\"10\" width=\"244\" height=\"230\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n                    <rect x=\"18\" y=\"18\" width=\"224\" height=\"62\" rx=\"10\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n                    <polygon points=\"80,80 92,98 102,80\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n                    <line x1=\"81\" y1=\"80\" x2=\"101\" y2=\"80\" stroke=\"#ffffff\" stroke-width=\"3\"/>\n                    <text x=\"130\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">Decidi reduzir meu tempo</text>\n                    <text x=\"130\" y=\"59\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">no celular! Chega de telas!</text>\n                    <!-- Personagem A -->\n                    <circle cx=\"88\" cy=\"142\" r=\"20\" fill=\"#fed7aa\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <circle cx=\"82\" cy=\"138\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"95\" cy=\"138\" r=\"2.2\" fill=\"#1e293b\"/>\n                    <path d=\"M81 149 Q88 155 96 149\" stroke=\"#1e293b\" stroke-width=\"2\" fill=\"none\"/>\n                    <rect x=\"70\" y=\"162\" width=\"36\" height=\"58\" rx=\"10\" fill=\"#4f46e5\"/>\n                    <!-- Personagem B -->\n                    <circle cx=\"182\" cy=\"144\" r=\"20\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <circle cx=\"176\" cy=\"140\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"189\" cy=\"140\" r=\"2.2\" fill=\"#1e293b\"/>\n                    <path d=\"M175 151 Q182 156 189 151\" stroke=\"#1e293b\" stroke-width=\"2\" fill=\"none\"/>\n                    <rect x=\"164\" y=\"164\" width=\"36\" height=\"56\" rx=\"10\" fill=\"#0d9488\"/>\n\n                    <!-- QUADRO 2 -->\n                    <rect x=\"268\" y=\"10\" width=\"244\" height=\"230\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n                    <rect x=\"278\" y=\"18\" width=\"224\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n                    <polygon points=\"420,72 432,92 442,72\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n                    <line x1=\"421\" y1=\"72\" x2=\"441\" y2=\"72\" stroke=\"#ffffff\" stroke-width=\"3\"/>\n                    <text x=\"390\" y=\"41\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">Que ótimo! E como você</text>\n                    <text x=\"390\" y=\"57\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">está conseguindo fazer isso?</text>\n                    <!-- Personagem A segurando celular -->\n                    <circle cx=\"348\" cy=\"142\" r=\"20\" fill=\"#fed7aa\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <circle cx=\"342\" cy=\"138\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"355\" cy=\"138\" r=\"2.2\" fill=\"#1e293b\"/>\n                    <path d=\"M342 150 Q349 156 356 150\" stroke=\"#1e293b\" stroke-width=\"2\" fill=\"none\"/>\n                    <rect x=\"330\" y=\"162\" width=\"36\" height=\"58\" rx=\"10\" fill=\"#4f46e5\"/>\n                    <rect x=\"368\" y=\"166\" width=\"14\" height=\"24\" rx=\"3\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/>\n                    <!-- Personagem B curioso -->\n                    <circle cx=\"442\" cy=\"144\" r=\"20\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <circle cx=\"436\" cy=\"140\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"449\" cy=\"140\" r=\"2.2\" fill=\"#1e293b\"/>\n                    <circle cx=\"442\" cy=\"151\" r=\"3\" fill=\"#1e293b\"/>\n                    <rect x=\"424\" y=\"164\" width=\"36\" height=\"56\" rx=\"10\" fill=\"#0d9488\"/>\n\n                    <!-- QUADRO 3 -->\n                    <rect x=\"528\" y=\"10\" width=\"244\" height=\"230\" rx=\"8\" fill=\"#fefce8\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n                    <rect x=\"538\" y=\"16\" width=\"224\" height=\"72\" rx=\"10\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n                    <polygon points=\"602,88 614,104 624,88\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n                    <line x1=\"603\" y1=\"88\" x2=\"623\" y2=\"88\" stroke=\"#ffffff\" stroke-width=\"3\"/>\n                    <text x=\"650\" y=\"37\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Baixei 4 aplicativos de detox</text>\n                    <text x=\"650\" y=\"53\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">digital e passo 3 horas por dia</text>\n                    <text x=\"650\" y=\"69\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#4f46e5\">conferindo os gráficos deles!</text>\n                    <!-- Personagem A orgulhoso olhando o celular -->\n                    <circle cx=\"608\" cy=\"142\" r=\"20\" fill=\"#fed7aa\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <circle cx=\"603\" cy=\"141\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"615\" cy=\"141\" r=\"2.2\" fill=\"#1e293b\"/>\n                    <path d=\"M602 151 Q609 156 616 151\" stroke=\"#1e293b\" stroke-width=\"2\" fill=\"none\"/>\n                    <rect x=\"590\" y=\"162\" width=\"36\" height=\"58\" rx=\"10\" fill=\"#4f46e5\"/>\n                    <rect x=\"628\" y=\"162\" width=\"16\" height=\"26\" rx=\"3\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                    <!-- Personagem B chocado/descrente -->\n                    <circle cx=\"704\" cy=\"144\" r=\"20\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <line x1=\"695\" y1=\"138\" x2=\"702\" y2=\"140\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <line x1=\"708\" y1=\"140\" x2=\"715\" y2=\"138\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <line x1=\"697\" y1=\"152\" x2=\"711\" y2=\"152\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n                    <rect x=\"686\" y=\"164\" width=\"36\" height=\"56\" rx=\"10\" fill=\"#0d9488\"/>\n                    <!-- Gota de constrangimento -->\n                    <path d=\"M729 126 Q734 134 729 138 Q724 134 729 126 Z\" fill=\"#38bdf8\"/>\n                </svg>\n            </div>\n        </div>\n    ",
+  "texto7": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto VII • Peça de Campanha Educativa (Questão 08)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Finalidade e Função da Linguagem</span>\n            </div>\n            <div class=\"bg-gradient-to-br from-emerald-700 to-teal-900 rounded-2xl p-6 text-center text-white border border-emerald-400/40 shadow-inner space-y-3\">\n                <span class=\"inline-block bg-white/15 text-emerald-100 text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full\">Semana Municipal de Reciclagem Eletrônica</span>\n                <h3 class=\"text-xl md:text-2xl font-black tracking-tight\">PILHA VELHA NÃO É LIXO COMUM.<br>DESCARTE COM CONSCIÊNCIA!</h3>\n                <p class=\"text-sm text-emerald-50 max-w-2xl mx-auto leading-relaxed\">\n                    Separe baterias, carregadores quebrados e celulares sem uso. Leve seus resíduos eletrônicos ao ponto de coleta da sua escola até sexta-feira e ajude a proteger o solo e as águas da nossa cidade.\n                </p>\n                <div class=\"pt-1\">\n                    <span class=\"inline-block bg-white text-emerald-900 font-extrabold text-xs px-4 py-2 rounded-full shadow\">FAÇA SUA PARTE • PONTOS DE COLETA EM TODAS AS ESCOLAS</span>\n                </div>\n            </div>\n        </div>\n    ",
+  "texto8": "\n        <div class=\"bg-slate-900 text-slate-100 p-6 md:p-7 rounded-2xl shadow-md border border-slate-700 space-y-4\">\n            <div class=\"flex flex-wrap items-center justify-between gap-2\">\n                <span class=\"text-xs font-extrabold uppercase tracking-wider text-indigo-400\">Texto VIII • Gênero Digital / Thread de Divulgação (Questão 09)</span>\n                <span class=\"text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700\">Suporte e Esfera Social</span>\n            </div>\n            <div class=\"bg-white text-slate-800 rounded-2xl p-5 border border-slate-300 space-y-3 max-w-2xl mx-auto\">\n                <div class=\"flex items-center gap-3\">\n                    <div class=\"w-10 h-10 rounded-full bg-indigo-600 text-white font-black flex items-center justify-center text-sm\">CB</div>\n                    <div>\n                        <p class=\"text-sm font-extrabold text-slate-900 leading-tight\">Ciência no Bolso <span class=\"text-sky-500\">✔</span></p>\n                        <p class=\"text-xs text-slate-500\">@ciencianobolso • Fio explicativo (1/5)</p>\n                    </div>\n                </div>\n                <p class=\"text-sm text-slate-800 leading-relaxed\">\n                    Você já se perguntou por que o céu fica alaranjado no fim da tarde? 🌅 Não é “poluição mágica”, é física da luz! Segue o fio 🧵👇\n                </p>\n                <div class=\"p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-700 space-y-1\">\n                    <p><strong>2/5:</strong> No pôr do sol, a luz atravessa uma camada maior de atmosfera até chegar aos seus olhos.</p>\n                    <p><strong>3/5:</strong> As ondas azuis se espalham pelo caminho, deixando predominar os tons vermelhos e laranjas (Espalhamento de Rayleigh).</p>\n                </div>\n                <div class=\"flex items-center gap-5 text-xs font-bold text-slate-400 pt-1\">\n                    <span>💬 142</span><span>🔁 890</span><span>♥ 4,2 mil</span><span>#FísicaNoCotidiano</span>\n                </div>\n            </div>\n        </div>\n    "
+};
+        const QUESTIONS = [
+  {
+    "id": 1,
+    "beforeText": "texto1",
+    "skill": "Tipo vs. Gênero e Heterogeneidade",
+    "level": "Essencial",
+    "prompt": "Considerando a estrutura global e a organização dos dois parágrafos do Texto I (<em>“Chuva repentina na Rua da Aurora”</em>), assinale a alternativa correta quanto ao gênero e às sequências tipológicas presentes.",
+    "options": {
+      "A": "Trata-se de uma notícia jornalística pura, pois apresenta exclusivamente a tipologia dissertativo-expositiva.",
+      "B": "É uma receita de comportamento urbano, estruturada predominantemente pela tipologia injuntiva.",
+      "C": "Trata-se de uma crônica de base predominantemente narrativa, que incorpora uma sequência descritiva no primeiro parágrafo para ambientar a cena.",
+      "D": "É um texto estritamente descritivo do início ao fim, sem qualquer progressão temporal ou mudança de estado.",
+      "E": "Constitui um editorial opinativo cujo objetivo principal é defender uma tese política sobre o transporte na cidade."
+    },
+    "answer": "C",
+    "explanation": "\n            <p class=\"mb-2\"><strong>Por que a C está correta:</strong> O texto ilustra perfeitamente a <strong>heterogeneidade tipológica</strong>: o 1º parágrafo descreve o cenário (céu, casarões, rio), mas o texto como um todo é uma <strong>crônica narrativa</strong> centrada em um episódio cotidiano com começo, virada (chuva súbita) e desfecho (conversa sob a marquise).</p>\n            <ul class=\"list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700\">\n                <li><strong>Erro da A (Confusão de gênero e tipo):</strong> Há narrador em 1ª pessoa (\"Corri\"), tom literário e foco afetivo — nada de notícia expositiva pura.</li>\n                <li><strong>Erro da B (Pegadinha de tipologia):</strong> Não há verbos no imperativo nem instruções passo a passo (injunção).</li>\n                <li><strong>Erro da D (Ignorar o 2º parágrafo):</strong> O 2º parágrafo tem clara progressão temporal (\"De repente\", \"Em segundos\", \"até a tempestade passar\") e ações sucessivas.</li>\n                <li><strong>Erro da E (Extrapolação de gênero):</strong> Não há tese institucional nem debate sobre transporte.</li>\n            </ul>\n        "
+  },
+  {
+    "id": 2,
+    "skill": "Marcas da Descrição",
+    "level": "Essencial",
+    "prompt": "Releia o <strong>primeiro parágrafo</strong> do Texto I. Que conjunto de marcas linguísticas confirma o predomínio da <strong>sequência descritiva</strong> nesse trecho específico?",
+    "options": {
+      "A": "Verbos de estado no pretérito imperfeito (“era”, “exibiam”, “parecia”) combinados a forte adjetivação sensorial (“cinzenta”, “úmidas”, “desbotado”, “silencioso”).",
+      "B": "Uso insistente de verbos no modo imperativo para orientar o leitor a visitar a Rua da Aurora.",
+      "C": "Presença de conectivos conclusivos (“portanto”, “logo”) que comprovam uma tese científica.",
+      "D": "Sucessão acelerada de verbos de ação no pretérito perfeito (“corri”, “tropecei”, “puxou”) indicando conflito.",
+      "E": "Predomínio de artigos numerados e normas jurídicas de cumprimento obrigatório."
+    },
+    "answer": "A",
+    "explanation": "\n            <p class=\"mb-2\"><strong>Por que a A está correta:</strong> A sequência descritiva “fotografa” o espaço com tempo estático, apoiando-se em <strong>verbos de estado/ligação no imperfeito</strong> (<em>era, parecia</em>) e <strong>adjetivos/locuções adjetivas sensoriais</strong> (cores, texturas, silêncio).</p>\n            <ul class=\"list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700\">\n                <li><strong>Erro da B:</strong> Descreve marcas do tipo <em>injuntivo</em>, ausentes no texto.</li>\n                <li><strong>Erro da C:</strong> Descreve marcas da <em>dissertação argumentativa</em>.</li>\n                <li><strong>Erro da D (Pegadinha de parágrafo):</strong> Esses verbos de ação aparecem no <em>segundo</em> parágrafo (sequência narrativa), e não no primeiro.</li>\n                <li><strong>Erro da E:</strong> Descreve marcas do tipo <em>prescritivo</em> (leis/editais).</li>\n            </ul>\n        "
+  },
+  {
+    "id": 3,
+    "beforeText": "texto2",
+    "skill": "Exposição vs. Argumentação",
+    "level": "Intermediário",
+    "prompt": "Os Textos II-A e II-B abordam o mesmo assunto (malha cicloviária), mas pertencem a modalidades dissertativas distintas. Assinale a alternativa que caracteriza corretamente essa diferença.",
+    "options": {
+      "A": "Ambos são narrativos, pois relatam histórias pessoais de ciclistas em dias úteis.",
+      "B": "O Texto II-A é argumentativo por apresentar um número de quilômetros, enquanto o Texto II-B é descritivo por mencionar o asfalto.",
+      "C": "Os dois textos são estritamente expositivos, pois evitam emitir qualquer opinião sobre a gestão pública.",
+      "D": "O Texto II-A é injuntivo por ensinar o leitor a pedalar na cidade; o Texto II-B é poético por usar metáforas.",
+      "E": "O Texto II-A é predominantemente expositivo (conceitua, classifica e informa dados objetivamente), enquanto o Texto II-B é argumentativo (defende tese crítica com modalizadores como “É urgente”)."
+    },
+    "answer": "E",
+    "explanation": "\n            <p class=\"mb-2\"><strong>Por que a E está correta:</strong> O Texto II-A usa linguagem referencial para definir e classificar tipos de vias e informar um dado numérico sem juízo de valor (<strong>exposição</strong>). Já o Texto II-B assume posicionamento explícito (“está longe de garantir”, “É urgente”, “transporte diário digno”), caracterizando a <strong>argumentação</strong>.</p>\n            <ul class=\"list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700\">\n                <li><strong>Erro da A:</strong> Não há enredo, personagens nem sequência temporal narrativa.</li>\n                <li><strong>Erro da B (Inversão conceitual):</strong> Trazer um dado estatístico sem defesa de tese é marca expositiva; criticar a pintura no asfalto é argumentação, não mera descrição.</li>\n                <li><strong>Erro da C (Contradição):</strong> O Texto II-B emite opinião contundente sobre a gestão pública.</li>\n                <li><strong>Erro da D (Tangenciamento):</strong> Nenhum dos textos ensina a pedalar nem tem estrutura poética.</li>\n            </ul>\n        "
+  },
+  {
+    "id": 4,
+    "beforeText": "texto3",
+    "skill": "Injunção vs. Prescrição",
+    "level": "Essencial",
+    "prompt": "O Texto III reproduz artigos típicos de um edital de seleção. Quanto à sua tipologia e força comunicativa, ele se enquadra com maior precisão como texto",
+    "options": {
+      "A": "narrativo-ficcional, criado para entreter o candidato antes do dia da prova.",
+      "B": "prescritivo (subtipo injuntivo coercitivo), pois estabelece normas obrigatórias e sanções em caso de descumprimento.",
+      "C": "injuntivo opcional, funcionando como simples sugestão amigável que o candidato pode ignorar sem consequências.",
+      "D": "descritivo-subjetivo, focado nas emoções pessoais dos organizadores do processo seletivo.",
+      "E": "expositivo-biográfico, voltado a contar a história das instituições federais de ensino."
+    },
+    "answer": "B",
+    "explanation": "\n            <p class=\"mb-2\"><strong>Por que a B está correta:</strong> Diferentemente de uma receita ou tutorial (injunção orientativa), o edital é <strong>prescritivo</strong>: impõe condutas obrigatórias (“deverá apresentar, obrigatoriamente”, “Fica expressamente proibido”) acompanhadas de punição (“sob pena de eliminação automática”).</p>\n            <ul class=\"list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700\">\n                <li><strong>Erro da A:</strong> Não é ficção nem tem função de entretenimento.</li>\n                <li><strong>Erro da C (Contradição):</strong> O texto deixa explícito que o descumprimento gera eliminação automática, não sendo opcional.</li>\n                <li><strong>Erro da D:</strong> A linguagem jurídica é impessoal e objetiva, sem emoções pessoais.</li>\n                <li><strong>Erro da E:</strong> Não apresenta história institucional nem biografia.</li>\n            </ul>\n        "
+  },
+  {
+    "id": 5,
+    "beforeText": "texto4",
+    "skill": "Gêneros Jornalísticos",
+    "level": "Intermediário",
+    "prompt": "Observando a autoria institucional (“este jornal sustenta há anos”), a ausência de assinatura individual e a defesa explícita de um ponto de vista no Texto IV, identifica-se o gênero jornalístico",
+    "options": {
+      "A": "notícia, pois se limita a relatar um fato recente sem emitir posicionamento.",
+      "B": "crônica esportiva, caracterizada pelo humor leve sobre acontecimentos do cotidiano.",
+      "C": "entrevista pingue-pongue, baseada na alternância entre perguntas e respostas.",
+      "D": "editorial, gênero argumentativo que expressa a posição oficial de um veículo de comunicação sobre um tema relevante.",
+      "E": "verbete enciclopédico, destinado exclusivamente a definir o conceito geográfico de bacia hidrográfica."
+    },
+    "answer": "D",
+    "explanation": "\n            <p class=\"mb-2\"><strong>Por que a D está correta:</strong> A grande diferença entre <strong>editorial</strong> e <strong>artigo de opinião</strong> cobrada em prova é que o editorial não leva assinatura individual e fala em nome da instituição jornalística (“este jornal sustenta há anos”).</p>\n            <ul class=\"list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700\">\n                <li><strong>Erro da A (Pegadinha clássica):</strong> O texto emite juízos claros (“É imperativo”, “não é gasto supérfluo”), o que descaracteriza a notícia neutra.</li>\n                <li><strong>Erro da B:</strong> Não há humor nem temática esportiva.</li>\n                <li><strong>Erro da C:</strong> Não existe estrutura de perguntas e respostas.</li>\n                <li><strong>Erro da E:</strong> Não é texto definidor de enciclopédia, mas argumentativo sobre política pública.</li>\n            </ul>\n        "
+  },
+  {
+    "id": 6,
+    "beforeText": "texto5",
+    "skill": "Resumo vs. Resenha Crítica",
+    "level": "Essencial",
+    "prompt": "Em provas como IFPE e CAp/UPE, é muito comum diferenciar <em>resumo</em> de <em>resenha crítica</em>. O Texto V exemplifica uma <strong>resenha crítica</strong> porque",
+    "options": {
+      "A": "articula a síntese do enredo da obra (1º parágrafo) com a avaliação apreciativa e recomendação do autor (2º parágrafo).",
+      "B": "transcreve integralmente todos os diálogos do filme sem emitir nenhuma opinião pessoal.",
+      "C": "apresenta apenas uma ficha técnica numérica com duração, orçamento e bilheteria.",
+      "D": "tem como finalidade única ensinar o leitor a construir uma turbina eólica passo a passo.",
+      "E": "evita qualquer adjetivo valorativo para manter neutralidade absoluta diante da obra analisada."
+    },
+    "answer": "A",
+    "explanation": "\n            <p class=\"mb-2\"><strong>Por que a A está correta:</strong> A fórmula da <strong>resenha crítica</strong> é <em>Síntese + Avaliação</em>. O 1º parágrafo resume a trama e o 2º julga positivamente a direção, as atuações e a fotografia (“grande mérito”, “atuações comoventes”, “indicação indispensável”).</p>\n            <ul class=\"list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700\">\n                <li><strong>Erro da B (Contradição):</strong> Não transcreve diálogos e emite opinião explícita.</li>\n                <li><strong>Erro da C:</strong> Não há ficha técnica de orçamento ou bilheteria.</li>\n                <li><strong>Erro da D (Confusão com injuntivo):</strong> O texto fala <em>sobre</em> o filme; não é um manual de construção.</li>\n                <li><strong>Erro da E (Confusão com resumo):</strong> Evitar adjetivos valorativos é característica do <em>resumo</em>, não da resenha crítica.</li>\n            </ul>\n        "
+  },
+  {
+    "id": 7,
+    "beforeText": "texto6",
+    "skill": "Charge, Cartum e Tirinha",
+    "level": "Intermediário",
+    "prompt": "Analisando o formato visual e a construção do humor no Texto VI, é correto classificá-lo como uma <strong>tirinha</strong> cuja graça decorre principalmente de",
+    "options": {
+      "A": "uma caricatura política vinculada a uma eleição específica da semana anterior.",
+      "B": "uma explicação científica séria sobre como programar aplicativos de produtividade.",
+      "C": "um diálogo formal sem qualquer relação entre o texto verbal e as expressões faciais dos personagens.",
+      "D": "uma sequência narrativa curta em quadros que constrói ironia por quebra de expectativa no último quadro.",
+      "E": "uma propaganda comercial incentivando o leitor a baixar quatro novos aplicativos imediatamente."
+    },
+    "answer": "D",
+    "explanation": "\n            <p class=\"mb-2\"><strong>Por que a D está correta:</strong> A <strong>tirinha</strong> organiza uma narrativa breve em quadros sequenciais (aqui, 3 quadros) e produz humor crítico no desfecho por <strong>quebra de expectativa</strong>: para ficar longe do celular, o personagem acaba passando 3 horas por dia olhando gráficos no próprio celular.</p>\n            <ul class=\"list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700\">\n                <li><strong>Erro da A (Confusão com Charge):</strong> Não há fato político datado nem caricatura de figuras públicas; o tema (dependência de telas) é de costumes contemporâneos.</li>\n                <li><strong>Erro da B:</strong> Não é texto técnico ou tutorial de programação.</li>\n                <li><strong>Erro da C (Contradição):</strong> O registro é coloquial e as expressões faciais (orgulho de um vs. descrença com gotinha no outro) são essenciais para o humor.</li>\n                <li><strong>Erro da E (Leitura Literal):</strong> A tirinha ironiza o excesso de aplicativos, não faz propaganda deles.</li>\n            </ul>\n        "
+  },
+  {
+    "id": 8,
+    "beforeText": "texto7",
+    "skill": "Finalidade e Função da Linguagem",
+    "level": "Essencial",
+    "prompt": "Considerando a finalidade comunicativa e os recursos verbais da campanha (Texto VII), identifica-se a predominância da tipologia <strong>injuntiva</strong> associada à função da linguagem",
+    "options": {
+      "A": "metalinguística, pois a campanha define o significado etimológico da palavra “reciclagem”.",
+      "B": "apelativa (ou conativa), pois busca persuadir e mobilizar o interlocutor por meio de verbos no imperativo (“Descarte”, “Separe”, “Leve”, “Faça”).",
+      "C": "emotiva (ou expressiva), pois centraliza o discurso nos sentimentos íntimos de um eu lírico em primeira pessoa.",
+      "D": "fática, pois limita-se a verificar se os pontos de coleta possuem linha telefônica ativa.",
+      "E": "poética pura, pois seu único objetivo é criar rimas e jogos sonoros sem qualquer finalidade prática."
+    },
+    "answer": "B",
+    "explanation": "\n            <p class=\"mb-2\"><strong>Por que a B está correta:</strong> Campanhas socioeducativas visam mudar o comportamento do receptor. O uso direto do modo <strong>imperativo</strong> (“Descarte”, “Separe”, “Leve”, “Faça”) e o apelo ao leitor (“sua parte”, “sua escola”) caracterizam a <strong>função apelativa/conativa</strong> aliada à injunção.</p>\n            <ul class=\"list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700\">\n                <li><strong>Erro da A:</strong> Metalinguagem explica o próprio código linguístico (ex.: verbete de dicionário).</li>\n                <li><strong>Erro da C:</strong> O foco não está no emissor (1ª pessoa), mas no interlocutor (você/sua).</li>\n                <li><strong>Erro da D:</strong> Função fática testa o canal de comunicação (“Alô?”, “Oi, tudo bem?”).</li>\n                <li><strong>Erro da E (Contradição):</strong> A peça tem clara finalidade prática de coleta ambiental.</li>\n            </ul>\n        "
+  },
+  {
+    "id": 9,
+    "beforeText": "texto8",
+    "skill": "Gêneros Digitais e Suporte",
+    "level": "Avançado",
+    "prompt": "O Texto VIII exemplifica um <strong>gênero digital</strong> (“fio” ou <em>thread</em> de divulgação científica). De que maneira o <strong>suporte digital</strong> e a esfera de circulação influenciam a construção desse gênero?",
+    "options": {
+      "A": "Eliminam o caráter expositivo do texto, transformando a explicação física em mera ficção fantástica.",
+      "B": "Obrigam o autor a usar jargão acadêmico hermético e parágrafos extensos para ser aceito na rede social.",
+      "C": "Adaptam o conteúdo científico em blocos curtos e fragmentados, incorporando emojis, hashtags e tom dialogado para engajar leitores comuns sem perder a intenção expositiva.",
+      "D": "Impedem que o texto apresente qualquer termo técnico ou conceito real da Física.",
+      "E": "Comprovam que gêneros digitais são sempre informais e nunca servem para finalidades educativas."
+    },
+    "answer": "C",
+    "explanation": "\n            <p class=\"mb-2\"><strong>Por que a C está correta:</strong> Os gêneros digitais moldam a forma ao suporte (posts curtos numerados 1/5, 2/5, 3/5; emojis; hashtags; pergunta direta ao leitor), mantendo a <strong>finalidade expositiva/didática</strong> de popularizar o conhecimento científico (Espalhamento de Rayleigh).</p>\n            <ul class=\"list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700\">\n                <li><strong>Erro da A (Contradição):</strong> O texto afirma explicitamente “Não é magia, é física da luz” e explica um fenômeno real.</li>\n                <li><strong>Erro da B (Contradição):</strong> A linguagem é acessível e os blocos são curtos, o oposto de parágrafos herméticos e extensos.</li>\n                <li><strong>Erro da D (Contradição):</strong> O texto menciona o termo técnico “Espalhamento de Rayleigh”.</li>\n                <li><strong>Erro da E (Termo Extremo + Contradição):</strong> “Sempre” e “nunca” denunciam a pegadinha; o próprio texto tem clara função educativa.</li>\n            </ul>\n        "
+  },
+  {
+    "id": 10,
+    "skill": "Mapeamento Integrado de Tipologias",
+    "level": "Avançado",
+    "prompt": "Leia os quatro fragmentos numerados abaixo:<br>\n        <div class=\"my-3 space-y-2 text-xs md:text-sm bg-slate-50 p-4 rounded-xl border border-slate-200 font-normal text-slate-700\">\n            <p><strong>I.</strong> “Misture os ingredientes secos em uma tigela, acrescente os ovos batidos e leve ao forno preaquecido por 35 minutos.”</p>\n            <p><strong>II.</strong> “A biblioteca tinha estantes de madeira escura até o teto, cheiro suave de papel antigo e mesas largas sob janelas em arco.”</p>\n            <p><strong>III.</strong> “Na manhã do exame, Lucas acordou cedo, revisou suas anotações no ônibus e chegou ao portão vinte minutos antes da abertura.”</p>\n            <p><strong>IV.</strong> “Reduzir investimentos em bibliotecas escolares compromete a formação leitora; portanto, ampliar acervos públicos deve ser prioridade.”</p>\n        </div>\n        Assinale a alternativa que indica, <strong>na ordem correta (I, II, III e IV)</strong>, a tipologia textual predominante em cada fragmento.",
+    "options": {
+      "A": "Descritivo — Injuntivo — Expositivo — Narrativo.",
+      "B": "Narrativo — Descritivo — Injuntivo — Argumentativo.",
+      "C": "Injuntivo — Argumentativo — Narrativo — Descritivo.",
+      "D": "Prescritivo — Narrativo — Descritivo — Expositivo.",
+      "E": "Injuntivo — Descritivo — Narrativo — Argumentativo."
+    },
+    "answer": "E",
+    "explanation": "\n            <p class=\"mb-2\"><strong>Por que a E está correta:</strong></p>\n            <ul class=\"list-disc pl-5 space-y-1 text-xs md:text-sm text-slate-700\">\n                <li><strong>Fragmento I (Injuntivo):</strong> Sequência de instruções com verbos no imperativo (“Misture”, “acrescente”, “leve”).</li>\n                <li><strong>Fragmento II (Descritivo):</strong> Retrato estático de um ambiente usando verbo no imperfeito (“tinha”) e adjetivos/locuções (“madeira escura”, “papel antigo”, “mesas largas”).</li>\n                <li><strong>Fragmento III (Narrativo):</strong> Ações sucessivas no tempo protagonizadas por um personagem (“acordou”, “revisou”, “chegou”).</li>\n                <li><strong>Fragmento IV (Argumentativo):</strong> Defesa explícita de ponto de vista com nexo conclusivo (“portanto”) e modalizador de obrigação (“deve ser prioridade”).</li>\n            </ul>\n        "
+  }
+];
+
+        // Estado persistido no navegador
+        let quizState = {
+            answers: {},
+            eliminated: {},
+            checked: {}
+        };
+
+        function loadQuizState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    quizState = {
+                        answers: parsed.answers || {},
+                        eliminated: parsed.eliminated || {},
+                        checked: parsed.checked || {}
+                    };
+                }
+            } catch (e) {
+                console.warn('Não foi possível restaurar progresso:', e);
+            }
+        }
+
+        function saveQuizState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(quizState));
+            } catch (e) {
+                console.warn('Não foi possível salvar progresso:', e);
+            }
+        }
+
+        // ============================================================
+        // RENDERIZAÇÃO DAS QUESTÕES
+        // ============================================================
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            QUESTIONS.forEach((q) => {
+                if (q.beforeText && TEXT_BLOCKS[q.beforeText]) {
+                    const textWrapper = document.createElement('div');
+                    textWrapper.innerHTML = TEXT_BLOCKS[q.beforeText].trim();
+                    container.appendChild(textWrapper.firstElementChild);
+                }
+
+                const levelColor =
+                    q.level === 'Essencial' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                    q.level === 'Intermediário' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
+                    'bg-purple-50 text-purple-700 border-purple-200';
+
+                const card = document.createElement('article');
+                card.id = `question-card-${q.id}`;
+                card.className = 'bg-white p-5 md:p-7 rounded-2xl shadow-sm border border-slate-200 transition-colors duration-300';
+
+                let optionsHtml = '';
+                ['A', 'B', 'C', 'D', 'E'].forEach((letter) => {
+                    const isChecked = quizState.answers[q.id] === letter;
+                    const isElim = Boolean(quizState.eliminated[`${q.id}-${letter}`]);
+                    optionsHtml += `
+                        <div id="opt-row-${q.id}-${letter}" class="flex items-stretch gap-2">
+                            <label id="opt-label-${q.id}-${letter}" class="flex-1 flex items-start p-3.5 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer transition ${isElim ? 'option-eliminated' : ''}">
+                                <input type="radio" name="q${q.id}" value="${letter}" ${isChecked ? 'checked' : ''} onchange="onSelectAnswer(${q.id}, '${letter}')" class="mt-1 mr-3 text-indigo-600 focus:ring-indigo-500">
+                                <span class="text-sm md:text-base text-slate-700 leading-snug"><strong class="text-slate-900 mr-1">${letter})</strong> ${q.options[letter]}</span>
+                            </label>
+                            <button type="button" onclick="toggleEliminate(${q.id}, '${letter}')" title="Riscar alternativa eliminada" class="px-2.5 rounded-xl border border-slate-200 text-slate-400 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50 transition text-xs font-bold flex items-center justify-center" aria-label="Riscar alternativa ${letter}">
+                                ✂
+                            </button>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-slate-900 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">Questão ${String(q.id).padStart(2, '0')}</span>
+                            <span class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-lg">${q.skill}</span>
+                        </div>
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${levelColor}">${q.level}</span>
+                    </div>
+
+                    <div class="font-semibold text-slate-800 text-base md:text-lg mb-4 leading-relaxed">${q.prompt}</div>
+
+                    <div class="space-y-2.5">
+                        ${optionsHtml}
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <span class="text-[11px] text-slate-400">Dica: clique em ✂ para riscar alternativas eliminadas.</span>
+                        <button type="button" onclick="checkSingle(${q.id})" class="text-xs font-bold text-indigo-700 hover:text-white bg-indigo-50 hover:bg-indigo-600 border border-indigo-200 px-3.5 py-1.5 rounded-lg transition">
+                            Conferir esta questão
+                        </button>
+                    </div>
+
+                    <div id="feedback-${q.id}" class="hidden fade-in mt-4 p-4 rounded-xl border text-sm"></div>
+                `;
+
+                container.appendChild(card);
+
+                // Restaurar feedback visual se já conferida anteriormente
+                if (quizState.checked[q.id] && quizState.answers[q.id]) {
+                    checkSingle(q.id, true);
+                }
+            });
+        }
+
+        function onSelectAnswer(qId, letter) {
+            quizState.answers[qId] = letter;
+            // Se estava riscada, remove o risco ao selecionar
+            const key = `${qId}-${letter}`;
+            if (quizState.eliminated[key]) {
+                delete quizState.eliminated[key];
+                const lbl = document.getElementById(`opt-label-${qId}-${letter}`);
+                if (lbl) lbl.classList.remove('option-eliminated');
+            }
+            saveQuizState();
+            updateProgress();
+        }
+
+        // ============================================================
+        // RISCAR ALTERNATIVA (TÉCNICA DE ELIMINAÇÃO)
+        // ============================================================
+        function toggleEliminate(qId, letter) {
+            const key = `${qId}-${letter}`;
+            const label = document.getElementById(`opt-label-${qId}-${letter}`);
+            quizState.eliminated[key] = !quizState.eliminated[key];
+            if (quizState.eliminated[key]) {
+                label.classList.add('option-eliminated');
+            } else {
+                label.classList.remove('option-eliminated');
+                delete quizState.eliminated[key];
+            }
+            saveQuizState();
+        }
+
+        // ============================================================
+        // BARRA DE PROGRESSO EM TEMPO REAL
+        // ============================================================
+        function updateProgress() {
+            let count = 0;
+            QUESTIONS.forEach((q) => {
+                if (document.querySelector(`input[name="q${q.id}"]:checked`)) count++;
+            });
+            const pct = Math.round((count / QUESTIONS.length) * 100);
+            document.getElementById('header-progress').textContent = count;
+            document.getElementById('top-progress-bar').style.width = pct + '%';
+            document.getElementById('top-progress-pct').textContent = pct + '%';
+        }
+
+        // ============================================================
+        // CONFERIR QUESTÃO INDIVIDUAL
+        // ============================================================
+        function checkSingle(qId, silentAlert = false) {
+            const q = QUESTIONS.find(item => item.id === qId);
+            const selected = document.querySelector(`input[name="q${qId}"]:checked`);
+            const card = document.getElementById(`question-card-${qId}`);
+            const feedback = document.getElementById(`feedback-${qId}`);
+
+            if (!selected) {
+                if (!silentAlert) alert(`Selecione uma alternativa na Questão ${String(qId).padStart(2, '0')} antes de conferir.`);
+                return null;
+            }
+
+            quizState.checked[qId] = true;
+            saveQuizState();
+
+            ['A', 'B', 'C', 'D', 'E'].forEach(l => {
+                const lbl = document.getElementById(`opt-label-${qId}-${l}`);
+                lbl.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50', 'ring-2', 'ring-emerald-200');
+            });
+
+            const isCorrect = selected.value === q.answer;
+            const correctLbl = document.getElementById(`opt-label-${qId}-${q.answer}`);
+            correctLbl.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+
+            card.classList.remove('border-slate-200', 'border-emerald-400', 'border-rose-400');
+
+            if (isCorrect) {
+                card.classList.add('border-emerald-400');
+                feedback.className = 'fade-in mt-4 p-4 rounded-xl border border-emerald-300 bg-emerald-50/70 text-sm text-slate-800';
+                feedback.innerHTML = `
+                    <div class="flex items-center gap-2 font-extrabold text-emerald-800 mb-2">
+                        <span>✔ Acertou! Gabarito oficial: Letra ${q.answer}</span>
+                    </div>
+                    ${q.explanation}
+                `;
+            } else {
+                const wrongLbl = document.getElementById(`opt-label-${qId}-${selected.value}`);
+                wrongLbl.classList.add('border-rose-400', 'bg-rose-50');
+                card.classList.add('border-rose-400');
+                feedback.className = 'fade-in mt-4 p-4 rounded-xl border border-rose-300 bg-rose-50/70 text-sm text-slate-800';
+                feedback.innerHTML = `
+                    <div class="flex items-center gap-2 font-extrabold text-rose-800 mb-2">
+                        <span>✘ Você marcou ${selected.value}. Gabarito oficial: Letra ${q.answer}</span>
+                    </div>
+                    ${q.explanation}
+                `;
+            }
+
+            return isCorrect;
+        }
+
+        // ============================================================
+        // CORRIGIR TUDO E GERAR DIAGNÓSTICO POR HABILIDADE
+        // ============================================================
+        function gradeAll() {
+            let unanswered = [];
+            QUESTIONS.forEach(q => {
+                if (!document.querySelector(`input[name="q${q.id}"]:checked`)) {
+                    unanswered.push(String(q.id).padStart(2, '0'));
+                }
+            });
+
+            if (unanswered.length > 0) {
+                alert(`Responda todas as 10 questões antes de gerar o diagnóstico final. Faltam: ${unanswered.join(', ')}.`);
+                return;
+            }
+
+            let score = 0;
+            const skillResults = [];
+
+            QUESTIONS.forEach(q => {
+                const ok = checkSingle(q.id, true);
+                if (ok) score++;
+                skillResults.push({
+                    num: String(q.id).padStart(2, '0'),
+                    skill: q.skill,
+                    ok: ok
+                });
+            });
+
+            const pct = Math.round((score / QUESTIONS.length) * 100);
+            document.getElementById('final-score').textContent = `${score}/10`;
+            document.getElementById('final-percent').textContent = `${pct}%`;
+
+            const msg = document.getElementById('final-message');
+            if (score >= 9) {
+                msg.textContent = 'Desempenho excelente! Você diferencia tipologias, gêneros e funções com precisão de banca e já pode avançar para a bateria de 40 questões.';
+            } else if (score >= 7) {
+                msg.textContent = 'Bom domínio da Aula 1.2! Revise os comentários das questões marcadas em vermelho antes de seguir para o simulado de 40 questões.';
+            } else {
+                msg.textContent = 'Ótimo diagnóstico para reforçar a base: releia as abas teóricas correspondentes aos pontos vermelhos abaixo e refaça os exercícios.';
+            }
+
+            const breakdown = document.getElementById('skill-breakdown');
+            breakdown.innerHTML = skillResults.map(item => `
+                <div class="p-3.5 rounded-xl border ${item.ok ? 'bg-emerald-950/50 border-emerald-700/70' : 'bg-rose-950/50 border-rose-700/70'} flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase ${item.ok ? 'text-emerald-400' : 'text-rose-400'}">Questão ${item.num}</p>
+                        <p class="text-sm font-bold text-white">${item.skill}</p>
+                    </div>
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${item.ok ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                        ${item.ok ? 'Dominado' : 'Revisar'}
+                    </span>
+                </div>
+            `).join('');
+
+            const diagSection = document.getElementById('diagnostico');
+            diagSection.classList.remove('hidden');
+            diagSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ============================================================
+        // REFAZER EXERCÍCIOS
+        // ============================================================
+        function resetQuiz() {
+            quizState = { answers: {}, eliminated: {}, checked: {} };
+            localStorage.removeItem(STORAGE_KEY);
+            renderQuiz();
+            updateProgress();
+            document.getElementById('diagnostico').classList.add('hidden');
+            document.getElementById('exercicios').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Inicialização
+        loadQuizState();
+        renderQuiz();
+        updateProgress();
+    </script>
+</body>
+</html>
