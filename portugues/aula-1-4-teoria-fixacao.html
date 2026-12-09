@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tópico 1.4 (Parte 1) - Morfologia | Teoria Completa e Fixação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.35s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-eliminated {
+            opacity: 0.45;
+            text-decoration: line-through;
+            background-color: #f8fafc;
+        }
+        .tab-active {
+            background-color: #4f46e5;
+            color: #ffffff;
+            border-color: #4f46e5;
+        }
+        .tab-inactive {
+            background-color: #ffffff;
+            color: #334155;
+            border-color: #cbd5e1;
+        }
+        .tab-inactive:hover {
+            background-color: #eef2ff;
+            border-color: #818cf8;
+            color: #3730a3;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-16">
+
+    <!-- Header Padrão Dark Slate-900 -->
+    <header class="bg-slate-900 text-white p-6 md:p-8 shadow-xl rounded-b-3xl mb-6 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-44 h-44 bg-indigo-500 rounded-full opacity-30 blur-3xl"></div>
+        <div class="absolute left-1/3 -bottom-12 w-40 h-40 bg-emerald-500 rounded-full opacity-20 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto">
+            <a href="../index.html" class="inline-flex items-center text-slate-300 hover:text-white font-semibold transition-colors duration-200 mb-6 text-sm bg-slate-800/80 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg border border-slate-700 w-fit">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Voltar para o Painel Inicial
+            </a>
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Língua Portuguesa • 1.4</span>
+                        <span class="bg-slate-800 text-emerald-400 border border-slate-700 text-xs font-bold px-2.5 py-1 rounded-full">Parte 1 de 2 • Teoria + Fixação</span>
+                    </div>
+                    <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">Morfologia: Formação e Classes de Palavras</h1>
+                    <p class="text-slate-400 text-sm md:text-base font-medium mt-1">Revisão Teórica de Alto Nível + 10 Exercícios Padrão Banca (A–E)</p>
+                </div>
+
+                <div class="bg-slate-800/90 backdrop-blur border border-slate-700 px-4 py-3 rounded-2xl flex items-center gap-4 shadow-inner w-full md:w-auto justify-between md:justify-end">
+                    <div class="text-left md:text-right">
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Foco das Bancas</p>
+                        <p class="text-lg font-black text-indigo-400">CAp/UPE &amp; IFPE</p>
+                    </div>
+                    <div class="h-9 w-px bg-slate-700"></div>
+                    <div class="text-right">
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Respondidas</p>
+                        <p class="text-lg font-black text-emerald-400"><span id="header-progress">0</span>/10</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Navegação Rápida Sticky -->
+    <nav class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm mb-8">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 overflow-x-auto">
+            <div class="flex items-center gap-2 text-xs md:text-sm font-semibold whitespace-nowrap">
+                <a href="#teoria" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">1. Pilares Teóricos</a>
+                <a href="#pegadinhas" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 transition">2. Pegadinhas &amp; Método</a>
+                <a href="#exercicios" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">3. Fixação (10 Questões)</a>
+                <a href="#diagnostico" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">4. Diagnóstico &amp; Simulado</a>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 min-w-[140px]">
+                <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                    <div id="top-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <span id="top-progress-pct" class="text-xs font-bold text-slate-600">0%</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 space-y-10">
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 1: REVISÃO TEÓRICA COMPLETA                     -->
+        <!-- ===================================================== -->
+        <section id="teoria" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Bloco Teórico Estruturado</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">Os 6 Pilares da Morfologia para Provas de Seleção</h2>
+                </div>
+                <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full w-fit">Clique nas abas para revisar cada pilar</span>
+            </div>
+
+            <!-- Navegação por Abas dos Pilares -->
+            <div class="flex flex-wrap gap-2 mb-6" role="tablist">
+                <button type="button" onclick="switchTab(1)" id="tab-btn-1" class="tab-active px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">1. Estrutura e Formação</button>
+                <button type="button" onclick="switchTab(2)" id="tab-btn-2" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">2. Grupo Nominal (S-A-A-N)</button>
+                <button type="button" onclick="switchTab(3)" id="tab-btn-3" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">3. Pronomes e Referência</button>
+                <button type="button" onclick="switchTab(4)" id="tab-btn-4" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">4. Verbos: Tempos e Modos</button>
+                <button type="button" onclick="switchTab(5)" id="tab-btn-5" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">5. Classes Invariáveis</button>
+                <button type="button" onclick="switchTab(6)" id="tab-btn-6" class="tab-inactive px-3.5 py-2 rounded-xl border text-xs md:text-sm font-bold transition">6. Palavras Polivalentes</button>
+            </div>
+
+            <!-- ABA 1: ESTRUTURA E FORMAÇÃO DE PALAVRAS -->
+            <div id="tab-panel-1" class="tab-panel fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    A <strong>Morfologia</strong> estuda as palavras sob três ângulos: sua <strong>estrutura interna</strong> (morfemas), seus <strong>processos de formação</strong> e sua <strong>classificação em 10 classes gramaticais</strong> (6 variáveis e 4 invariáveis). Em provas do <strong>IFPE</strong> e <strong>CAp/UPE</strong>, a formação de palavras é cobrada junto com o efeito de sentido no texto.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Estrutura da Palavra (Morfemas)</h3>
+                        <ul class="space-y-1.5 text-sm text-slate-700">
+                            <li><strong>Radical:</strong> núcleo de sentido comum à família de palavras (<em><strong>pedr</strong>a, <strong>pedr</strong>eiro, em<strong>pedr</strong>ar</em>).</li>
+                            <li><strong>Afixos:</strong> <strong>prefixo</strong> (antes do radical: <em><strong>in</strong>feliz</em>) e <strong>sufixo</strong> (depois: <em>feliz<strong>mente</strong></em>).</li>
+                            <li><strong>Desinências:</strong> indicam flexões — nominais (gênero/número: <em>menin<strong>a</strong><strong>s</strong></em>) e verbais (modo/tempo e número/pessoa: <em>cantá<strong>va</strong><strong>mos</strong></em>).</li>
+                            <li><strong>Vogal Temática:</strong> liga o radical às desinências e forma o <strong>tema</strong> (<em>cant<strong>a</strong>r, vend<strong>e</strong>r, part<strong>i</strong>r</em>).</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-indigo-50 border border-indigo-200">
+                        <h3 class="font-bold text-indigo-950 text-base mb-2">Composição &amp; Outros Processos</h3>
+                        <ul class="space-y-1.5 text-sm text-slate-700">
+                            <li><strong>Justaposição:</strong> une dois ou mais radicais <strong>sem perda fonética</strong> (<em>passa + tempo = passatempo; gira + sol = girassol</em>).</li>
+                            <li><strong>Aglutinação:</strong> une radicais <strong>com alteração/perda sonora</strong> (<em>plano + alto = planalto; água + ardente = aguardente; embora = em + boa + hora</em>).</li>
+                            <li><strong>Hibridismo:</strong> radicais de línguas diferentes (<em>automóvel</em>: grego + latim; <em>burocracia</em>: francês + grego).</li>
+                            <li><strong>Abreviação / Sigla / Onomatopeia:</strong> <em>foto (fotografia)</em>, <em>IFPE</em>, <em>tique-taque</em>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-xs md:text-sm">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-3 font-bold">Tipo de Derivação</th>
+                                <th class="p-3 font-bold">Como funciona</th>
+                                <th class="p-3 font-bold">Exemplos clássicos</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-3 font-bold text-indigo-700">Prefixal / Sufixal</td>
+                                <td class="p-3">Acréscimo de apenas um prefixo OU apenas um sufixo.</td>
+                                <td class="p-3"><em><strong>re</strong>fazer, <strong>des</strong>leal</em> | <em>livr<strong>aria</strong>, rapid<strong>amente</strong></em></td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 font-bold text-indigo-700">Prefixal e Sufixal</td>
+                                <td class="p-3">Prefixo + sufixo <strong>não simultâneos</strong> (retirando um deles, a palavra continua existindo).</td>
+                                <td class="p-3"><em><strong>in</strong>feliz<strong>mente</strong></em> (existe <em>infeliz</em> e <em>felizmente</em>); <em><strong>des</strong>leal<strong>dade</strong></em></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-700">Parassintética</td>
+                                <td class="p-3">Prefixo + sufixo <strong>simultâneos</strong> (retirando qualquer um, a forma resultante NÃO existe).</td>
+                                <td class="p-3"><em><strong>a</strong>noit<strong>ecer</strong></em> (não existe *anoite nem *noitecer); <em><strong>en</strong>riqu<strong>ecer</strong>, <strong>em</strong>pobr<strong>ecer</strong></em></td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 font-bold text-indigo-700">Regressiva (Deverbal)</td>
+                                <td class="p-3">Reduz um verbo para criar um substantivo abstrato de ação.</td>
+                                <td class="p-3"><em>atacar &rarr; o <strong>ataque</strong>; chorar &rarr; o <strong>choro</strong>; debater &rarr; o <strong>debate</strong></em></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-700">Imprópria (Conversão)</td>
+                                <td class="p-3">Muda a classe gramatical <strong>sem alterar a forma</strong> da palavra.</td>
+                                <td class="p-3"><em>"O <strong>olhar</strong> dela"</em> (verbo &rarr; substantivo); <em>"O <strong>não</strong> do diretor"</em> (advérbio &rarr; substantivo)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-xl text-sm text-indigo-950">
+                    <strong>Teste Rápido da Parassíntese:</strong> Tampe o prefixo; depois tampe o sufixo. Se <strong>nenhuma</strong> das duas metades existir na língua portuguesa (como em <em>en-tard-ecer</em> ou <em>a-benço-ar</em>), é <strong>parassintética</strong>. Se ao menos uma existir (como <em>desleal</em> em <em>deslealdade</em>), é <strong>prefixal e sufixal</strong>.
+                </div>
+            </div>
+
+            <!-- ABA 2: GRUPO NOMINAL -->
+            <div id="tab-panel-2" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    As quatro classes do <strong>grupo nominal</strong> giram em torno do nome (substantivo). São todas <strong>variáveis</strong> em gênero, número ou grau e definem quem é o ser, sua quantidade e suas características no texto.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-extrabold uppercase text-indigo-600">Núcleo Nominal</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-0.5 mb-2">Substantivo</h3>
+                        <p class="text-sm text-slate-700 mb-2">Nomeia seres, lugares, sentimentos, ações e qualidades.</p>
+                        <ul class="text-xs md:text-sm text-slate-600 space-y-1 list-disc pl-4">
+                            <li><strong>Concreto:</strong> existência independente (real ou imaginária: <em>mesa, vento, fada, Deus</em>).</li>
+                            <li><strong>Abstrato:</strong> depende de outro ser para existir — ações, estados, sentimentos, qualidades (<em>corrida, tristeza, beleza, calor</em>).</li>
+                            <li><strong>Gênero:</strong> <em>comum de dois</em> (o/a estudante), <em>sobrecomum</em> (a criança, a testemunha), <em>epiceno</em> (a onça macho/fêmea).</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-sky-50 border border-sky-200">
+                        <span class="text-xs font-extrabold uppercase text-sky-700">Determinante</span>
+                        <h3 class="text-lg font-bold text-sky-950 mt-0.5 mb-2">Artigo (Definido e Indefinido)</h3>
+                        <p class="text-sm text-slate-700 mb-2">Antecede o substantivo, definindo ou generalizando o ser, além de ter <strong>poder substantivador</strong>.</p>
+                        <ul class="text-xs md:text-sm text-slate-700 space-y-1 list-disc pl-4">
+                            <li><strong>Definidos (o, a, os, as):</strong> retomam algo já conhecido ou especificam (<em>"Vi <strong>a</strong> aluna que venceu"</em>).</li>
+                            <li><strong>Indefinidos (um, uma, uns, umas):</strong> introduzem algo novo, vago ou genérico (<em>"Chegou <strong>uma</strong> carta"</em>).</li>
+                            <li><strong>Substantivação:</strong> <em>"<strong>O</strong> cantar dos pássaros"</em> (artigo transforma verbo em substantivo).</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <span class="text-xs font-extrabold uppercase text-emerald-700">Caracterizador</span>
+                        <h3 class="text-lg font-bold text-emerald-950 mt-0.5 mb-2">Adjetivo &amp; Locução Adjetiva</h3>
+                        <p class="text-sm text-slate-700 mb-2">Qualifica ou restringe o substantivo. A <strong>posição</strong> do adjetivo pode mudar totalmente o sentido:</p>
+                        <div class="text-xs bg-white p-3 rounded-xl border border-emerald-200 space-y-1 text-slate-700">
+                            <p>• <em><strong>Velho</strong> amigo</em> (de longa data) ≠ <em>Amigo <strong>velho</strong></em> (idoso)</p>
+                            <p>• <em><strong>Grande</strong> homem</em> (admirável) ≠ <em>Homem <strong>grande</strong></em> (alto/corpulento)</p>
+                            <p>• <em><strong>Simples</strong> professor</em> (mero/apenas) ≠ <em>Professor <strong>simples</strong></em> (humilde)</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-purple-50 border border-purple-200">
+                        <span class="text-xs font-extrabold uppercase text-purple-700">Quantificador</span>
+                        <h3 class="text-lg font-bold text-purple-950 mt-0.5 mb-2">Numeral</h3>
+                        <p class="text-sm text-slate-700 mb-2">Indica quantidade exata, ordem, multiplicação ou fração.</p>
+                        <ul class="text-xs md:text-sm text-slate-700 space-y-1 list-disc pl-4">
+                            <li><strong>Tipos:</strong> Cardinal (<em>dois</em>), Ordinal (<em>segundo</em>), Multiplicativo (<em>dobro</em>), Fracionário (<em>meio, terço</em>).</li>
+                            <li><strong>Pegadinha "UM":</strong> <em>"Comprei apenas <strong>um</strong> livro"</em> (numeral = quantidade exata) ≠ <em>"Comprei <strong>um</strong> livro qualquer"</em> (artigo indefinido).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 3: PRONOMES -->
+            <div id="tab-panel-3" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    Os <strong>pronomes</strong> substituem ou acompanham os substantivos, indicando as pessoas do discurso. São os principais motores da <strong>coesão referencial</strong> — por isso, IFPE e CAp/UPE cobram tanto classificação quanto o termo retomado.
+                </p>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-xs md:text-sm">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-3 font-bold">Classe Pronominal</th>
+                                <th class="p-3 font-bold">Exemplos</th>
+                                <th class="p-3 font-bold">Ponto de Atenção na Prova</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-3 font-bold text-indigo-700">Pessoais (Retos / Oblíquos / Tratamento)</td>
+                                <td class="p-3"><em>eu, tu, ele</em> | <em>me, te, se, o, a, lhe, nos</em> | <em>Você, Vossa Excelência</em></td>
+                                <td class="p-3"><strong>Retos</strong> funcionam como sujeito; <strong>oblíquos</strong> como complemento (<em>"Deu o livro para <strong>mim</strong>"</em>, nunca *"para eu"*). Pronomes de tratamento levam verbo na <strong>3ª pessoa</strong>.</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 font-bold text-indigo-700">Demonstrativos</td>
+                                <td class="p-3"><em>este/esta/isto</em> | <em>esse/essa/isso</em> | <em>aquele/aquela/aquilo</em></td>
+                                <td class="p-3">No texto: <strong>este</strong> antecipa (catáfora) ou retoma o termo <em>mais próximo</em>; <strong>esse</strong> retoma o já dito (anáfora); <strong>aquele</strong> retoma o termo <em>mais distante</em>.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-700">Relativos</td>
+                                <td class="p-3"><em>que, o qual, quem, cujo, onde, quanto</em></td>
+                                <td class="p-3">Retomam um antecedente. <strong>Onde</strong> = só lugar físico. <strong>Cujo</strong> = posse, concorda com o termo seguinte e <strong>nunca</strong> aceita artigo depois (<em>cujo livro</em>, nunca *cujo o livro*).</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 font-bold text-indigo-700">Possessivos</td>
+                                <td class="p-3"><em>meu, teu, seu, nosso, vosso</em></td>
+                                <td class="p-3"><em>Seu/sua</em> podem gerar <strong>ambiguidade</strong> (<em>"Ana falou com Bia sobre <strong>sua</strong> nota"</em> &rarr; de Ana ou de Bia?).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-indigo-700">Indefinidos &amp; Interrogativos</td>
+                                <td class="p-3"><em>algum, nenhum, todo, muito, bastante, ninguém, quem?, qual?</em></td>
+                                <td class="p-3">Posição muda o sentido: <em>"<strong>Algum</strong> dinheiro"</em> (positivo/certo) ≠ <em>"Dinheiro <strong>algum</strong>"</em> (negativo = nenhum).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-slate-900 text-slate-100 p-4 rounded-xl text-sm">
+                    <strong class="text-emerald-400">Truque do O / A / OS / AS como Pronome Demonstrativo:</strong> Quando <em>o, a, os, as</em> equivalem a <strong>aquele(s) / aquela(s) / aquilo</strong> (geralmente antes de <em>que</em> ou <em>de</em>), são <strong>pronomes demonstrativos</strong>, e não artigos! Ex.: <em>"Não entendi <strong>o</strong> [= aquilo] que você disse."</em>
+                </div>
+            </div>
+
+            <!-- ABA 4: VERBOS -->
+            <div id="tab-panel-4" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    O <strong>verbo</strong> é a palavra mais rica em flexões da língua portuguesa (pessoa, número, tempo, modo e voz). Mais do que decorar conjugações, as provas exigem o <strong>valor semântico</strong> de cada tempo e modo verbal dentro do texto.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="p-5 rounded-2xl bg-indigo-50 border border-indigo-200">
+                        <span class="text-xs font-extrabold uppercase text-indigo-600">Modo da Certeza</span>
+                        <h3 class="text-lg font-bold text-indigo-950 mt-1 mb-2">Indicativo</h3>
+                        <ul class="text-xs text-slate-700 space-y-1.5">
+                            <li><strong>Presente:</strong> fato atual, habitual ou verdade universal (<em>"A água ferve a 100°C"</em>).</li>
+                            <li><strong>Pret. Perfeito:</strong> ação concluída no passado (<em>estudei</em>).</li>
+                            <li><strong>Pret. Imperfeito:</strong> ação habitual, contínua ou descritiva no passado (<em>estudava</em>).</li>
+                            <li><strong>Pret. Mais-que-perfeito:</strong> passado anterior a outro passado (<em>estudara / tinha estudado</em>).</li>
+                            <li><strong>Futuro do Pretérito:</strong> hipótese, condição, dúvida ou polidez (<em>"Eu <strong>gostaria</strong> de ajuda"</em>).</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <span class="text-xs font-extrabold uppercase text-emerald-700">Modo da Hipótese</span>
+                        <h3 class="text-lg font-bold text-emerald-950 mt-1 mb-2">Subjuntivo</h3>
+                        <ul class="text-xs text-slate-700 space-y-2">
+                            <li><strong>Presente (que...):</strong> desejo ou possibilidade atual (<em>"Espero que ele <strong>venha</strong>"</em>).</li>
+                            <li><strong>Pret. Imperfeito (se...):</strong> condição hipotética (<em>"Se ele <strong>estudasse</strong>, passaria"</em>).</li>
+                            <li><strong>Futuro (quando/se...):</strong> condição futura provável (<em>"Quando você <strong>puder</strong>, avise"</em>).</li>
+                        </ul>
+                        <div class="mt-3 text-xs bg-white p-2.5 rounded-lg border border-emerald-200 font-semibold text-emerald-900">
+                            Atenção aos irregulares no Futuro do Subjuntivo: <em>se eu <strong>vir</strong></em> (ver), <em>se eu <strong>vier</strong></em> (vir), <em>se eu <strong>puser</strong></em> (pôr), <em>se eu <strong>mantiver</strong></em> (manter).
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+                        <span class="text-xs font-extrabold uppercase text-amber-700">Ordem &amp; Formas Nominais</span>
+                        <h3 class="text-lg font-bold text-amber-950 mt-1 mb-2">Imperativo &amp; Vozes</h3>
+                        <ul class="text-xs text-slate-700 space-y-1.5">
+                            <li><strong>Imperativo:</strong> ordem, pedido, convite ou instrução (<em>"Leia o edital com atenção!"</em>).</li>
+                            <li><strong>Formas Nominais:</strong> Infinitivo (<em>ler</em>), Gerúndio (<em>lendo</em>), Particípio (<em>lido</em>).</li>
+                            <li><strong>Voz Ativa:</strong> sujeito pratica a ação (<em>"A banca elaborou a prova"</em>).</li>
+                            <li><strong>Voz Passiva:</strong> sujeito sofre a ação — <em>analítica</em> (<em>"A prova foi elaborada"</em>) ou <em>sintética</em> (<em>"Elaborou-se a prova"</em>).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-xl text-sm text-indigo-950">
+                    <strong>Correlação Verbal (Campeã de Provas):</strong> Tempos verbais caminham em pares lógicos:<br>
+                    • <em>Se + <strong>Futuro do Subjuntivo</strong> &rarr; <strong>Futuro do Presente</strong></em> (<em>"Se você <strong>fizer</strong> a revisão, <strong>acertará</strong> mais"</em>).<br>
+                    • <em>Se + <strong>Pretérito Imperfeito do Subjuntivo</strong> &rarr; <strong>Futuro do Pretérito</strong></em> (<em>"Se você <strong>fizesse</strong> a revisão, <strong>acertaria</strong> mais"</em>).
+                </div>
+            </div>
+
+            <!-- ABA 5: CLASSES INVARIÁVEIS -->
+            <div id="tab-panel-5" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    As quatro classes <strong>invariáveis</strong> não se flexionam em gênero nem em número (salvo exceções afetivas de grau no advérbio, como <em>cedinho</em>). Elas expressam circunstâncias, emoções e conectam palavras e orações.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-indigo-700 text-lg mb-2">1. Advérbio &amp; Locução Adverbial</h3>
+                        <p class="text-sm text-slate-700 mb-2">Modifica um <strong>verbo</strong>, um <strong>adjetivo</strong> ou <strong>outro advérbio</strong>, indicando circunstância (tempo, modo, lugar, intensidade, negação, afirmação, dúvida).</p>
+                        <div class="text-xs bg-white p-3 rounded-xl border border-slate-200 text-slate-700 space-y-1">
+                            <p>• <em>"Elas falaram <strong>alto</strong>"</em> (advérbio de modo = invariável).</p>
+                            <p>• <em>"Elas estavam <strong>meio</strong> cansadas"</em> (advérbio de intensidade = "um pouco", invariável).</p>
+                            <p>• <em>"Estudaram <strong>com calma</strong>"</em> (locução adverbial de modo).</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-indigo-700 text-lg mb-2">2. Preposição</h3>
+                        <p class="text-sm text-slate-700 mb-2">Liga duas palavras subordinando a segunda à primeira e cria <strong>relações de sentido</strong>:</p>
+                        <ul class="text-xs text-slate-700 space-y-1 list-disc pl-4">
+                            <li><strong>Essenciais:</strong> <em>a, ante, até, após, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás</em>.</li>
+                            <li><strong>Sentidos frequentes:</strong> Causa (<em>morrer <strong>de</strong> frio</em>), Meio (<em>viajar <strong>de</strong> trem</em>), Finalidade (<em>estudar <strong>para</strong> vencer</em>), Posse (<em>casa <strong>de</strong> Maria</em>), Companhia (<em>sair <strong>com</strong> amigos</em>), Assunto (<em>falar <strong>sobre</strong> arte</em>).</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-emerald-700 text-lg mb-2">3. Conjunção</h3>
+                        <p class="text-sm text-slate-700">Liga orações (ou termos de mesma função), estabelecendo sentido de adição (<em>e, nem</em>), oposição (<em>mas, porém</em>), concessão (<em>embora, ainda que</em>), causa (<em>porque, visto que</em>), condição (<em>se, caso</em>), conclusão (<em>portanto, logo</em>) ou finalidade (<em>para que</em>).</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-amber-700 text-lg mb-2">4. Interjeição</h3>
+                        <p class="text-sm text-slate-700">Expressa emoções, reações súbitas ou apelos, quase sempre acompanhada de ponto de exclamação: <em>Oba!</em> (alegria), <em>Ufa!</em> (alívio), <em>Psiu!</em> (silêncio/chamamento), <em>Nossa!</em> (espanto), <em>Tomara!</em> (desejo).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 6: PALAVRAS POLIVALENTES -->
+            <div id="tab-panel-6" class="tab-panel hidden fade-in space-y-5">
+                <p class="text-slate-700 leading-relaxed">
+                    Em provas seletivas, o examinador raramente pergunta a classe de uma palavra óbvia como <em>"cadeira"</em>. O alvo favorito são as <strong>palavras polivalentes</strong> — termos curtos que mudam de classe gramatical conforme o papel que exercem na frase.
+                </p>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-xs md:text-sm">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-3 font-bold">Palavra</th>
+                                <th class="p-3 font-bold">Classes Possíveis</th>
+                                <th class="p-3 font-bold">Exemplo e Teste Prático</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-3 font-black text-indigo-700 text-base">QUE</td>
+                                <td class="p-3">
+                                    1. Pronome relativo<br>
+                                    2. Conjunção integrante<br>
+                                    3. Advérbio de intensidade<br>
+                                    4. Conjunção explic./causal/consec.
+                                </td>
+                                <td class="p-3 space-y-1">
+                                    <div>1. <em>"O livro <strong>que</strong> li"</em> &rarr; troca por <strong>o qual</strong>.</div>
+                                    <div>2. <em>"Sei <strong>que</strong> você vai passar"</em> &rarr; oração troca por <strong>isso</strong> (<em>Sei isso</em>).</div>
+                                    <div>3. <em>"<strong>Que</strong> linda essa praça!"</em> &rarr; troca por <strong>quão / muito</strong>.</div>
+                                    <div>4. <em>"Corra, <strong>que</strong> vai chover"</em> &rarr; troca por <strong>porque / pois</strong>.</div>
+                                </td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 font-black text-emerald-700 text-base">SE</td>
+                                <td class="p-3">
+                                    1. Conjunção condicional<br>
+                                    2. Conjunção integrante<br>
+                                    3. Pronome apassivador<br>
+                                    4. Índice de indeterm. do sujeito<br>
+                                    5. Pronome reflexivo
+                                </td>
+                                <td class="p-3 space-y-1">
+                                    <div>1. <em>"<strong>Se</strong> estudar, vence"</em> &rarr; troca por <strong>caso</strong>.</div>
+                                    <div>2. <em>"Não sei <strong>se</strong> ele virá"</em> &rarr; oração troca por <strong>isso</strong>.</div>
+                                    <div>3. <em>"Alugam-<strong>se</strong> casas"</em> &rarr; <em>Casas são alugadas</em> (VTD).</div>
+                                    <div>4. <em>"Precisa-<strong>se</strong> de técnicos"</em> &rarr; verbo na 3ª sing. + prep. (VTI).</div>
+                                    <div>5. <em>"Ele olhou-<strong>se</strong> no espelho"</em> &rarr; a si mesmo.</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-black text-amber-700 text-base">A</td>
+                                <td class="p-3">
+                                    1. Artigo definido<br>
+                                    2. Preposição<br>
+                                    3. Pronome pessoal oblíquo<br>
+                                    4. Pronome demonstrativo
+                                </td>
+                                <td class="p-3 space-y-1">
+                                    <div>1. <em>"<strong>A</strong> aula começou"</em> &rarr; acompanha substantivo feminino.</div>
+                                    <div>2. <em>"Fui <strong>a</strong> Olinda"</em> &rarr; liga verbo ao destino (invariável).</div>
+                                    <div>3. <em>"Encontrei-<strong>a</strong> no pátio"</em> &rarr; substitui <em>ela</em> após verbo.</div>
+                                    <div>4. <em>"Esta caneta é <strong>a</strong> que sumiu"</em> &rarr; equivale a <strong>aquela</strong>.</div>
+                                </td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 font-black text-purple-700 text-base">BASTANTE / MEIO</td>
+                                <td class="p-3">
+                                    1. Advérbio (invariável)<br>
+                                    2. Pronome indef. / Numeral (variável)
+                                </td>
+                                <td class="p-3 space-y-1">
+                                    <div>1. <em>"Eles estão <strong>bastante</strong> felizes"</em> / <em>"Ela está <strong>meio</strong> nervosa"</em> (ligados a adjetivo/verbo).</div>
+                                    <div>2. <em>"Havia <strong>bastantes</strong> alunos"</em> (= muitos) / <em>"Bebeu <strong>meia</strong> xícara"</em> (= metade).</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 2: PEGADINHAS DAS BANCAS + MÉTODO EM 4 PASSOS   -->
+        <!-- ===================================================== -->
+        <section id="pegadinhas" class="grid md:grid-cols-12 gap-6">
+            <!-- 5 Pegadinhas -->
+            <div class="md:col-span-7 bg-amber-50 rounded-3xl border border-amber-200 p-6 shadow-sm">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Radar Anti-Erro</span>
+                <h2 class="text-xl font-extrabold text-amber-950 mt-1 mb-4">As 5 Pegadinhas Favoritas de Morfologia no IFPE e CAp/UPE</h2>
+                <ul class="space-y-3 text-sm text-amber-950">
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>1. Classificar a palavra isolada do contexto:</strong> Uma mesma palavra pode ser verbo, substantivo, adjetivo ou advérbio dependendo da frase (ex.: <em>"o <strong>jantar</strong>"</em> é substantivo; <em>"vamos <strong>jantar</strong>"</em> é verbo).
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>2. Confundir Parassíntese com Prefixal + Sufixal:</strong> Ver prefixo e sufixo juntos não significa parassíntese! Em <em>infelizmente</em> existe <em>infeliz</em> (prefixal e sufixal); em <em>enriquecer</em> não existe *enrico nem *riquecer (parassintética).
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>3. Trocar Adjetivo por Advérbio:</strong> Se modifica substantivo, varia (adjetivo/pronome: <em>bastantes livros, meia maçã</em>). Se modifica verbo, adjetivo ou advérbio, fica invariável (advérbio: <em>meio cansada, falar alto</em>).
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>4. Confundir QUE relativo com QUE integrante:</strong> Se puder trocar a oração inteira por <em>"isso"</em>, é conjunção integrante. Se o <em>que</em> retomar um nome anterior e puder ser trocado por <em>"o qual / a qual"</em>, é pronome relativo.
+                    </li>
+                    <li class="bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <strong>5. Ignorar o valor semântico dos tempos verbais:</strong> A banca não pede só o nome do tempo — ela cobra o <strong>efeito de sentido</strong> (ex.: pretérito imperfeito indicando hábito no passado; futuro do pretérito indicando hipótese ou polidez).
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Método 4 Passos -->
+            <div class="md:col-span-5 bg-slate-900 text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Estratégia de Prova</span>
+                    <h2 class="text-xl font-extrabold mt-1 mb-5">Método dos 4 Passos em Morfologia</h2>
+
+                    <ol class="space-y-4 text-sm">
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">1</span>
+                            <div>
+                                <p class="font-bold text-white">Leia a frase inteira onde a palavra está</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Observe quem vem imediatamente antes (artigo? verbo? preposição?) e a quem a palavra se refere.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">2</span>
+                            <div>
+                                <p class="font-bold text-white">Aplique o teste da substituição e da flexão</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Passe a frase para o plural para ver se a palavra varia; teste trocas rápidas (<em>que &rarr; o qual / isso</em>; <em>bastante &rarr; muito(s)</em>).</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">3</span>
+                            <div>
+                                <p class="font-bold text-white">Elimine riscando as incompatíveis</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Use o botão <strong>"Riscar"</strong> ao lado das alternativas para descartar classificações impossíveis no contexto.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-xs">4</span>
+                            <div>
+                                <p class="font-bold text-white">Confirme o sentido no texto</p>
+                                <p class="text-slate-400 text-xs mt-0.5">Verifique se a classificação escolhida explica exatamente o efeito expressivo ou lógico produzido pelo autor.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400">
+                    Pronto para colocar em prática? As 10 questões abaixo cobrem todos os 6 pilares com gabarito comentado item por item.
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 3: 10 EXERCÍCIOS DE FIXAÇÃO (PADRÃO A-E)        -->
+        <!-- ===================================================== -->
+        <section id="exercicios" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Treino Orientado • Padrão Oficial (A–E)</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">10 Exercícios de Fixação</h2>
+                    <p class="text-sm text-slate-600 mt-1">Você pode conferir questão por questão ou responder todas e acompanhar seu diagnóstico por pilar em tempo real.</p>
+                </div>
+                <button type="button" onclick="resetQuiz()" class="text-xs font-bold text-slate-600 hover:text-indigo-700 bg-white border border-slate-300 hover:border-indigo-400 px-3.5 py-2 rounded-xl transition w-fit">
+                    Limpar e Refazer
+                </button>
+            </div>
+
+            <!-- Container dinâmico das questões + textos base -->
+            <div id="quiz-container" class="space-y-8"></div>
+
+            <!-- Botão de Correção Final -->
+            <div class="pt-2">
+                <button type="button" id="finish-btn" onclick="gradeAll()" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg transition text-base md:text-lg">
+                    Corrigir Tudo e Atualizar Diagnóstico
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 4: DIAGNÓSTICO POR PILAR + PRÓXIMO PASSO        -->
+        <!-- (SEMPRE VISÍVEL LOGO AO CARREGAR A PÁGINA)            -->
+        <!-- ===================================================== -->
+        <section id="diagnostico" class="space-y-6 pt-2">
+            <!-- Painel de Desempenho -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Painel de Desempenho • Tópico 1.4</span>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">Diagnóstico por Pilar de Morfologia</h2>
+                        <p id="diag-subtitle" class="text-sm text-slate-600 mt-1">Responda e confira as questões acima para mapear seus pontos fortes e os pilares que precisam de reforço.</p>
+                    </div>
+
+                    <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-4 w-full md:w-auto justify-between md:justify-end">
+                        <div class="text-center px-2">
+                            <p class="text-[11px] font-bold uppercase text-slate-500">Acertos</p>
+                            <p id="diag-score" class="text-2xl font-black text-indigo-600">0/10</p>
+                        </div>
+                        <div class="h-10 w-px bg-slate-200"></div>
+                        <div class="text-center px-2">
+                            <p class="text-[11px] font-bold uppercase text-slate-500">Aproveitamento</p>
+                            <p id="diag-pct" class="text-2xl font-black text-emerald-600">0%</p>
+                        </div>
+                        <div class="h-10 w-px bg-slate-200"></div>
+                        <div class="text-center px-2">
+                            <p class="text-[11px] font-bold uppercase text-slate-500">Status</p>
+                            <span id="diag-badge" class="inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">Aguardando respostas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid dos 6 Pilares (Sempre Renderizado) -->
+                <div id="pillar-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
+            </div>
+
+            <!-- Card de Próximo Passo + Link Direto para o Simulado (Parte 2) -->
+            <div class="bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden">
+                <div class="absolute -right-12 -bottom-12 w-52 h-52 bg-indigo-500 rounded-full opacity-25 blur-3xl"></div>
+                <div class="absolute left-1/4 -top-12 w-44 h-44 bg-emerald-500 rounded-full opacity-20 blur-3xl"></div>
+
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Próximo Passo • Parte 2 de 2</span>
+                            <span class="text-xs font-semibold text-slate-400">Tópico 1.4 • Morfologia</span>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-extrabold tracking-tight">Pronto para o Simulado de Questões de Prova?</h3>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                            Após consolidar a teoria e os 10 exercícios de fixação, avance para o simulado completo do Tópico 1.4 em ritmo de prova oficial (CAp/UPE &amp; IFPE) com cronômetro, gabarito comentado e relatório final.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[260px]">
+                        <a href="simulado-1-4-questoes-prova.html" class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-4 rounded-2xl shadow-lg transition text-sm md:text-base text-center">
+                            Avançar para o Simulado (Parte 2)
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </a>
+
+                        <div class="grid grid-cols-3 gap-2">
+                            <a href="../index.html" class="text-center text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2.5 rounded-xl transition">
+                                Painel Inicial
+                            </a>
+                            <a href="#teoria" class="text-center text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2.5 rounded-xl transition">
+                                Revisar Teoria
+                            </a>
+                            <button type="button" onclick="resetQuiz()" class="text-center text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-3 py-2.5 rounded-xl transition">
+                                Refazer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé Discreto -->
+    <footer class="max-w-5xl mx-auto px-4 mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p class="font-semibold text-slate-600">Língua Portuguesa • Tópico 1.4 — Morfologia (Parte 1: Teoria + Fixação)</p>
+        <div class="flex flex-wrap items-center gap-4 font-semibold">
+            <a href="../index.html" class="hover:text-indigo-600 transition">Painel Inicial</a>
+            <a href="#teoria" class="hover:text-indigo-600 transition">Pilares Teóricos</a>
+            <a href="#exercicios" class="hover:text-indigo-600 transition">Fixação</a>
+            <a href="simulado-1-4-questoes-prova.html" class="text-indigo-600 hover:text-indigo-800 transition">Simulado 1.4 &rarr;</a>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // CONTROLE DAS ABAS TEÓRICAS
+        // ============================================================
+        function switchTab(tabNumber) {
+            for (let i = 1; i <= 6; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const panel = document.getElementById(`tab-panel-${i}`);
+                if (i === tabNumber) {
+                    btn.classList.remove('tab-inactive');
+                    btn.classList.add('tab-active');
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('tab-inactive');
+                    panel.classList.add('hidden');
+                }
+            }
+        }
+
+        function jumpToPillar(pillarId) {
+            switchTab(pillarId);
+            const teoriaEl = document.getElementById('teoria');
+            if (teoriaEl) {
+                teoriaEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // ============================================================
+        // METADADOS DOS 6 PILARES
+        // ============================================================
+        const PILLARS = [
+            { id: 1, name: "1. Estrutura e Formação", short: "Derivação, composição e morfemas" },
+            { id: 2, name: "2. Grupo Nominal", short: "Substantivo, artigo, adjetivo e numeral" },
+            { id: 3, name: "3. Pronomes e Referência", short: "Pessoais, demonstrativos e relativos" },
+            { id: 4, name: "4. Verbos: Tempos e Modos", short: "Valores semânticos e correlação verbal" },
+            { id: 5, name: "5. Classes Invariáveis", short: "Advérbio, preposição e conjunção" },
+            { id: 6, name: "6. Palavras Polivalentes", short: "QUE, SE, A, bastante e meio no contexto" }
+        ];
+
+        // ============================================================
+        // TEXTOS-BASE + 10 QUESTÕES PADRÃO BANCA (A-E)
+        // ============================================================
+        const TEXT_BLOCKS = [
+            {
+                id: "T1",
+                tag: "TEXTO I • Para as questões 1 a 4",
+                title: "A leitura lenta na era da pressa",
+                source: "Texto inédito elaborado para treino (padrão IFPE / CAp-UPE).",
+                paragraphs: [
+                    "Em um cotidiano marcado por notificações instantâneas, reservar vinte minutos de silêncio para um livro pode parecer um gesto antigo. Contudo, pesquisas em educação demonstram que a leitura profunda ajuda a <strong>enriquecer</strong> o vocabulário e a fortalecer a atenção sustentada.",
+                    "Na biblioteca comunitária do bairro, <strong>uma</strong> jovem abriu um romance de aventura e desligou o celular. Minutos depois, <strong>a</strong> jovem já anotava expressões desconhecidas no caderno, provando que o <strong>ler</strong> atento transforma a rotina.",
+                    "Para muitos estudantes, um bom livro funciona como um <strong>velho</strong> amigo: não cobra pressa, acolhe dúvidas e oferece novas perspectivas a cada releitura."
+                ]
+            },
+            {
+                id: "T2",
+                tag: "TEXTO II • Para as questões 5 a 8",
+                title: "Cidades que respiram: arborização e mobilidade",
+                source: "Texto inédito de divulgação científica (padrão IFPE / CAp-UPE).",
+                paragraphs: [
+                    "Para enfrentar ondas de calor cada vez mais intensas, diversas prefeituras nordestinas investem hoje em duas frentes complementares: ciclovias sombreadas e parques lineares. <strong>Estes</strong> reduzem as ilhas de calor e absorvem a água das chuvas; <strong>aquelas</strong> incentivam deslocamentos limpos e desafogam o trânsito.",
+                    "O bairro piloto do projeto, <strong>cujas</strong> ruas ganharam centenas de árvores nativas, registrou queda de quase 3 °C na sensação térmica em menos de dois anos.",
+                    "Antigamente, os moradores <strong>caminhavam</strong> sob o sol forte sem nenhuma proteção. Hoje, o modelo inspira outras regiões: caso o poder público <strong>amplie</strong> o investimento em infraestrutura verde, a população <strong>enfrentará</strong> os próximos verões com muito mais qualidade de vida."
+                ]
+            },
+            {
+                id: "T3",
+                tag: "TEXTO III • Para as questões 9 e 10",
+                title: "Sábado na praça dos livros",
+                source: "Crônica inédita para fixação morfológica (padrão IFPE / CAp-UPE).",
+                paragraphs: [
+                    "Apesar da chuva fina que ameaçava cair pela manhã, a feira independente de livros <strong>que</strong> (I) movimentou a praça reuniu leitores de todas as idades. No começo do dia, a organizadora estava <strong>meio</strong> preocupada com o movimento, mas logo respondeu <strong>bastante</strong> entusiasmada às perguntas de um grupo de estudantes.",
+                    "No encerramento, os livreiros afirmaram <strong>que</strong> (II) o evento superou as expectativas do ano anterior. Ao ver crianças trocando quadrinhos nos bancos da praça, um senhor sorriu e comentou em voz alta: — <strong>Que</strong> (III) bonito ver tanta gente apaixonada por leitura!"
+                ]
+            }
+        ];
+
+        const QUESTIONS = [
+            {
+                id: 1,
+                textId: "T1",
+                pillar: 1,
+                pillarLabel: "Pilar 1 • Estrutura e Formação",
+                stem: "No 1º parágrafo do Texto I, a palavra destacada <strong>\"enriquecer\"</strong> é formada pelo acréscimo simultâneo de prefixo (<em>en-</em>) e sufixo (<em>-ecer</em>) ao radical, processo chamado de derivação parassintética. Assinale a alternativa em que a palavra apresenta esse <strong>mesmo</strong> processo de formação:",
+                options: [
+                    { letter: "A", text: "Infelizmente" },
+                    { letter: "B", text: "Deslealdade" },
+                    { letter: "C", text: "Anoitecer" },
+                    { letter: "D", text: "Passatempo" },
+                    { letter: "E", text: "Planalto" }
+                ],
+                answer: "C",
+                explanations: {
+                    A: "Incorreta. 'Infelizmente' ocorre por derivação prefixal e sufixal (não simultânea), pois existem tanto 'infeliz' quanto 'felizmente'.",
+                    B: "Incorreta. 'Deslealdade' também é derivação prefixal e sufixal, já que existem as formas 'desleal' e 'lealdade'.",
+                    C: "Correta! 'Anoitecer' (a- + noit(e) + -ecer) é formada por derivação parassintética: não existem na língua nem '*anoite' nem '*noitecer'.",
+                    D: "Incorreta. 'Passatempo' (passa + tempo) é formada por composição por justaposição.",
+                    E: "Incorreta. 'Planalto' (plano + alto) é formada por composição por aglutinação, pois há perda fonética na junção dos radicais."
+                }
+            },
+            {
+                id: 2,
+                textId: "T1",
+                pillar: 1,
+                pillarLabel: "Pilar 1 • Estrutura e Formação",
+                stem: "No trecho <em>\"provando que o <strong>ler</strong> atento transforma a rotina\"</em> (2º parágrafo do Texto I), o termo destacado, originalmente um verbo no infinitivo, passa a funcionar como substantivo por vir precedido de artigo e acompanhado de adjetivo. Esse fenômeno morfológico denomina-se:",
+                options: [
+                    { letter: "A", text: "Derivação regressiva (deverbal)." },
+                    { letter: "B", text: "Derivação imprópria (conversão)." },
+                    { letter: "C", text: "Composição por justaposição." },
+                    { letter: "D", text: "Derivação sufixal." },
+                    { letter: "E", text: "Abreviação vocabular." }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. A derivação regressiva reduz um verbo para criar um substantivo de ação (ex.: atacar → o ataque), alterando a forma da palavra.",
+                    B: "Correta! Na derivação imprópria (ou conversão), a palavra muda de classe gramatical (verbo → substantivo) sem sofrer nenhuma alteração em sua forma.",
+                    C: "Incorreta. Não há união de dois radicais distintos.",
+                    D: "Incorreta. Não foi acrescentado nenhum sufixo ao verbo 'ler'.",
+                    E: "Incorreta. Não houve redução/encurtamento de uma palavra maior (como foto de fotografia)."
+                }
+            },
+            {
+                id: 3,
+                textId: "T1",
+                pillar: 2,
+                pillarLabel: "Pilar 2 • Grupo Nominal",
+                stem: "Observe o emprego dos artigos destacados no 2º parágrafo do Texto I: <em>\"Na biblioteca comunitária do bairro, <strong>uma</strong> jovem abriu um romance... Minutos depois, <strong>a</strong> jovem já anotava expressões...\"</em>. A alternância de <strong>uma</strong> para <strong>a</strong> produz, no texto, o seguinte efeito de sentido:",
+                options: [
+                    { letter: "A", text: "Indica que se trata de duas pessoas diferentes que entraram na biblioteca." },
+                    { letter: "B", text: "Transforma o numeral 'uma' em pronome pessoal oblíquo na segunda frase." },
+                    { letter: "C", text: "Apresenta primeiro uma personagem ainda desconhecida do leitor e, em seguida, retoma-a de modo específico e definido." },
+                    { letter: "D", text: "Expressa uma opinião crítica do autor sobre o comportamento da estudante." },
+                    { letter: "E", text: "Indica quantidade exata de pessoas presentes na biblioteca no primeiro momento." }
+                ],
+                answer: "C",
+                explanations: {
+                    A: "Incorreta. Trata-se da mesma jovem; o artigo definido 'a' retoma justamente a jovem citada na frase anterior.",
+                    B: "Incorreta. 'Uma' não tem valor de numeral aqui, e 'a' acompanha o substantivo 'jovem' (é artigo definido, não pronome oblíquo).",
+                    C: "Correta! Esse é um uso clássico cobrado pelas bancas: o artigo indefinido ('uma') introduz um referente novo; o definido ('a') retoma-o como algo já conhecido.",
+                    D: "Incorreta. Os artigos não carregam julgamento crítico nem modalização negativa nesse trecho.",
+                    E: "Incorreta. Não há contraste numérico ('uma' em oposição a 'duas ou três'); trata-se de indeterminação inicial seguida de determinação."
+                }
+            },
+            {
+                id: 4,
+                textId: "T1",
+                pillar: 2,
+                pillarLabel: "Pilar 2 • Grupo Nominal",
+                stem: "No 3º parágrafo do Texto I, lê-se: <em>\"um bom livro funciona como um <strong>velho</strong> amigo\"</em>. Caso o adjetivo destacado fosse deslocado para depois do substantivo (<em>\"um amigo <strong>velho</strong>\"</em>), ocorreria:",
+                options: [
+                    { letter: "A", text: "Manutenção exata do sentido original, pois a posição do adjetivo nunca altera o significado." },
+                    { letter: "B", text: "Alteração de sentido: de 'amigo de longa data / antigo' passaria a indicar 'amigo de idade avançada'." },
+                    { letter: "C", text: "Mudança de classe gramatical, pois 'velho' passaria a ser um advérbio de tempo." },
+                    { letter: "D", text: "Erro de concordância nominal, exigindo a passagem do substantivo para o plural." },
+                    { letter: "E", text: "Alteração de sentido: passaria a significar 'amigo recém-conhecido e passageiro'." }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. Em português, diversos adjetivos (velho, grande, pobre, simples, novo) mudam de sentido quando vêm antes ou depois do substantivo.",
+                    B: "Correta! Anteposto ('velho amigo'), o adjetivo ganha valor figurado/afetivo de amizade antiga; posposto ('amigo velho'), assume sentido literal de idade avançada.",
+                    C: "Incorreta. 'Velho' continua caracterizando o substantivo 'amigo', mantendo-se na classe dos adjetivos.",
+                    D: "Incorreta. A concordância no masculino singular ('um amigo velho') está perfeitamente adequada.",
+                    E: "Incorreta. O sentido de 'velho' após 'amigo' relaciona-se à faixa etária (idoso), não a ser recém-conhecido."
+                }
+            },
+            {
+                id: 5,
+                textId: "T2",
+                pillar: 3,
+                pillarLabel: "Pilar 3 • Pronomes e Referência",
+                stem: "No 1º parágrafo do Texto II — <em>\"...duas frentes complementares: ciclovias sombreadas e parques lineares. <strong>Estes</strong> reduzem as ilhas de calor...; <strong>aquelas</strong> incentivam deslocamentos limpos...\"</em> —, os pronomes demonstrativos destacados retomam, respectivamente:",
+                options: [
+                    { letter: "A", text: "Ciclovias sombreadas e parques lineares." },
+                    { letter: "B", text: "Prefeituras nordestinas e ondas de calor." },
+                    { letter: "C", text: "Parques lineares e ciclovias sombreadas." },
+                    { letter: "D", text: "Ilhas de calor e deslocamentos limpos." },
+                    { letter: "E", text: "Duas frentes complementares e prefeituras nordestinas." }
+                ],
+                answer: "C",
+                explanations: {
+                    A: "Incorreta. A ordem está invertida: 'estes' (masculino plural) retoma o elemento mais próximo, não o primeiro citado.",
+                    B: "Incorreta. 'Prefeituras' e 'ondas' são termos femininos e não formam o par de soluções detalhado após os dois-pontos.",
+                    C: "Correta! Na coesão textual, 'estes' retoma o termo mais próximo ('parques lineares', masc. pl.) e 'aquelas' retoma o termo mais distante ('ciclovias sombreadas', fem. pl.).",
+                    D: "Incorreta. 'Ilhas de calor' e 'deslocamentos limpos' aparecem depois dos pronomes, como complementos das ações.",
+                    E: "Incorreta. Nem o gênero nem o sentido combinam com a retomada em pares feita pelo autor."
+                }
+            },
+            {
+                id: 6,
+                textId: "T2",
+                pillar: 3,
+                pillarLabel: "Pilar 3 • Pronomes e Referência",
+                stem: "Analise o trecho do 2º parágrafo do Texto II: <em>\"O bairro piloto do projeto, <strong>cujas</strong> ruas ganharam centenas de árvores nativas, registrou queda de quase 3 °C...\"</em>. Sobre o emprego do pronome <strong>\"cujas\"</strong>, está <strong>correto</strong> afirmar que:",
+                options: [
+                    { letter: "A", text: "É pronome indefinido e concorda com o termo 'projeto'." },
+                    { letter: "B", text: "É pronome relativo com ideia de posse, concordando em gênero e número com o termo posterior ('ruas')." },
+                    { letter: "C", text: "Pode ser substituído sem alteração estrutural por 'cujas as', para reforçar a definição de 'ruas'." },
+                    { letter: "D", text: "Pode ser substituído diretamente por 'onde', mantendo a norma-padrão e o sentido de posse." },
+                    { letter: "E", text: "É conjunção subordinativa causal, explicando o motivo da queda na temperatura." }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. 'Cujas' é pronome relativo (e não indefinido) e concorda com 'ruas' (termo possuído), não com 'projeto'.",
+                    B: "Correta! 'Cujas' estabelece relação de posse ('as ruas do bairro'), concorda com o termo que vem depois ('ruas' - fem. pl.) e liga as orações.",
+                    C: "Incorreta. O pronome 'cujo(a)(s)' já traz artigo incorporado em seu valor e NUNCA admite artigo depois (*cujas as* é erro grave).",
+                    D: "Incorreta. 'Onde' indica lugar físico ('no qual'), não posse; trocar por 'onde' deixaria a frase agramatical ('onde ruas ganharam...').",
+                    E: "Incorreta. Não é conjunção causal; sua função morfológica é de pronome relativo."
+                }
+            },
+            {
+                id: 7,
+                textId: "T2",
+                pillar: 4,
+                pillarLabel: "Pilar 4 • Verbos: Tempos e Modos",
+                stem: "No 3º parágrafo do Texto II, a forma verbal destacada em <em>\"Antigamente, os moradores <strong>caminhavam</strong> sob o sol forte sem nenhuma proteção\"</em> está conjugada no pretérito imperfeito do indicativo. No contexto, esse tempo verbal expressa:",
+                options: [
+                    { letter: "A", text: "Uma ação pontual que aconteceu apenas uma única vez e terminou de imediato." },
+                    { letter: "B", text: "Uma hipótese improvável condicionada a um evento futuro." },
+                    { letter: "C", text: "Uma ação habitual, repetida ou contínua no passado." },
+                    { letter: "D", text: "Uma ordem direcionada aos moradores do bairro." },
+                    { letter: "E", text: "Um fato passado anterior a outro fato também já concluído no passado." }
+                ],
+                answer: "C",
+                explanations: {
+                    A: "Incorreta. Ação pontual e acabada no passado é expressa pelo pretérito perfeito ('caminharam').",
+                    B: "Incorreta. Hipótese condicionada é típica do pretérito imperfeito do subjuntivo + futuro do pretérito ('se caminhassem, sofreriam').",
+                    C: "Correta! O pretérito imperfeito do indicativo ('caminhavam'), reforçado pelo advérbio 'antigamente', indica um costume/ação habitual no passado.",
+                    D: "Incorreta. Ordem é expressa pelo modo imperativo ('caminhem!').",
+                    E: "Incorreta. Passado anterior a outro passado é o valor do pretérito mais-que-perfeito ('caminharam' / 'tinham caminhado')."
+                }
+            },
+            {
+                id: 8,
+                textId: "T2",
+                pillar: 4,
+                pillarLabel: "Pilar 4 • Verbos: Tempos e Modos",
+                stem: "Observe o período final do Texto II: <em>\"caso o poder público <strong>amplie</strong> o investimento em infraestrutura verde, a população <strong>enfrentará</strong> os próximos verões com muito mais qualidade de vida.\"</em> Se a primeira forma verbal fosse passada para o <strong>pretérito imperfeito do subjuntivo</strong>, a reescrita que mantém a correlação verbal correta segundo a norma-padrão seria:",
+                options: [
+                    { letter: "A", text: "caso o poder público <strong>ampliasse</strong> o investimento..., a população <strong>enfrentará</strong> os próximos verões..." },
+                    { letter: "B", text: "caso o poder público <strong>ampliar</strong> o investimento..., a população <strong>enfrentaria</strong> os próximos verões..." },
+                    { letter: "C", text: "caso o poder público <strong>ampliasse</strong> o investimento..., a população <strong>enfrentaria</strong> os próximos verões..." },
+                    { letter: "D", text: "caso o poder público <strong>ampliava</strong> o investimento..., a população <strong>enfrentava</strong> os próximos verões..." },
+                    { letter: "E", text: "caso o poder público <strong>ampliou</strong> o investimento..., a população <strong>enfrentaria</strong> os próximos verões..." }
+                ],
+                answer: "C",
+                explanations: {
+                    A: "Incorreta. Quebra a correlação verbal: 'ampliasse' (imperfeito do subjuntivo) pede futuro do pretérito ('enfrentaria'), não futuro do presente ('enfrentará').",
+                    B: "Incorreta. 'Ampliar' é futuro do subjuntivo (e a conjunção 'caso' não combina com futuro do subjuntivo; além disso, 'ampliar' não casa com 'enfrentaria').",
+                    C: "Correta! O par clássico da correlação verbal é Pretérito Imperfeito do Subjuntivo ('ampliasse') + Futuro do Pretérito do Indicativo ('enfrentaria').",
+                    D: "Incorreta. 'Ampliava' pertence ao indicativo, incompatível com a conjunção condicional 'caso', que exige subjuntivo.",
+                    E: "Incorreta. 'Ampliou' é pretérito perfeito do indicativo, igualmente incompatível com 'caso'."
+                }
+            },
+            {
+                id: 9,
+                textId: "T3",
+                pillar: 5,
+                pillarLabel: "Pilar 5 • Classes Invariáveis",
+                stem: "No 1º parágrafo do Texto III, lê-se: <em>\"a organizadora estava <strong>meio</strong> preocupada com o movimento, mas logo respondeu <strong>bastante</strong> entusiasmada às perguntas\"</em>. Os termos destacados permanecem no masculino singular (invariáveis) porque ambos atuam, nesse contexto, como:",
+                options: [
+                    { letter: "A", text: "Adjetivos que caracterizam o substantivo 'organizadora'." },
+                    { letter: "B", text: "Numerais fracionários que quantificam as perguntas dos estudantes." },
+                    { letter: "C", text: "Pronomes indefinidos que substituem o termo 'movimento'." },
+                    { letter: "D", text: "Advérbios de intensidade que modificam os adjetivos 'preocupada' e 'entusiasmada'." },
+                    { letter: "E", text: "Preposições essenciais que ligam o sujeito aos verbos da frase." }
+                ],
+                answer: "D",
+                explanations: {
+                    A: "Incorreta. Se fossem adjetivos ligados a 'organizadora', flexionariam no feminino (*meia preocupada* está errado nesse sentido).",
+                    B: "Incorreta. 'Meio' só é numeral fracionário (e varia: 'meia') quando significa metade de um substantivo (ex.: 'meia hora'). 'Bastante' nunca é numeral.",
+                    C: "Incorreta. 'Bastante' só é pronome indefinido (variável: 'bastantes') quando acompanha substantivo (ex.: 'bastantes perguntas').",
+                    D: "Correta! 'Meio' (= um pouco) modifica 'preocupada' e 'bastante' (= muito) modifica 'entusiasmada'. Modificando adjetivos, ambos são advérbios de intensidade e ficam invariáveis.",
+                    E: "Incorreta. Nem 'meio' nem 'bastante' pertencem à classe das preposições essenciais."
+                }
+            },
+            {
+                id: 10,
+                textId: "T3",
+                pillar: 6,
+                pillarLabel: "Pilar 6 • Palavras Polivalentes",
+                stem: "Observe as três ocorrências destacadas da palavra <strong>\"que\"</strong> no Texto III:<br><span class='block mt-2 pl-3 border-l-2 border-indigo-300 text-slate-600 text-xs md:text-sm space-y-1'><strong>(I)</strong> <em>\"a feira independente de livros <strong>que</strong> movimentou a praça\"</em><br><strong>(II)</strong> <em>\"os livreiros afirmaram <strong>que</strong> o evento superou as expectativas\"</em><br><strong>(III)</strong> <em>\"— <strong>Que</strong> bonito ver tanta gente apaixonada por leitura!\"</em></span><br>A classificação morfológica correta de (I), (II) e (III), respectivamente, é:",
+                options: [
+                    { letter: "A", text: "Conjunção integrante — pronome relativo — interjeição." },
+                    { letter: "B", text: "Pronome relativo — conjunção integrante — advérbio de intensidade." },
+                    { letter: "C", text: "Pronome relativo — conjunção explicativa — pronome interrogativo." },
+                    { letter: "D", text: "Conjunção explicativa — conjunção integrante — adjetivo." },
+                    { letter: "E", text: "Pronome indefinido — pronome relativo — advérbio de modo." }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. Inverte (I) e (II); além disso, em (III), 'que' modifica o adjetivo 'bonito' (= quão/muito), exercendo papel de advérbio de intensidade.",
+                    B: "Correta! (I) retoma 'a feira' (= a qual) → pronome relativo; (II) introduz oração substituível por 'isso' ('afirmaram isso') → conjunção integrante; (III) intensifica o adjetivo 'bonito' (= muito/quão) → advérbio de intensidade.",
+                    C: "Incorreta. Em (II) não há explicação, e sim complemento do verbo 'afirmaram'; em (III) a frase é exclamativa, não interrogativa.",
+                    D: "Incorreta. Em (I) 'que' retoma o antecedente 'feira' (relativo), e em (III) 'que' não é adjetivo, mas intensificador do adjetivo 'bonito'.",
+                    E: "Incorreta. Nenhuma das três classificações corresponde ao papel exercido pelas ocorrências no texto."
+                }
+            }
+        ];
+
+        // ============================================================
+        // ESTADO DO QUIZ
+        // ============================================================
+        const state = {
+            selected: {},     // { questionId: "A" }
+            checked: {},      // { questionId: true }
+            eliminated: {}    // { "1-A": true }
+        };
+
+        // ============================================================
+        // RENDERIZAÇÃO DO QUIZ (TEXTOS + QUESTÕES)
+        // ============================================================
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            TEXT_BLOCKS.forEach(tb => {
+                // Card do Texto-Base
+                const textCard = document.createElement('article');
+                textCard.className = 'bg-slate-100/90 border border-slate-200 rounded-3xl p-6 md:p-7 space-y-3';
+                textCard.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-slate-900 text-white px-3 py-1 rounded-full">${tb.tag}</span>
+                        <span class="text-xs text-slate-500 font-medium">${tb.source}</span>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-extrabold text-slate-900">${tb.title}</h3>
+                    <div class="space-y-2.5 text-sm md:text-[15px] text-slate-700 leading-relaxed bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        ${tb.paragraphs.map(p => `<p>${p}</p>`).join('')}
+                    </div>
+                `;
+                container.appendChild(textCard);
+
+                // Questões ligadas a este Texto-Base
+                const blockQuestions = QUESTIONS.filter(q => q.textId === tb.id);
+                blockQuestions.forEach(q => {
+                    const qCard = document.createElement('div');
+                    qCard.id = `question-card-${q.id}`;
+                    qCard.className = 'bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-7 space-y-5 transition';
+
+                    const optionsHtml = q.options.map(opt => `
+                        <div id="opt-wrap-${q.id}-${opt.letter}" class="flex items-stretch gap-2">
+                            <button
+                                type="button"
+                                onclick="selectOption(${q.id}, '${opt.letter}')"
+                                id="opt-btn-${q.id}-${opt.letter}"
+                                class="flex-1 text-left p-3.5 rounded-2xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition flex items-start gap-3 text-sm"
+                            >
+                                <span id="opt-badge-${q.id}-${opt.letter}" class="flex-shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center border border-slate-200">${opt.letter}</span>
+                                <span class="pt-0.5 text-slate-700 leading-snug">${opt.text}</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="toggleEliminate(${q.id}, '${opt.letter}')"
+                                id="elim-btn-${q.id}-${opt.letter}"
+                                title="Riscar alternativa eliminada"
+                                class="px-3 rounded-2xl border border-slate-200 text-xs font-bold text-slate-400 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50 transition flex-shrink-0"
+                            >
+                                Riscar
+                            </button>
+                        </div>
+                    `).join('');
+
+                    qCard.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-indigo-600 text-white text-xs font-black px-3 py-1 rounded-full">Questão ${q.id}</span>
+                                <span class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-full">${q.pillarLabel}</span>
+                            </div>
+                            <span id="status-badge-${q.id}" class="text-xs font-bold text-slate-400">Não respondida</span>
+                        </div>
+
+                        <p class="text-sm md:text-base font-semibold text-slate-800 leading-relaxed">${q.stem}</p>
+
+                        <div class="space-y-2.5">
+                            ${optionsHtml}
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                            <button
+                                type="button"
+                                onclick="checkQuestion(${q.id})"
+                                id="check-btn-${q.id}"
+                                class="bg-slate-900 hover:bg-indigo-700 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-sm"
+                            >
+                                Conferir Questão ${q.id}
+                            </button>
+                            <button
+                                type="button"
+                                onclick="jumpToPillar(${q.pillar})"
+                                class="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition"
+                            >
+                                Revisar teoria deste pilar &uarr;
+                            </button>
+                        </div>
+
+                        <!-- Gabarito Comentado (oculto até conferir) -->
+                        <div id="feedback-${q.id}" class="hidden fade-in rounded-2xl p-5 border text-sm space-y-3"></div>
+                    `;
+
+                    container.appendChild(qCard);
+                });
+            });
+        }
+
+        // ============================================================
+        // INTERAÇÕES DAS QUESTÕES
+        // ============================================================
+        function selectOption(qId, letter) {
+            if (state.checked[qId]) return;
+            state.selected[qId] = letter;
+
+            // Se estava riscada, remove o risco ao selecionar
+            const elimKey = `${qId}-${letter}`;
+            if (state.eliminated[elimKey]) {
+                state.eliminated[elimKey] = false;
+                updateEliminateUI(qId, letter);
+            }
+
+            const q = QUESTIONS.find(item => item.id === qId);
+            q.options.forEach(opt => {
+                const btn = document.getElementById(`opt-btn-${qId}-${opt.letter}`);
+                const badge = document.getElementById(`opt-badge-${qId}-${opt.letter}`);
+                if (opt.letter === letter) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-indigo-600', 'bg-indigo-50', 'ring-2', 'ring-indigo-200');
+                    badge.classList.remove('bg-slate-100', 'text-slate-700', 'border-slate-200');
+                    badge.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+                } else {
+                    btn.classList.remove('border-indigo-600', 'bg-indigo-50', 'ring-2', 'ring-indigo-200');
+                    btn.classList.add('border-slate-200');
+                    badge.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+                    badge.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
+                }
+            });
+
+            const statusBadge = document.getElementById(`status-badge-${qId}`);
+            statusBadge.textContent = `Alternativa ${letter} marcada`;
+            statusBadge.className = 'text-xs font-bold text-indigo-600';
+
+            updateProgress();
+        }
+
+        function toggleEliminate(qId, letter) {
+            if (state.checked[qId]) return;
+            const key = `${qId}-${letter}`;
+            state.eliminated[key] = !state.eliminated[key];
+
+            // Se riscou a alternativa selecionada, desmarca
+            if (state.eliminated[key] && state.selected[qId] === letter) {
+                delete state.selected[qId];
+                const btn = document.getElementById(`opt-btn-${qId}-${letter}`);
+                const badge = document.getElementById(`opt-badge-${qId}-${letter}`);
+                btn.classList.remove('border-indigo-600', 'bg-indigo-50', 'ring-2', 'ring-indigo-200');
+                btn.classList.add('border-slate-200');
+                badge.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+                badge.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
+
+                const statusBadge = document.getElementById(`status-badge-${qId}`);
+                statusBadge.textContent = 'Não respondida';
+                statusBadge.className = 'text-xs font-bold text-slate-400';
+                updateProgress();
+            }
+
+            updateEliminateUI(qId, letter);
+        }
+
+        function updateEliminateUI(qId, letter) {
+            const key = `${qId}-${letter}`;
+            const btn = document.getElementById(`opt-btn-${qId}-${letter}`);
+            const elimBtn = document.getElementById(`elim-btn-${qId}-${letter}`);
+            if (state.eliminated[key]) {
+                btn.classList.add('option-eliminated');
+                elimBtn.textContent = 'Desfazer';
+                elimBtn.classList.add('bg-rose-50', 'text-rose-600', 'border-rose-300');
+            } else {
+                btn.classList.remove('option-eliminated');
+                elimBtn.textContent = 'Riscar';
+                elimBtn.classList.remove('bg-rose-50', 'text-rose-600', 'border-rose-300');
+            }
+        }
+
+        function checkQuestion(qId, silent = false) {
+            const q = QUESTIONS.find(item => item.id === qId);
+            const chosen = state.selected[qId];
+
+            if (!chosen && !silent) {
+                alert(`Selecione uma alternativa (A–E) na Questão ${qId} antes de conferir.`);
+                return;
+            }
+
+            state.checked[qId] = true;
+            const isCorrect = chosen === q.answer;
+
+            // Estiliza alternativas após correção
+            q.options.forEach(opt => {
+                const btn = document.getElementById(`opt-btn-${qId}-${opt.letter}`);
+                const badge = document.getElementById(`opt-badge-${qId}-${opt.letter}`);
+                const elimBtn = document.getElementById(`elim-btn-${qId}-${opt.letter}`);
+
+                btn.classList.remove('option-eliminated', 'border-indigo-600', 'bg-indigo-50', 'ring-2', 'ring-indigo-200', 'hover:border-indigo-400', 'hover:bg-indigo-50/40');
+                elimBtn.disabled = true;
+                elimBtn.classList.add('opacity-30', 'cursor-not-allowed');
+
+                if (opt.letter === q.answer) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+                    badge.className = 'flex-shrink-0 w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center border border-emerald-600';
+                } else if (opt.letter === chosen && !isCorrect) {
+                    btn.classList.add('border-rose-500', 'bg-rose-50', 'ring-2', 'ring-rose-200');
+                    badge.className = 'flex-shrink-0 w-7 h-7 rounded-lg bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center border border-rose-600';
+                } else {
+                    btn.classList.add('border-slate-200', 'opacity-70');
+                }
+            });
+
+            // Badge de status
+            const statusBadge = document.getElementById(`status-badge-${qId}`);
+            if (isCorrect) {
+                statusBadge.textContent = '✓ Você acertou!';
+                statusBadge.className = 'text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full';
+            } else if (!chosen) {
+                statusBadge.textContent = `Em branco (Gabarito: ${q.answer})`;
+                statusBadge.className = 'text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full';
+            } else {
+                statusBadge.textContent = `✕ Você marcou ${chosen} (Gabarito: ${q.answer})`;
+                statusBadge.className = 'text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-full';
+            }
+
+            // Desabilita botão conferir
+            const checkBtn = document.getElementById(`check-btn-${qId}`);
+            checkBtn.disabled = true;
+            checkBtn.textContent = 'Questão Conferida';
+            checkBtn.className = 'bg-slate-200 text-slate-500 text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl cursor-not-allowed';
+
+            // Monta Gabarito Comentado item por item
+            const feedback = document.getElementById(`feedback-${qId}`);
+            feedback.classList.remove('hidden');
+            feedback.className = `fade-in rounded-2xl p-5 border text-sm space-y-3 ${
+                isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/60 border-rose-200'
+            }`;
+
+            const itemsHtml = q.options.map(opt => {
+                const isRightItem = opt.letter === q.answer;
+                return `
+                    <li class="p-2.5 rounded-xl ${isRightItem ? 'bg-emerald-100/80 border border-emerald-300 text-emerald-950 font-medium' : 'bg-white/80 border border-slate-200 text-slate-700'}">
+                        <strong class="${isRightItem ? 'text-emerald-800' : 'text-slate-800'}">${opt.letter})</strong> ${q.explanations[opt.letter]}
+                    </li>
+                `;
+            }).join('');
+
+            feedback.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <p class="font-extrabold ${isCorrect ? 'text-emerald-900' : 'text-rose-900'}">
+                        ${isCorrect ? 'Excelente! Gabarito ' + q.answer : 'Gabarito oficial: Alternativa ' + q.answer}
+                    </p>
+                    <span class="text-xs font-bold text-slate-500">Comentário item por item</span>
+                </div>
+                <ul class="space-y-2 text-xs md:text-sm">${itemsHtml}</ul>
+            `;
+
+            updateProgress();
+            renderDiagnosis();
+        }
+
+        function gradeAll() {
+            QUESTIONS.forEach(q => {
+                if (!state.checked[q.id]) {
+                    checkQuestion(q.id, true);
+                }
+            });
+            renderDiagnosis();
+            const diagEl = document.getElementById('diagnostico');
+            if (diagEl) {
+                diagEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function resetQuiz() {
+            state.selected = {};
+            state.checked = {};
+            state.eliminated = {};
+            renderQuiz();
+            updateProgress();
+            renderDiagnosis();
+            const exEl = document.getElementById('exercicios');
+            if (exEl) {
+                exEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // ============================================================
+        // PROGRESSO E DIAGNÓSTICO EM TEMPO REAL (SEMPRE VISÍVEL)
+        // ============================================================
+        function updateProgress() {
+            const answeredCount = Object.keys(state.selected).length;
+            const total = QUESTIONS.length;
+            const pct = Math.round((answeredCount / total) * 100);
+
+            document.getElementById('header-progress').textContent = answeredCount;
+            document.getElementById('top-progress-bar').style.width = `${pct}%`;
+            document.getElementById('top-progress-pct').textContent = `${pct}%`;
+        }
+
+        function renderDiagnosis() {
+            const total = QUESTIONS.length;
+            const checkedIds = Object.keys(state.checked).map(Number);
+            let correctCount = 0;
+
+            checkedIds.forEach(id => {
+                const q = QUESTIONS.find(item => item.id === id);
+                if (state.selected[id] === q.answer) correctCount++;
+            });
+
+            const pct = checkedIds.length > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+            document.getElementById('diag-score').textContent = `${correctCount}/${total}`;
+            document.getElementById('diag-pct').textContent = `${pct}%`;
+
+            const badge = document.getElementById('diag-badge');
+            const subtitle = document.getElementById('diag-subtitle');
+
+            if (checkedIds.length === 0) {
+                badge.textContent = 'Aguardando respostas';
+                badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700';
+                subtitle.textContent = 'Responda e confira as questões acima para mapear seus pontos fortes e os pilares que precisam de reforço.';
+            } else if (checkedIds.length < total) {
+                badge.textContent = `Em andamento (${checkedIds.length}/${total})`;
+                badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700';
+                subtitle.textContent = `Você já conferiu ${checkedIds.length} de ${total} questões. Continue até completar todo o bloco para o diagnóstico definitivo.`;
+            } else if (pct >= 80) {
+                badge.textContent = 'Domínio Excelente';
+                badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+                subtitle.textContent = 'Desempenho de aprovação! Você está pronto para encarar o Simulado de Questões de Prova (Parte 2) do Tópico 1.4.';
+            } else if (pct >= 60) {
+                badge.textContent = 'Bom Caminho';
+                badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+                subtitle.textContent = 'Boa base em Morfologia. Revise rapidamente os pilares em destaque abaixo antes de avançar para o Simulado.';
+            } else {
+                badge.textContent = 'Reforçar Base';
+                badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800';
+                subtitle.textContent = 'Aproveite os botões abaixo para reler os pilares com menor acerto e refazer a fixação antes do Simulado.';
+            }
+
+            // Renderiza os 6 cards de pilares
+            const grid = document.getElementById('pillar-grid');
+            grid.innerHTML = '';
+
+            PILLARS.forEach(p => {
+                const pillarQs = QUESTIONS.filter(q => q.pillar === p.id);
+                const pillarChecked = pillarQs.filter(q => state.checked[q.id]);
+                const pillarCorrect = pillarChecked.filter(q => state.selected[q.id] === q.answer).length;
+                const pillarTotal = pillarQs.length;
+                const pillarPct = pillarChecked.length > 0 ? Math.round((pillarCorrect / pillarTotal) * 100) : 0;
+
+                let barColor = 'bg-slate-300';
+                let statusText = 'Pendente';
+                let statusClass = 'text-slate-500 bg-slate-100';
+
+                if (pillarChecked.length > 0) {
+                    if (pillarCorrect === pillarTotal) {
+                        barColor = 'bg-emerald-500';
+                        statusText = 'Dominado';
+                        statusClass = 'text-emerald-700 bg-emerald-100';
+                    } else if (pillarCorrect > 0) {
+                        barColor = 'bg-amber-500';
+                        statusText = 'Revisar';
+                        statusClass = 'text-amber-800 bg-amber-100';
+                    } else {
+                        barColor = 'bg-rose-500';
+                        statusText = 'Atenção';
+                        statusClass = 'text-rose-700 bg-rose-100';
+                    }
+                }
+
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-extrabold text-slate-900 text-sm">${p.name}</h3>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${statusClass}">${statusText}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">${p.short}</p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs font-bold text-slate-600">
+                            <span>Acertos: ${pillarCorrect}/${pillarTotal}</span>
+                            <span>${pillarChecked.length > 0 ? pillarPct + '%' : '—'}</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                            <div class="${barColor} h-2 rounded-full transition-all duration-300" style="width: ${pillarChecked.length > 0 ? Math.max(pillarPct, 8) : 0}%"></div>
+                        </div>
+                        <button type="button" onclick="jumpToPillar(${p.id})" class="w-full mt-2 text-xs font-bold text-indigo-700 bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 py-1.5 rounded-xl transition">
+                            Abrir aba na teoria &uarr;
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            updateProgress();
+            renderDiagnosis();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tópico 1.4 (Parte 2) - Simulado de Morfologia | Questões Padrão Prova (A–E)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .option-eliminated {
+      opacity: 0.45;
+      text-decoration: line-through;
+      background-color: #f8fafc;
+    }
+
+    .mode-active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+
+    .mode-inactive {
+      background-color: #ffffff;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .mode-inactive:hover {
+      background-color: #eef2ff;
+      border-color: #818cf8;
+      color: #3730a3;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-16">
+
+  <!-- Header Padrão Dark Slate-900 -->
+  <header class="bg-slate-900 text-white p-6 md:p-8 shadow-xl rounded-b-3xl mb-6 relative overflow-hidden">
+    <div class="absolute -right-10 -top-10 w-44 h-44 bg-indigo-500 rounded-full opacity-30 blur-3xl"></div>
+    <div class="absolute left-1/3 -bottom-12 w-40 h-40 bg-emerald-500 rounded-full opacity-20 blur-3xl"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto">
+      <div class="flex flex-wrap items-center gap-2.5 mb-6">
+        <a href="../index.html"
+          class="inline-flex items-center text-slate-300 hover:text-white font-semibold transition-colors duration-200 text-xs md:text-sm bg-slate-800/80 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg border border-slate-700 w-fit">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18">
+            </path>
+          </svg>
+          Painel Inicial
+        </a>
+        <a href="./aula-1-4-teoria-fixacao.html"
+          class="inline-flex items-center text-indigo-300 hover:text-white font-semibold transition-colors duration-200 text-xs md:text-sm bg-slate-800/80 hover:bg-indigo-700 px-3.5 py-1.5 rounded-lg border border-slate-700 w-fit">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+            </path>
+          </svg>
+          Revisar Teoria 1.4 (Parte 1)
+        </a>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span
+              class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Língua
+              Portuguesa • 1.4</span>
+            <span
+              class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-2.5 py-1 rounded-full">Parte
+              2 de 2 • Simulado Oficial</span>
+          </div>
+          <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">Simulado de Morfologia — Questões de Prova</h1>
+          <p class="text-slate-400 text-sm md:text-base font-medium mt-1">20 Questões Inéditas Padrão Banca (A–E) •
+            Tempo Sugerido: 40 min • Gabarito Comentado</p>
+        </div>
+
+        <div
+          class="bg-slate-800/90 backdrop-blur border border-slate-700 px-4 py-3 rounded-2xl flex items-center gap-4 shadow-inner w-full md:w-auto justify-between md:justify-end">
+          <div class="text-left md:text-right">
+            <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Cronômetro</p>
+            <p id="header-timer" class="text-lg font-black text-amber-400 tabular-nums">00:00</p>
+          </div>
+          <div class="h-9 w-px bg-slate-700"></div>
+          <div class="text-right">
+            <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Respondidas</p>
+            <p class="text-lg font-black text-emerald-400"><span id="header-progress">0</span>/20</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra Sticky de Controle do Simulado -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm mb-8">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs md:text-sm font-semibold overflow-x-auto whitespace-nowrap">
+        <a href="#painel-controle"
+          class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Cartão-Resposta</a>
+        <a href="#simulado-questoes"
+          class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">Prova (Q1–Q20)</a>
+        <a href="#diagnostico"
+          class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">Relatório &amp;
+          Próximo Passo</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-xl">
+          <span id="sticky-timer" class="text-xs font-extrabold text-slate-800 tabular-nums">00:00</span>
+          <button type="button" id="timer-toggle-btn" onclick="toggleTimer()"
+            class="text-[11px] font-bold text-indigo-700 hover:text-indigo-900 bg-white border border-slate-200 px-2 py-0.5 rounded-lg transition">
+            Iniciar
+          </button>
+          <button type="button" onclick="resetTimer()" title="Zerar cronômetro"
+            class="text-[11px] font-bold text-slate-500 hover:text-rose-600 px-1 transition">
+            ↺
+          </button>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 min-w-[120px]">
+          <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+            <div id="top-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300"
+              style="width: 0%"></div>
+          </div>
+          <span id="top-progress-pct" class="text-xs font-bold text-slate-600">0%</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 space-y-8">
+
+    <!-- ===================================================== -->
+    <!-- SEÇÃO 1: PAINEL DE MODO + CARTÃO-RESPOSTA NAVEGÁVEL   -->
+    <!-- ===================================================== -->
+    <section id="painel-controle" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-7 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Ambiente de Prova • CAp/UPE
+            &amp; IFPE</span>
+          <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mt-1">Configuração e Cartão-Resposta</h2>
+          <p id="mode-description" class="text-xs md:text-sm text-slate-600 mt-1">
+            <strong>Modo Prova Real:</strong> os pilares ficam ocultos para evitar pistas e o gabarito comentado é
+            liberado ao clicar em <em>Finalizar e Corrigir Simulado</em>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-mode-exam" onclick="setMode('exam')"
+            class="mode-active px-3.5 py-2 rounded-xl border text-xs font-bold transition">
+            Modo Prova Real
+          </button>
+          <button type="button" id="btn-mode-study" onclick="setMode('study')"
+            class="mode-inactive px-3.5 py-2 rounded-xl border text-xs font-bold transition">
+            Modo Treino (Conferir 1 a 1)
+          </button>
+          <button type="button" onclick="resetExam()"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:border-rose-400 hover:text-rose-700 text-xs font-bold text-slate-600 transition">
+            Reiniciar Tudo
+          </button>
+        </div>
+      </div>
+
+      <!-- Grade 1-20 do Cartão-Resposta -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-slate-700 uppercase tracking-wider">Navegação Rápida (Clique no número para ir à
+            questão)</span>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-500">
+            <span class="inline-flex items-center gap-1"><span
+                class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Em branco</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-indigo-600"></span>
+              Marcada</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400"></span>
+              Revisar</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500"></span>
+              Acerto</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500"></span> Erro</span>
+          </div>
+        </div>
+        <div id="answer-sheet-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SEÇÃO 2: TEXTOS-BASE + 20 QUESTÕES DO SIMULADO        -->
+    <!-- ===================================================== -->
+    <section id="simulado-questoes" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Caderno de Questões • Padrão
+            Oficial (A–E)</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">20 Questões de Morfologia (Formação e
+            Classes de Palavras)</h2>
+          <p class="text-sm text-slate-600 mt-1">Distribuídas em 5 textos-base diversificados, cobrindo todos os 6
+            pilares do Tópico 1.4. Use <strong>Riscar</strong> e <strong>Revisar</strong> como na prova impressa.</p>
+        </div>
+        <span
+          class="text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-full w-fit">Meta
+          de aprovação: ≥ 16/20 (80%)</span>
+      </div>
+
+      <!-- Container dinâmico dos textos e questões -->
+      <div id="quiz-container" class="space-y-8"></div>
+
+      <!-- Botão de Correção Final -->
+      <div class="pt-2">
+        <button type="button" id="finish-btn" onclick="gradeAll()"
+          class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg transition text-base md:text-lg">
+          Finalizar Simulado e Gerar Relatório Completo
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SEÇÃO 3: RELATÓRIO FINAL + DIAGNÓSTICO POR PILAR      -->
+    <!-- (SEMPRE VISÍVEL LOGO AO CARREGAR A PÁGINA)            -->
+    <!-- ===================================================== -->
+    <section id="diagnostico" class="space-y-6 pt-2">
+      <!-- Painel de Desempenho -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Relatório Oficial • Simulado
+              1.4</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">Diagnóstico por Pilar de Morfologia</h2>
+            <p id="diag-subtitle" class="text-sm text-slate-600 mt-1">Finalize o simulado (ou confira questões no Modo
+              Treino) para visualizar seu aproveitamento detalhado por habilidade.</p>
+          </div>
+
+          <div
+            class="grid grid-cols-2 sm:flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-4 w-full md:w-auto">
+            <div class="text-center px-2">
+              <p class="text-[11px] font-bold uppercase text-slate-500">Acertos</p>
+              <p id="diag-score" class="text-2xl font-black text-indigo-600">0/20</p>
+            </div>
+            <div class="hidden sm:block h-10 w-px bg-slate-200"></div>
+            <div class="text-center px-2">
+              <p class="text-[11px] font-bold uppercase text-slate-500">Nota</p>
+              <p id="diag-pct" class="text-2xl font-black text-emerald-600">0%</p>
+            </div>
+            <div class="hidden sm:block h-10 w-px bg-slate-200"></div>
+            <div class="text-center px-2">
+              <p class="text-[11px] font-bold uppercase text-slate-500">Tempo</p>
+              <p id="diag-time" class="text-xl font-black text-slate-700 tabular-nums">00:00</p>
+            </div>
+            <div class="hidden sm:block h-10 w-px bg-slate-200"></div>
+            <div class="text-center px-2">
+              <p class="text-[11px] font-bold uppercase text-slate-500">Status</p>
+              <span id="diag-badge"
+                class="inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">Aguardando
+                prova</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid dos 6 Pilares (Sempre Renderizado) -->
+        <div id="pillar-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
+      </div>
+
+      <!-- Card de Próximo Passo + Link Direto para o Tópico 1.5 -->
+      <div class="bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-12 -bottom-12 w-52 h-52 bg-indigo-500 rounded-full opacity-25 blur-3xl"></div>
+        <div class="absolute left-1/4 -top-12 w-44 h-44 bg-emerald-500 rounded-full opacity-20 blur-3xl"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Próximo
+                Módulo • Tópico 1.5</span>
+              <span class="text-xs font-semibold text-slate-400">Língua Portuguesa • Sintaxe</span>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-extrabold tracking-tight">Dominou a Morfologia? Avance para a Sintaxe!
+            </h3>
+            <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+              Com o domínio da estrutura, formação e classes de palavras, você está pronto para estudar a
+              <strong>Sintaxe (Termos da Oração e Período)</strong> no Tópico 1.5 — ou revisar algum pilar na Parte 1
+              antes de seguir.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[270px]">
+            <a href="./aula-1-5-teoria-fixacao.html"
+              class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-4 rounded-2xl shadow-lg transition text-sm md:text-base text-center">
+              Avançar para Tópico 1.5 (Teoria)
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6">
+                </path>
+              </svg>
+            </a>
+
+            <div class="grid grid-cols-3 gap-2">
+              <a href="./aula-1-4-teoria-fixacao.html"
+                class="text-center text-xs font-bold bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 px-3 py-2.5 rounded-xl transition">
+                Teoria 1.4
+              </a>
+              <a href="../index.html"
+                class="text-center text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2.5 rounded-xl transition">
+                Painel Inicial
+              </a>
+              <button type="button" onclick="resetExam()"
+                class="text-center text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-3 py-2.5 rounded-xl transition">
+                Refazer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé Discreto -->
+  <footer
+    class="max-w-5xl mx-auto px-4 mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+    <p class="font-semibold text-slate-600">Língua Portuguesa • Tópico 1.4 — Morfologia (Parte 2: Simulado de Questões
+      de Prova)</p>
+    <div class="flex flex-wrap items-center gap-4 font-semibold">
+      <a href="../index.html" class="hover:text-indigo-600 transition">Painel Inicial</a>
+      <a href="./simulado-1-3-questoes-prova.html" class="hover:text-indigo-600 transition">&larr; Simulado 1.3</a>
+      <a href="./aula-1-4-teoria-fixacao.html" class="hover:text-indigo-600 transition">Teoria 1.4</a>
+      <a href="#painel-controle" class="hover:text-indigo-600 transition">Cartão-Resposta</a>
+      <a href="./aula-1-5-teoria-fixacao.html" class="text-indigo-600 hover:text-indigo-800 transition">Tópico 1.5
+        (Sintaxe) &rarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // METADADOS DOS 6 PILARES DE MORFOLOGIA (TÓPICO 1.4)
+    // ============================================================
+    const PILLARS = [
+      { id: 1, name: "1. Estrutura e Formação", short: "Morfemas, derivação e composição" },
+      { id: 2, name: "2. Substantivos, Artigos e Numerais", short: "Classificação, flexão e valores semânticos" },
+      { id: 3, name: "3. Adjetivos e Pronomes", short: "Posição, grau e classificação pronominal" },
+      { id: 4, name: "4. Verbos: Tempos, Modos e Vozes", short: "Flexões, formas nominais e voz passiva/ativa" },
+      { id: 5, name: "5. Classes Invariáveis", short: "Advérbios, preposições e conjunções" },
+      { id: 6, name: "6. Morfologia no Texto", short: "Mudança de classe, valores do 'que' e 'meio'" }
+    ];
+
+    // ============================================================
+    // 5 TEXTOS-BASE DIVERSIFICADOS (PADRÃO IFPE / CAp-UPE)
+    // ============================================================
+    const TEXT_BLOCKS = [
+      {
+        id: "T1",
+        tag: "TEXTO I • Para as questões 1 a 4",
+        title: "O som das engrenagens no Recife Antigo",
+        source: "Crônica inédita elaborada em estilo de prova oficial (IFPE / CAp-UPE).",
+        paragraphs: [
+          "Numa pequena oficina da Rua do Bom Jesus, <strong>um</strong> artesão restaura relógios antigos há quase quatro décadas. <strong>O</strong> artesão aprendeu o ofício observando o avô, considerado um <strong>grande</strong> mestre pelos aprendizes da vizinhança.",
+          "\"Quando eu era menino, meu avô <strong>limpava</strong> cada engrenagem com paciência de ourives e me ensinava a ouvir o compasso dos ponteiros\", recorda ele, enquanto ajusta uma mola minúscula sob a lupa. Ontem mesmo, porém, o artesão <strong>consertou</strong> um relógio de parede de 1920 em menos de duas horas.",
+          "Quando o céu começa a <strong>anoitecer</strong> sobre os sobrados coloridos, o tique-taque sincronizado enche a vitrine de vida e lembra aos passantes que o tempo também pode ser cuidado com calma."
+        ]
+      },
+      {
+        id: "T2",
+        tag: "TEXTO II • Para as questões 5 a 8",
+        title: "As raízes invisíveis da caatinga",
+        source: "Texto de divulgação científica inédito (padrão IFPE / CAp-UPE).",
+        paragraphs: [
+          "<strong>Muitos</strong> ainda imaginam a caatinga como um território árido e sem diversidade biológica, mas esse bioma exclusivamente brasileiro abriga centenas de espécies adaptadas ao clima semiárido, inclusive nas encostas do <strong>planalto</strong> nordestino.",
+          "Durante a estiagem, diversas árvores perdem as folhas para reduzir a transpiração e acumulam água em tecidos internos, de modo que a vegetação <strong>sobreviva</strong> até o retorno das chuvas. Além disso, muitas espécies desenvolvem raízes <strong>bastante</strong> profundas para alcançar a umidade oculta no subsolo.",
+          "Bastam as primeiras pancadas de chuva para que a paisagem acinzentada se transforme rapidamente em um tapete verde repleto de flores, abelhas nativas e aves migratórias."
+        ]
+      },
+      {
+        id: "T3",
+        tag: "TEXTO III • Para as questões 9 a 12",
+        title: "Jovens programadores criam aplicativo para feiras livres",
+        source: "Reportagem inédita elaborada para análise de classes gramaticais e vozes verbais.",
+        paragraphs: [
+          "Um grupo de estudantes do ensino técnico decidiu aproximar agricultores familiares e moradores de bairros urbanos por meio da tecnologia. O aplicativo <strong>foi desenvolvido</strong> pelos estudantes do curso técnico durante as aulas de laboratório, após entrevistas com dezenas de feirantes.",
+          "A ferramenta foi construída <strong>com</strong> códigos abertos <strong>para</strong> facilitar o cadastro de hortaliças, frutas da estação e horários de entrega. Para evitar barreiras digitais, a equipe criou um painel <strong>facílimo</strong> de navegar até por quem nunca havia vendido pela internet.",
+          "Em apenas seis meses, o projeto conquistou o <strong>terceiro</strong> lugar em uma mostra estadual de inovação e já movimentou o <strong>dobro</strong> de encomendas previsto inicialmente pela cooperativa."
+        ]
+      },
+      {
+        id: "T4",
+        tag: "TEXTO IV • Para as questões 13 a 16",
+        title: "O valor do tédio na era das telas infinitas",
+        source: "Artigo de opinião inédito (padrão CAp-UPE / IFPE).",
+        paragraphs: [
+          "Basta esperar cinco minutos na fila do ônibus para que quase todos desbloqueiem o celular em busca de notificações. O <strong>resgate</strong> da atenção plena tornou-se um desafio cotidiano, porque os aplicativos foram projetados para preencher qualquer segundo de pausa.",
+          "<strong>Todavia</strong>, neurocientistas alertam que os momentos de ócio aparente são essenciais para consolidar memórias e conectar ideias distantes. Muitas <strong>obras-primas</strong> da literatura e da ciência nasceram justamente de horas silenciosas de observação sem interrupções.",
+          "Às vezes, o <strong>caminhar</strong> sem pressa por uma praça arborizada devolve à mente o fôlego criativo que o excesso de estímulos digitais costuma desgastar."
+        ]
+      },
+      {
+        id: "T5",
+        tag: "TEXTO V • Para as questões 17 a 20",
+        title: "A mala amarela da estação",
+        source: "Crônica literária inédita para análise mórfica e mudança de classe no contexto.",
+        paragraphs: [
+          "\"Todos os verões, nós <strong>voltávamos</strong> àquela estação do interior de Pernambuco com uma mala amarela cheia de livros e rapadura\", contou Clara ao descer do ônibus na manhã de sábado.",
+          "<strong>Observando</strong> o relógio antigo da plataforma, ela notou um bilhete <strong>esquecido</strong> junto à alça da bagagem. Estava <strong>meio</strong> cansada da viagem, mas abriu o bolso lateral e encontrou <strong>meia</strong> folha de caderno dobrada cuidadosamente em quatro partes.",
+          "A mala <strong>que</strong> (1) descansava sobre o banco de madeira revelou <strong>que</strong> (2) seu avô nunca havia deixado de escrever pequenas mensagens de boas-vindas antes de cada partida."
+        ]
+      }
+    ];
+
+    // ============================================================
+    // 20 QUESTÕES INÉDITAS PADRÃO BANCA (A–E)
+    // ============================================================
+    const QUESTIONS = [
+      // ---------- TEXTO I (Q1 a Q4) ----------
+      {
+        id: 1,
+        textId: "T1",
+        pillar: 1,
+        pillarLabel: "Pilar 1 • Estrutura e Formação",
+        stem: "No 3º parágrafo do Texto I, o verbo destacado <strong>\"anoitecer\"</strong> (<em>a- + noite + -ecer</em>) é formado pelo acréscimo simultâneo de prefixo e sufixo ao radical, de modo que a retirada de qualquer um desses afixos resulta em forma inexistente na língua padrão. Esse processo de formação de palavras denomina-se:",
+        options: [
+          { letter: "A", text: "Derivação prefixal e sufixal (independentes)." },
+          { letter: "B", text: "Composição por aglutinação." },
+          { letter: "C", text: "Derivação parassintética (parassíntese)." },
+          { letter: "D", text: "Derivação regressiva (deverbal)." },
+          { letter: "E", text: "Composição por justaposição." }
+        ],
+        answer: "C",
+        explanations: {
+          A: "Incorreta. Na derivação prefixal e sufixal (como 'infelizmente'), a retirada de um afixo gera palavra existente ('felizmente' / 'infeliz'). Em 'anoitecer', não existem 'anoite' nem 'noitecer'.",
+          B: "Incorreta. Composição por aglutinação une dois ou mais radicais com perda fonética (ex.: planalto, aguardente).",
+          C: "Correta! Na derivação parassintética, prefixo ('a-') e sufixo ('-ecer') precisam entrar ao mesmo tempo no radical ('noit-') para formar o verbo 'anoitecer'.",
+          D: "Incorreta. Derivação regressiva reduz um verbo para formar um substantivo abstrato (ex.: resgatar → resgate).",
+          E: "Incorreta. Composição por justaposição une radicais sem perda de sons (ex.: passatempo, girassol)."
+        }
+      },
+      {
+        id: 2,
+        textId: "T1",
+        pillar: 2,
+        pillarLabel: "Pilar 2 • Substantivos, Artigos e Numerais",
+        stem: "Observe o emprego dos artigos destacados no 1º parágrafo do Texto I: <em>\"<strong>um</strong> artesão restaura relógios antigos\"</em> e, na frase seguinte, <em>\"<strong>O</strong> artesão aprendeu o ofício\"</em>. Sobre o efeito morfossintático e semântico dessa alternância, é correto afirmar que:",
+        options: [
+          { letter: "A", text: "O artigo indefinido 'um' introduz o personagem de modo genérico/novo no discurso, enquanto o artigo definido 'O' o determina e retoma como ser já conhecido pelo leitor." },
+          { letter: "B", text: "Os dois artigos possuem exatamente o mesmo valor semântico, podendo ser trocados de posição sem qualquer impacto na coesão." },
+          { letter: "C", text: "A palavra 'um' atua obrigatoriamente como numeral cardinal para indicar oposição a dois ou mais artesãos." },
+          { letter: "D", text: "O artigo definido 'O' transforma o substantivo 'artesão' em um adjetivo invariável." },
+          { letter: "E", text: "O emprego de 'um' torna o substantivo 'artesão' abstrato, enquanto 'O' o torna concreto." }
+        ],
+        answer: "A",
+        explanations: {
+          A: "Correta! Esse é um uso clássico dos artigos: o indefinido ('um') apresenta um referente novo ao leitor; na retomada, o definido ('O') individualiza e aponta exatamente para o artesão já mencionado.",
+          B: "Incorreta. Inverter para 'O artesão... Um artesão...' quebraria a coesão e faria parecer que se trata de dois artesãos diferentes.",
+          C: "Incorreta. No contexto, 'um' não expressa contagem matemática, mas indeterminação inicial típica do artigo indefinido.",
+          D: "Incorreta. Artigos determinam substantivos (ou substantivam outras classes), nunca transformam substantivos em adjetivos.",
+          E: "Incorreta. 'Artesão' é substantivo concreto em ambas as ocorrências."
+        }
+      },
+      {
+        id: 3,
+        textId: "T1",
+        pillar: 3,
+        pillarLabel: "Pilar 3 • Adjetivos e Pronomes",
+        stem: "No 1º parágrafo do Texto I, o trecho <em>\"considerado um <strong>grande</strong> mestre pelos aprendizes\"</em> emprega o adjetivo anteposto ao substantivo. Caso o autor alterasse a ordem para <em>\"um mestre <strong>grande</strong>\"</em>, ocorreria mudança semântica porque:",
+        options: [
+          { letter: "A", text: "O termo 'grande' deixaria de ser adjetivo e passaria a ser conjunção." },
+          { letter: "B", text: "A frase perderia a concordância nominal com o substantivo 'mestre'." },
+          { letter: "C", text: "O sentido permaneceria idêntico, pois a posição do adjetivo nunca altera o significado em português." },
+          { letter: "D", text: "Anteposto ('grande mestre'), o adjetivo assume valor figurado de admiração/notabilidade; posposto ('mestre grande'), tende ao sentido literal de estatura ou porte físico." },
+          { letter: "E", text: "Posposto, o adjetivo passaria a indicar que o mestre tem pouca experiência no ofício." }
+        ],
+        answer: "D",
+        explanations: {
+          A: "Incorreta. Em ambas as posições, 'grande' permanece na classe dos adjetivos.",
+          B: "Incorreta. A concordância permanece perfeita ('mestre grande' — masculino singular).",
+          C: "Incorreta. Em português, vários adjetivos mudam de sentido conforme a posição (ex.: velho amigo ≠ amigo velho; pobre homem ≠ homem pobre; grande mestre ≠ mestre grande).",
+          D: "Correta! Antes do substantivo ('grande mestre'), expressa valor subjetivo/figurado (excelente, admirável); depois ('mestre grande'), expressa característica física/objetiva (alto, corpulento).",
+          E: "Incorreta. 'Grande' posposto remete a tamanho físico, não a falta de experiência."
+        }
+      },
+      {
+        id: 4,
+        textId: "T1",
+        pillar: 4,
+        pillarLabel: "Pilar 4 • Verbos: Tempos, Modos e Vozes",
+        stem: "Compare os dois verbos destacados no 2º parágrafo do Texto I: <em>\"meu avô <strong>limpava</strong> cada engrenagem com paciência\"</em> e <em>\"o artesão <strong>consertou</strong> um relógio de parede de 1920\"</em>. Quanto aos tempos verbais do modo indicativo e seus valores semânticos no texto, assinale a alternativa correta:",
+        options: [
+          { letter: "A", text: "'Limpava' está no futuro do pretérito (hipótese) e 'consertou' no presente do indicativo." },
+          { letter: "B", text: "'Limpava' está no pretérito imperfeito, indicando ação habitual/contínua no passado; 'consertou' está no pretérito perfeito, indicando ação pontual e concluída." },
+          { letter: "C", text: "Ambos estão no pretérito mais-que-perfeito, indicando fatos anteriores a outro passado." },
+          { letter: "D", text: "'Limpava' indica um fato único e encerrado ontem, enquanto 'consertou' expressa um costume antigo." },
+          { letter: "E", text: "'Limpava' pertence ao modo subjuntivo e 'consertou' pertence ao modo imperativo." }
+        ],
+        answer: "B",
+        explanations: {
+          A: "Incorreta. Futuro do pretérito seria 'limparia' e presente seria 'conserta'.",
+          B: "Correta! O pretérito imperfeito ('limpava') retrata uma rotina frequente na infância do narrador; o pretérito perfeito ('consertou') marca um evento específico e acabado ('ontem mesmo').",
+          C: "Incorreta. Pretérito mais-que-perfeito seria 'limpara' e 'consertara'.",
+          D: "Incorreta. Inverteu exatamente os valores dos dois tempos verbais.",
+          E: "Incorreta. Ambos estão no modo indicativo (expressam fatos dados como reais)."
+        }
+      },
+
+      // ---------- TEXTO II (Q5 a Q8) ----------
+      {
+        id: 5,
+        textId: "T2",
+        pillar: 1,
+        pillarLabel: "Pilar 1 • Estrutura e Formação",
+        stem: "No 1º parágrafo do Texto II, o substantivo destacado <strong>\"planalto\"</strong> originou-se da união de dois radicais (<em>plano + alto</em>) com alteração fonética (perda da vogal final de <em>plano</em>). Esse processo de formação de palavras classifica-se como:",
+        options: [
+          { letter: "A", text: "Derivação sufixal." },
+          { letter: "B", text: "Composição por justaposição." },
+          { letter: "C", text: "Derivação imprópria." },
+          { letter: "D", text: "Hibridismo por abreviação." },
+          { letter: "E", text: "Composição por aglutinação." }
+        ],
+        answer: "E",
+        explanations: {
+          A: "Incorreta. Derivação sufixal ocorre com apenas um radical + sufixo (ex.: florista, pedreiro).",
+          B: "Incorreta. Na justaposição, os radicais se unem sem perda de letras ou fonemas (ex.: girassol, pé de moleque, passatempo).",
+          C: "Incorreta. Derivação imprópria é a mudança de classe gramatical sem alterar a forma da palavra.",
+          D: "Incorreta. 'Plano' e 'alto' têm ambos origem latina e não houve redução vocabular tipo 'foto' ou 'cine'.",
+          E: "Correta! Na composição por aglutinação, os radicais se fundem com alteração/perda fonética e um único acento tônico: plano + alto → planalto (como em aguardente e embora)."
+        }
+      },
+      {
+        id: 6,
+        textId: "T2",
+        pillar: 3,
+        pillarLabel: "Pilar 3 • Adjetivos e Pronomes",
+        stem: "No início do Texto II — <em>\"<strong>Muitos</strong> ainda imaginam a caatinga como um território árido e sem diversidade biológica\"</em> —, a palavra destacada substitui um substantivo e refere-se à 3ª pessoa do discurso de forma vaga e imprecisa. Ela classifica-se morfologicamente como:",
+        options: [
+          { letter: "A", text: "Pronome indefinido." },
+          { letter: "B", text: "Advérbio de intensidade." },
+          { letter: "C", text: "Pronome demonstrativo." },
+          { letter: "D", text: "Numeral cardinal." },
+          { letter: "E", text: "Adjetivo pátrio." }
+        ],
+        answer: "A",
+        explanations: {
+          A: "Correta! 'Muitos' ocupa o lugar de um substantivo (equivale a 'muitas pessoas') e expressa quantidade indeterminada, sendo pronome indefinido (especificamente pronome indefinido substantivo).",
+          B: "Incorreta. O advérbio 'muito' é invariável e modifica verbos, adjetivos ou outros advérbios (ex.: 'choveu muito'). Aqui está flexionado no plural e exerce função de sujeito.",
+          C: "Incorreta. Pronomes demonstrativos situam seres no tempo, no espaço ou no texto (este, esse, aquele).",
+          D: "Incorreta. Numerais cardinais indicam quantidade exata (dois, dez, cem), não imprecisa.",
+          E: "Incorreta. Adjetivo pátrio indica nacionalidade ou naturalidade (brasileiro, nordestino)."
+        }
+      },
+      {
+        id: 7,
+        textId: "T2",
+        pillar: 4,
+        pillarLabel: "Pilar 4 • Verbos: Tempos, Modos e Vozes",
+        stem: "Releia o 2º parágrafo do Texto II: <em>\"acumulam água em tecidos internos, de modo que a vegetação <strong>sobreviva</strong> até o retorno das chuvas.\"</em> A forma verbal destacada está flexionada no:",
+        options: [
+          { letter: "A", text: "Presente do indicativo, expressando uma certeza absoluta já ocorrida." },
+          { letter: "B", text: "Pretérito perfeito do indicativo, marcando ação encerrada no passado." },
+          { letter: "C", text: "Modo imperativo afirmativo, indicando uma ordem direta às plantas." },
+          { letter: "D", text: "Presente do subjuntivo, expressando finalidade/possibilidade ligada à ação principal." },
+          { letter: "E", text: "Futuro do subjuntivo, equivalente a 'quando a vegetação sobreviver'." }
+        ],
+        answer: "D",
+        explanations: {
+          A: "Incorreta. O presente do indicativo seria 'sobrevive'.",
+          B: "Incorreta. O pretérito perfeito do indicativo seria 'sobreviveu'.",
+          C: "Incorreta. Não há interlocutor recebendo ordem ou pedido no trecho; a forma integra uma oração subordinada introduzida por 'de modo que'.",
+          D: "Correta! '(Que) a vegetação sobreviva' está no presente do subjuntivo, modo empregado para expressar finalidade, hipótese ou eventualidade.",
+          E: "Incorreta. O futuro do subjuntivo seria 'sobreviver'."
+        }
+      },
+      {
+        id: 8,
+        textId: "T2",
+        pillar: 5,
+        pillarLabel: "Pilar 5 • Classes Invariáveis",
+        stem: "Observe o trecho do 2º parágrafo do Texto II: <em>\"muitas espécies desenvolvem raízes <strong>bastante</strong> profundas para alcançar a umidade oculta no subsolo.\"</em> Segundo a norma-padrão, o termo destacado manteve-se no singular (sem concordar com <em>raízes profundas</em>) porque, nesse contexto, ele é um(a):",
+        options: [
+          { letter: "A", text: "Pronome indefinido adjetivo, que nunca aceita flexão de plural em português." },
+          { letter: "B", text: "Advérbio de intensidade modificando o adjetivo 'profundas', sendo, portanto, invariável." },
+          { letter: "C", text: "Substantivo abstrato que funciona como sujeito da oração." },
+          { letter: "D", text: "Preposição acidental que liga dois verbos no infinitivo." },
+          { letter: "E", text: "Adjetivo invariável sinônimo de 'suficientes', que deveria obrigatoriamente ir para o plural." }
+        ],
+        answer: "B",
+        explanations: {
+          A: "Incorreta. Quando 'bastante' acompanha um substantivo como pronome indefinido/adjetivo (= muitos/suficientes), ele VARIA: 'bastantes raízes'.",
+          B: "Correta! Modificando o adjetivo 'profundas' (equivale a 'muito profundas'), 'bastante' atua como advérbio de intensidade e, como todo advérbio, é invariável.",
+          C: "Incorreta. Não exerce papel de substantivo nem de sujeito.",
+          D: "Incorreta. Não conecta termos como preposição; intensifica um adjetivo.",
+          E: "Incorreta. O trecho já está perfeitamente correto no singular; colocar 'bastantes profundas' seria erro gramatical."
+        }
+      },
+
+      // ---------- TEXTO III (Q9 a Q12) ----------
+      {
+        id: 9,
+        textId: "T3",
+        pillar: 2,
+        pillarLabel: "Pilar 2 • Substantivos, Artigos e Numerais",
+        stem: "No 3º parágrafo do Texto III — <em>\"conquistou o <strong>terceiro</strong> lugar em uma mostra estadual de inovação e já movimentou o <strong>dobro</strong> de encomendas previsto\"</em> —, os numerais destacados classificam-se, respectivamente, como:",
+        options: [
+          { letter: "A", text: "Cardinal e fracionário." },
+          { letter: "B", text: "Fracionário e ordinal." },
+          { letter: "C", text: "Multiplicativo e cardinal." },
+          { letter: "D", text: "Ordinal e fracionário." },
+          { letter: "E", text: "Ordinal e multiplicativo." }
+        ],
+        answer: "E",
+        explanations: {
+          A: "Incorreta. Cardinais expressam contagem exata (três) e fracionários expressam divisão (um terço, metade).",
+          B: "Incorreta. Inverteu e trocou multiplicativo por fracionário.",
+          C: "Incorreta. 'Terceiro' indica posição em série, não multiplicação.",
+          D: "Incorreta. 'Dobro' expressa multiplicação por dois, e não divisão/fração.",
+          E: "Correta! 'Terceiro' indica ordem/posição (numeral ordinal) e 'dobro' indica aumento proporcional multiplicado por dois (numeral multiplicativo)."
+        }
+      },
+      {
+        id: 10,
+        textId: "T3",
+        pillar: 3,
+        pillarLabel: "Pilar 3 • Adjetivos e Pronomes",
+        stem: "Releia o 2º parágrafo do Texto III: <em>\"a equipe criou um painel <strong>facílimo</strong> de navegar até por quem nunca havia vendido pela internet.\"</em> Em relação à flexão de grau dos adjetivos, a forma <strong>\"facílimo\"</strong> está empregada no grau:",
+        options: [
+          { letter: "A", text: "Comparativo de superioridade." },
+          { letter: "B", text: "Superlativo relativo de superioridade." },
+          { letter: "C", text: "Superlativo absoluto sintético." },
+          { letter: "D", text: "Superlativo absoluto analítico." },
+          { letter: "E", text: "Comparativo de igualdade." }
+        ],
+        answer: "C",
+        explanations: {
+          A: "Incorreta. Comparativo de superioridade exige comparação entre dois elementos ('mais fácil do que...').",
+          B: "Incorreta. Superlativo relativo destacaria o painel em relação a um conjunto ('o mais fácil de todos').",
+          C: "Correta! 'Facílimo' eleva a qualidade do adjetivo 'fácil' ao grau máximo em uma única palavra (por meio do sufixo '-ílimo'), sem comparação com outros seres: superlativo absoluto sintético.",
+          D: "Incorreta. Superlativo absoluto analítico usa um advérbio de intensidade + adjetivo ('muito fácil').",
+          E: "Incorreta. Comparativo de igualdade seria 'tão fácil quanto'."
+        }
+      },
+      {
+        id: 11,
+        textId: "T3",
+        pillar: 4,
+        pillarLabel: "Pilar 4 • Verbos: Tempos, Modos e Vozes",
+        stem: "Observe a oração do 1º parágrafo do Texto III: <em>\"O aplicativo <strong>foi desenvolvido</strong> pelos estudantes do curso técnico.\"</em> Essa construção encontra-se na <strong>voz passiva analítica</strong>. Assinale a alternativa que transpõe corretamente a frase para a <strong>voz ativa</strong>, preservando o mesmo tempo e modo verbais:",
+        options: [
+          { letter: "A", text: "Os estudantes do curso técnico desenvolveram o aplicativo." },
+          { letter: "B", text: "Os estudantes do curso técnico desenvolviam o aplicativo." },
+          { letter: "C", text: "Os estudantes do curso técnico desenvolverão o aplicativo." },
+          { letter: "D", text: "Desenvolveu-se o aplicativo pelos estudantes do curso técnico." },
+          { letter: "E", text: "Os estudantes do curso técnico têm desenvolvido o aplicativo." }
+        ],
+        answer: "A",
+        explanations: {
+          A: "Correta! O agente da passiva ('pelos estudantes do curso técnico') passa a sujeito ativo; o sujeito paciente ('O aplicativo') passa a objeto direto; e o auxiliar 'foi' (pretérito perfeito do indicativo) define o tempo do verbo principal na voz ativa: 'desenvolveram'.",
+          B: "Incorreta. 'Desenvolviam' está no pretérito imperfeito (corresponderia a 'era desenvolvido').",
+          C: "Incorreta. 'Desenvolverão' está no futuro do presente (corresponderia a 'será desenvolvido').",
+          D: "Incorreta. 'Desenvolveu-se o aplicativo' é voz passiva sintética (pronominal), e não voz ativa.",
+          E: "Incorreta. Alterou o tempo verbal simples para locução verbal de aspecto contínuo."
+        }
+      },
+      {
+        id: 12,
+        textId: "T3",
+        pillar: 5,
+        pillarLabel: "Pilar 5 • Classes Invariáveis",
+        stem: "No 2º parágrafo do Texto III — <em>\"A ferramenta foi construída <strong>com</strong> códigos abertos <strong>para</strong> facilitar o cadastro de hortaliças\"</em> —, as preposições destacadas estabelecem, respectivamente, relações semânticas de:",
+        options: [
+          { letter: "A", text: "Companhia e lugar." },
+          { letter: "B", text: "Causa e posse." },
+          { letter: "C", text: "Oposição e tempo." },
+          { letter: "D", text: "Origem e assunto." },
+          { letter: "E", text: "Meio/instrumento e finalidade." }
+        ],
+        answer: "E",
+        explanations: {
+          A: "Incorreta. 'Códigos abertos' não são pessoas em companhia, nem 'facilitar o cadastro' indica lugar.",
+          B: "Incorreta. Nenhuma das duas preposições indica posse ou motivo anterior.",
+          C: "Incorreta. Não há contraste nem marcação temporal nos termos regidos.",
+          D: "Incorreta. 'Para facilitar' expressa objetivo futuro, não assunto.",
+          E: "Correta! 'Com códigos abertos' indica o meio/recurso utilizado na construção; 'para facilitar...' indica o objetivo/finalidade da ferramenta."
+        }
+      },
+
+      // ---------- TEXTO IV (Q13 a Q16) ----------
+      {
+        id: 13,
+        textId: "T4",
+        pillar: 1,
+        pillarLabel: "Pilar 1 • Estrutura e Formação",
+        stem: "No 1º parágrafo do Texto IV, o substantivo destacado <strong>\"resgate\"</strong> (em <em>\"O <strong>resgate</strong> da atenção plena\"</em>) designa uma ação e formou-se pela redução da terminação do verbo <em>resgatar</em>. Esse processo morfológico é conhecido como:",
+        options: [
+          { letter: "A", text: "Derivação prefixal." },
+          { letter: "B", text: "Derivação regressiva (formação deverbal)." },
+          { letter: "C", text: "Composição por aglutinação." },
+          { letter: "D", text: "Onomatopeia." },
+          { letter: "E", text: "Siglonimização." }
+        ],
+        answer: "B",
+        explanations: {
+          A: "Incorreta. Não houve acréscimo de prefixo.",
+          B: "Correta! Na derivação regressiva (ou deverbal), elimina-se a terminação verbal ('-ar') para criar um substantivo abstrato que nomeia a ação: resgatar → resgate (assim como combater → combate, buscar → busca).",
+          C: "Incorreta. Não há união de dois radicais.",
+          D: "Incorreta. Onomatopeia imita sons da natureza ou de objetos (ex.: tique-taque, zumbido).",
+          E: "Incorreta. Siglas reúnem letras iniciais de expressões (ex.: IFPE, UPE, SUS)."
+        }
+      },
+      {
+        id: 14,
+        textId: "T4",
+        pillar: 2,
+        pillarLabel: "Pilar 2 • Substantivos, Artigos e Numerais",
+        stem: "No 2º parágrafo do Texto IV, aparece o substantivo composto pluralizado <strong>\"obras-primas\"</strong> (substantivo + adjetivo: ambos variam). Assinale a alternativa em que <strong>TODOS</strong> os substantivos compostos estão corretamente flexionados no plural de acordo com a norma-padrão:",
+        options: [
+          { letter: "A", text: "guardas-chuvas — beijas-flores — segunda-feiras." },
+          { letter: "B", text: "obra-primas — guardas-chuva — segundas-feiras." },
+          { letter: "C", text: "obras-primas — guarda-chuvas — segundas-feiras." },
+          { letter: "D", text: "obras-prima — beija-flores — segunda-feiras." },
+          { letter: "E", text: "guardas-chuvas — obras-primas — segunda-feiras." }
+        ],
+        answer: "C",
+        explanations: {
+          A: "Incorreta. Os verbos 'guarda' e 'beija' não vão para o plural (correto: guarda-chuvas, beija-flores), e em 'segunda-feira' ambos variam (segundas-feiras).",
+          B: "Incorreta. O correto é 'obras-primas' e 'guarda-chuvas'.",
+          C: "Correta! 'Obras-primas' (substantivo + adjetivo: ambos variam), 'guarda-chuvas' (verbo + substantivo: só o segundo varia) e 'segundas-feiras' (numeral + substantivo: ambos variam).",
+          D: "Incorreta. Faltou flexionar o segundo elemento em 'obras-primas' e o primeiro em 'segundas-feiras'.",
+          E: "Incorreta. 'Guardas-chuvas' (verbo não varia) e 'segunda-feiras' (numeral deve variar) estão incorretos."
+        }
+      },
+      {
+        id: 15,
+        textId: "T4",
+        pillar: 5,
+        pillarLabel: "Pilar 5 • Classes Invariáveis",
+        stem: "Releia o início do 2º parágrafo do Texto IV: <em>\"<strong>Todavia</strong>, neurocientistas alertam que os momentos de ócio aparente são essenciais para consolidar memórias\"</em>. A palavra destacada classifica-se morfologicamente como:",
+        options: [
+          { letter: "A", text: "Advérbio de tempo, indicando simultaneidade." },
+          { letter: "B", text: "Preposição essencial, ligando dois substantivos." },
+          { letter: "C", text: "Conjunção coordenativa conclusiva, equivalente a 'portanto'." },
+          { letter: "D", text: "Conjunção coordenativa adversativa, expressando oposição ou ressalva." },
+          { letter: "E", text: "Interjeição de espanto diante da descoberta científica." }
+        ],
+        answer: "D",
+        explanations: {
+          A: "Incorreta. 'Todavia' não marca tempo; opõe argumentos entre parágrafos.",
+          B: "Incorreta. Preposições essenciais são a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás.",
+          C: "Incorreta. Conjunções conclusivas são 'portanto', 'logo', 'assim', 'por conseguinte'.",
+          D: "Correta! 'Todavia' é conjunção coordenativa adversativa (sinônima de 'mas', 'porém', 'contudo', 'entretanto'), contrapondo o hábito de fugir do tédio à sua importância neurológica.",
+          E: "Incorreta. Interjeições exprimem emoções súbitas (ah!, puxa!, ufa!)."
+        }
+      },
+      {
+        id: 16,
+        textId: "T4",
+        pillar: 6,
+        pillarLabel: "Pilar 6 • Morfologia no Texto",
+        stem: "No 3º parágrafo do Texto IV — <em>\"Às vezes, o <strong>caminhar</strong> sem pressa por uma praça arborizada devolve à mente o fôlego criativo\"</em> —, a palavra destacada, originalmente um verbo no infinitivo, passa a atuar como substantivo por vir determinada pelo artigo definido <em>\"o\"</em>. Esse fenômeno morfológico recebe o nome de:",
+        options: [
+          { letter: "A", text: "Derivação parassintética." },
+          { letter: "B", text: "Composição por justaposição." },
+          { letter: "C", text: "Flexão de grau superlativo." },
+          { letter: "D", text: "Voz reflexiva do infinitivo." },
+          { letter: "E", text: "Derivação imprópria (ou substantivação)." }
+        ],
+        answer: "E",
+        explanations: {
+          A: "Incorreta. Não houve acréscimo simultâneo de prefixo e sufixo.",
+          B: "Incorreta. Não houve junção de dois radicais.",
+          C: "Incorreta. Não há indicação de grau de adjetivo.",
+          D: "Incorreta. Não há pronome reflexivo ('se') nem função verbal ativa; o termo é o núcleo do sujeito substantivado.",
+          E: "Correta! Na derivação imprópria (ou conversão), a palavra muda de classe gramatical sem sofrer alteração em sua forma — aqui, o verbo 'caminhar' foi substantivado pelo artigo 'o'."
+        }
+      },
+
+      // ---------- TEXTO V (Q17 a Q20) ----------
+      {
+        id: 17,
+        textId: "T5",
+        pillar: 1,
+        pillarLabel: "Pilar 1 • Estrutura e Formação",
+        stem: "Analise a estrutura mórfica da forma verbal destacada no 1º parágrafo do Texto V: <strong>\"voltávamos\"</strong> (<em>volt- + -á- + -va- + -mos</em>). Os morfemas <strong>\"-va-\"</strong> e <strong>\"-mos\"</strong> classificam-se, respectivamente, como:",
+        options: [
+          { letter: "A", text: "Prefixo e sufixo nominal." },
+          { letter: "B", text: "Desinência modo-temporal e desinência número-pessoal." },
+          { letter: "C", text: "Vogal temática e radical." },
+          { letter: "D", text: "Consoante de ligação e vogal de ligação." },
+          { letter: "E", text: "Radical secundário e desinência de gênero." }
+        ],
+        answer: "B",
+        explanations: {
+          A: "Incorreta. Não há prefixo nem sufixo formador de nova palavra; trata-se de flexões verbais.",
+          B: "Correta! Em 'voltávamos': 'volt-' é o radical; '-á-' é a vogal temática (1ª conjugação); '-va-' é a desinência modo-temporal (pretérito imperfeito do indicativo); e '-mos' é a desinência número-pessoal (1ª pessoa do plural).",
+          C: "Incorreta. O radical é 'volt-' e a vogal temática é '-á-'.",
+          D: "Incorreta. Vogais/consoantes de ligação não carregam significado gramatical de tempo ou pessoa (ex.: o '-t-' em 'cafeteira').",
+          E: "Incorreta. Verbos em formas finitas não recebem desinência de gênero (masculino/feminino)."
+        }
+      },
+      {
+        id: 18,
+        textId: "T5",
+        pillar: 4,
+        pillarLabel: "Pilar 4 • Verbos: Tempos, Modos e Vozes",
+        stem: "Releia o 2º parágrafo do Texto V: <em>\"<strong>Observando</strong> o relógio antigo da plataforma, ela notou um bilhete <strong>esquecido</strong> junto à alça da bagagem.\"</em> As formas nominais do verbo destacadas classificam-se, respectivamente, como:",
+        options: [
+          { letter: "A", text: "Infinitivo pessoal e gerúndio." },
+          { letter: "B", text: "Particípio e infinitivo impessoal." },
+          { letter: "C", text: "Gerúndio e infinitivo impessoal." },
+          { letter: "D", text: "Gerúndio (indicando ação em curso) e particípio (com valor adjetivo)." },
+          { letter: "E", text: "Presente do indicativo e pretérito perfeito do indicativo." }
+        ],
+        answer: "D",
+        explanations: {
+          A: "Incorreta. Infinitivo termina em '-r' ('observar').",
+          B: "Incorreta. Inverteu e trocou gerúndio por infinitivo.",
+          C: "Incorreta. 'Esquecido' termina em '-ido' (particípio), não em '-r' (infinitivo).",
+          D: "Correta! 'Observando' (terminação '-ndo') é gerúndio, expressando ação simultânea; 'esquecido' (terminação '-ido') é particípio atuando com valor adjetivo ao caracterizar o substantivo 'bilhete'.",
+          E: "Incorreta. Formas nominais não são tempos conjugados do modo indicativo."
+        }
+      },
+      {
+        id: 19,
+        textId: "T5",
+        pillar: 6,
+        pillarLabel: "Pilar 6 • Morfologia no Texto",
+        stem: "Observe o emprego das palavras destacadas no 2º parágrafo do Texto V: <em>\"Estava <strong>meio</strong> cansada da viagem, mas abriu o bolso lateral e encontrou <strong>meia</strong> folha de caderno dobrada\"</em>. A diferença de flexão entre <strong>\"meio\"</strong> e <strong>\"meia\"</strong> justifica-se porque eles pertencem, respectivamente, às classes de:",
+        options: [
+          { letter: "A", text: "Substantivo masculino e adjetivo feminino." },
+          { letter: "B", text: "Numeral fracionário e advérbio de modo." },
+          { letter: "C", text: "Advérbio de intensidade (invariável, equivalente a 'um pouco') e numeral fracionário (variável, equivalente a 'metade')." },
+          { letter: "D", text: "Adjetivo invariável e pronome indefinido." },
+          { letter: "E", text: "Conjunção integrante e substantivo concreto." }
+        ],
+        answer: "C",
+        explanations: {
+          A: "Incorreta. Nenhum dos dois funciona como substantivo (como ocorreria em 'o meio ambiente' ou 'calçou a meia').",
+          B: "Incorreta. Inverteu as classificações das duas ocorrências.",
+          C: "Correta! Em 'meio cansada', 'meio' modifica o adjetivo 'cansada' (= um pouco cansada), portanto é advérbio de intensidade e fica invariável. Em 'meia folha', 'meia' acompanha o substantivo 'folha' (= metade de uma folha), sendo numeral fracionário e concordando no feminino.",
+          D: "Incorreta. 'Meio' não é adjetivo aqui, e 'meia' indica fração exata (1/2), não indefinição.",
+          E: "Incorreta. Não há valor conjuntivo nem referência à peça de vestuário."
+        }
+      },
+      {
+        id: 20,
+        textId: "T5",
+        pillar: 6,
+        pillarLabel: "Pilar 6 • Morfologia no Texto",
+        stem: "Releia o período final do Texto V: <em>\"A mala <strong>que</strong> (1) descansava sobre o banco de madeira revelou <strong>que</strong> (2) seu avô nunca havia deixado de escrever pequenas mensagens de boas-vindas.\"</em> As ocorrências da palavra <strong>\"que\"</strong> em (1) e (2) classificam-se morfologicamente, respectivamente, como:",
+        options: [
+          { letter: "A", text: "Pronome relativo (retoma 'A mala') e conjunção subordinativa integrante (introduz o complemento de 'revelou')." },
+          { letter: "B", text: "Conjunção integrante e pronome relativo." },
+          { letter: "C", text: "Pronome interrogativo e advérbio de intensidade." },
+          { letter: "D", text: "Preposição acidental e conjunção coordenativa aditiva." },
+          { letter: "E", text: "Partícula expletiva (de realce) em ambas as ocorrências." }
+        ],
+        answer: "A",
+        explanations: {
+          A: "Correta! Em (1), 'que' substitui e retoma o antecedente 'A mala' (= A mala A QUAL descansava...), sendo pronome relativo. Em (2), 'que' não retoma substantivo, mas liga a oração subordinada ao verbo 'revelou' (= revelou ISSO), sendo conjunção subordinativa integrante.",
+          B: "Incorreta. Inverteu exatamente a ordem das duas classificações.",
+          C: "Incorreta. Não há pergunta nem intensificação de adjetivo/advérbio (como em 'Que lindo!').",
+          D: "Incorreta. Nenhuma das ocorrências atua como preposição ou soma coordenativa.",
+          E: "Incorreta. Nenhum dos dois 'que' pode ser retirado sem destruir a estrutura gramatical da frase (diferente da partícula de realce em 'Quase que eu caio')."
+        }
+      }
+    ];
+
+    // ============================================================
+    // ESTADO GLOBAL DO SIMULADO
+    // ============================================================
+    const state = {
+      mode: 'exam',       // 'exam' | 'study'
+      finished: false,
+      selected: {},       // { qId: "A" }
+      checked: {},        // { qId: true }
+      eliminated: {},     // { "1-A": true }
+      flagged: {},        // { qId: true }
+      seconds: 0,
+      timerRunning: false,
+      timerInterval: null
+    };
+
+    // ============================================================
+    // CRONÔMETRO
+    // ============================================================
+    function formatTime(totalSec) {
+      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      const formatted = formatTime(state.seconds);
+      document.getElementById('header-timer').textContent = formatted;
+      document.getElementById('sticky-timer').textContent = formatted;
+      document.getElementById('diag-time').textContent = formatted;
+    }
+
+    function startTimer() {
+      if (state.timerRunning) return;
+      state.timerRunning = true;
+      document.getElementById('timer-toggle-btn').textContent = 'Pausar';
+      state.timerInterval = setInterval(() => {
+        state.seconds++;
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (!state.timerRunning) return;
+      state.timerRunning = false;
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+      document.getElementById('timer-toggle-btn').textContent = 'Retomar';
+    }
+
+    function toggleTimer() {
+      if (state.timerRunning) pauseTimer();
+      else startTimer();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      state.seconds = 0;
+      document.getElementById('timer-toggle-btn').textContent = 'Iniciar';
+      updateTimerUI();
+    }
+
+    // ============================================================
+    // MODO DE PROVA (PROVA REAL vs TREINO)
+    // ============================================================
+    function setMode(newMode) {
+      state.mode = newMode;
+      const examBtn = document.getElementById('btn-mode-exam');
+      const studyBtn = document.getElementById('btn-mode-study');
+      const desc = document.getElementById('mode-description');
+
+      if (newMode === 'exam') {
+        examBtn.className = 'mode-active px-3.5 py-2 rounded-xl border text-xs font-bold transition';
+        studyBtn.className = 'mode-inactive px-3.5 py-2 rounded-xl border text-xs font-bold transition';
+        desc.innerHTML = '<strong>Modo Prova Real:</strong> os pilares ficam ocultos para evitar pistas e o gabarito comentado é liberado ao finalizar o simulado.';
+      } else {
+        studyBtn.className = 'mode-active px-3.5 py-2 rounded-xl border text-xs font-bold transition';
+        examBtn.className = 'mode-inactive px-3.5 py-2 rounded-xl border text-xs font-bold transition';
+        desc.innerHTML = '<strong>Modo Treino:</strong> você vê o pilar de cada questão e pode conferir o gabarito comentado questão por questão.';
+      }
+
+      QUESTIONS.forEach(q => {
+        const checkBtn = document.getElementById(`check-btn-${q.id}`);
+        const pillarTag = document.getElementById(`pillar-tag-${q.id}`);
+        if (checkBtn) {
+          if (newMode === 'study' && !state.checked[q.id]) {
+            checkBtn.classList.remove('hidden');
+          } else if (newMode === 'exam' && !state.checked[q.id]) {
+            checkBtn.classList.add('hidden');
+          }
+        }
+        if (pillarTag) {
+          if (newMode === 'study' || state.checked[q.id]) {
+            pillarTag.classList.remove('hidden');
+          } else {
+            pillarTag.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    // ============================================================
+    // RENDERIZAÇÃO DO CARTÃO-RESPOSTA (1 A 20)
+    // ============================================================
+    function renderAnswerSheet() {
+      const grid = document.getElementById('answer-sheet-grid');
+      grid.innerHTML = '';
+
+      QUESTIONS.forEach(q => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          const card = document.getElementById(`question-card-${q.id}`);
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        const chosen = state.selected[q.id];
+        const isChecked = state.checked[q.id];
+        const isFlagged = state.flagged[q.id];
+
+        let classes = 'h-10 rounded-xl border text-xs font-extrabold transition flex flex-col items-center justify-center leading-none relative ';
+        let sub = chosen ? chosen : '—';
+
+        if (isChecked) {
+          if (chosen === q.answer) {
+            classes += 'bg-emerald-500 text-white border-emerald-600 shadow-sm';
+          } else {
+            classes += 'bg-rose-500 text-white border-rose-600 shadow-sm';
+          }
+        } else if (isFlagged) {
+          classes += 'bg-amber-100 text-amber-950 border-amber-400 ring-2 ring-amber-200';
+        } else if (chosen) {
+          classes += 'bg-indigo-600 text-white border-indigo-700 shadow-sm';
+        } else {
+          classes += 'bg-slate-50 text-slate-600 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50';
+        }
+
+        btn.className = classes;
+        btn.innerHTML = `
+                    <span>${q.id}</span>
+                    <span class="text-[10px] opacity-80 mt-0.5">${sub}</span>
+                `;
+        grid.appendChild(btn);
+      });
+    }
+
+    // ============================================================
+    // RENDERIZAÇÃO DOS TEXTOS-BASE E 20 QUESTÕES
+    // ============================================================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      TEXT_BLOCKS.forEach(tb => {
+        const textCard = document.createElement('article');
+        textCard.className = 'bg-slate-100/90 border border-slate-200 rounded-3xl p-6 md:p-7 space-y-3';
+        textCard.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-slate-900 text-white px-3 py-1 rounded-full">${tb.tag}</span>
+                        <span class="text-xs text-slate-500 font-medium">${tb.source}</span>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-extrabold text-slate-900">${tb.title}</h3>
+                    <div class="space-y-2.5 text-sm md:text-[15px] text-slate-700 leading-relaxed bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        ${tb.paragraphs.map(p => `<p>${p}</p>`).join('')}
+                    </div>
+                `;
+        container.appendChild(textCard);
+
+        const blockQuestions = QUESTIONS.filter(q => q.textId === tb.id);
+        blockQuestions.forEach(q => {
+          const qCard = document.createElement('div');
+          qCard.id = `question-card-${q.id}`;
+          qCard.className = 'bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-7 space-y-5 transition';
+
+          const optionsHtml = q.options.map(opt => `
+                        <div id="opt-wrap-${q.id}-${opt.letter}" class="flex items-stretch gap-2">
+                            <button
+                                type="button"
+                                onclick="selectOption(${q.id}, '${opt.letter}')"
+                                id="opt-btn-${q.id}-${opt.letter}"
+                                class="flex-1 text-left p-3.5 rounded-2xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition flex items-start gap-3 text-sm"
+                            >
+                                <span id="opt-badge-${q.id}-${opt.letter}" class="flex-shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center border border-slate-200">${opt.letter}</span>
+                                <span class="pt-0.5 text-slate-700 leading-snug">${opt.text}</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="toggleEliminate(${q.id}, '${opt.letter}')"
+                                id="elim-btn-${q.id}-${opt.letter}"
+                                title="Riscar alternativa eliminada"
+                                class="px-3 rounded-2xl border border-slate-200 text-xs font-bold text-slate-400 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50 transition flex-shrink-0"
+                            >
+                                Riscar
+                            </button>
+                        </div>
+                    `).join('');
+
+          qCard.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="bg-indigo-600 text-white text-xs font-black px-3 py-1 rounded-full">Questão ${q.id}</span>
+                                <span id="pillar-tag-${q.id}" class="${state.mode === 'study' ? '' : 'hidden'} text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-full">${q.pillarLabel}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onclick="toggleFlag(${q.id})"
+                                    id="flag-btn-${q.id}"
+                                    class="text-xs font-bold px-2.5 py-1 rounded-lg border border-slate-200 text-slate-500 hover:border-amber-400 hover:text-amber-700 hover:bg-amber-50 transition"
+                                >
+                                    ⚑ Revisar
+                                </button>
+                                <span id="status-badge-${q.id}" class="text-xs font-bold text-slate-400">Em branco</span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm md:text-base font-semibold text-slate-800 leading-relaxed">${q.stem}</p>
+
+                        <div class="space-y-2.5">
+                            ${optionsHtml}
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <button
+                                type="button"
+                                onclick="checkQuestion(${q.id})"
+                                id="check-btn-${q.id}"
+                                class="${state.mode === 'study' ? '' : 'hidden'} bg-slate-900 hover:bg-indigo-700 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-sm"
+                            >
+                                Conferir Questão ${q.id}
+                            </button>
+                            <a href="#painel-controle" class="text-xs font-bold text-slate-400 hover:text-indigo-700 transition ml-auto">
+                                Voltar ao Cartão-Resposta &uarr;
+                            </a>
+                        </div>
+
+                        <!-- Gabarito Comentado -->
+                        <div id="feedback-${q.id}" class="hidden fade-in rounded-2xl p-5 border text-sm space-y-3"></div>
+                    `;
+
+          container.appendChild(qCard);
+        });
+      });
+    }
+
+    // ============================================================
+    // INTERAÇÕES DAS QUESTÕES
+    // ============================================================
+    function selectOption(qId, letter) {
+      if (state.checked[qId]) return;
+
+      if (!state.timerRunning && state.seconds === 0) {
+        startTimer();
+      }
+
+      state.selected[qId] = letter;
+
+      const elimKey = `${qId}-${letter}`;
+      if (state.eliminated[elimKey]) {
+        state.eliminated[elimKey] = false;
+        updateEliminateUI(qId, letter);
+      }
+
+      const q = QUESTIONS.find(item => item.id === qId);
+      q.options.forEach(opt => {
+        const btn = document.getElementById(`opt-btn-${qId}-${opt.letter}`);
+        const badge = document.getElementById(`opt-badge-${qId}-${opt.letter}`);
+        if (opt.letter === letter) {
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-indigo-600', 'bg-indigo-50', 'ring-2', 'ring-indigo-200');
+          badge.classList.remove('bg-slate-100', 'text-slate-700', 'border-slate-200');
+          badge.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+        } else {
+          btn.classList.remove('border-indigo-600', 'bg-indigo-50', 'ring-2', 'ring-indigo-200');
+          btn.classList.add('border-slate-200');
+          badge.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+          badge.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
+        }
+      });
+
+      const statusBadge = document.getElementById(`status-badge-${qId}`);
+      statusBadge.textContent = `Marcada: ${letter}`;
+      statusBadge.className = 'text-xs font-bold text-indigo-600';
+
+      updateProgress();
+      renderAnswerSheet();
+    }
+
+    function toggleEliminate(qId, letter) {
+      if (state.checked[qId]) return;
+      const key = `${qId}-${letter}`;
+      state.eliminated[key] = !state.eliminated[key];
+
+      if (state.eliminated[key] && state.selected[qId] === letter) {
+        delete state.selected[qId];
+        const btn = document.getElementById(`opt-btn-${qId}-${letter}`);
+        const badge = document.getElementById(`opt-badge-${qId}-${letter}`);
+        btn.classList.remove('border-indigo-600', 'bg-indigo-50', 'ring-2', 'ring-indigo-200');
+        btn.classList.add('border-slate-200');
+        badge.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+        badge.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
+
+        const statusBadge = document.getElementById(`status-badge-${qId}`);
+        statusBadge.textContent = 'Em branco';
+        statusBadge.className = 'text-xs font-bold text-slate-400';
+        updateProgress();
+        renderAnswerSheet();
+      }
+
+      updateEliminateUI(qId, letter);
+    }
+
+    function updateEliminateUI(qId, letter) {
+      const key = `${qId}-${letter}`;
+      const btn = document.getElementById(`opt-btn-${qId}-${letter}`);
+      const elimBtn = document.getElementById(`elim-btn-${qId}-${letter}`);
+      if (state.eliminated[key]) {
+        btn.classList.add('option-eliminated');
+        elimBtn.textContent = 'Desfazer';
+        elimBtn.classList.add('bg-rose-50', 'text-rose-600', 'border-rose-300');
+      } else {
+        btn.classList.remove('option-eliminated');
+        elimBtn.textContent = 'Riscar';
+        elimBtn.classList.remove('bg-rose-50', 'text-rose-600', 'border-rose-300');
+      }
+    }
+
+    function toggleFlag(qId) {
+      if (state.checked[qId]) return;
+      state.flagged[qId] = !state.flagged[qId];
+      const btn = document.getElementById(`flag-btn-${qId}`);
+      if (state.flagged[qId]) {
+        btn.textContent = '⚑ Marcada';
+        btn.className = 'text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-400 bg-amber-100 text-amber-900 transition';
+      } else {
+        btn.textContent = '⚑ Revisar';
+        btn.className = 'text-xs font-bold px-2.5 py-1 rounded-lg border border-slate-200 text-slate-500 hover:border-amber-400 hover:text-amber-700 hover:bg-amber-50 transition';
+      }
+      renderAnswerSheet();
+    }
+
+    function checkQuestion(qId, silent = false) {
+      const q = QUESTIONS.find(item => item.id === qId);
+      const chosen = state.selected[qId];
+
+      if (!chosen && !silent) {
+        alert(`Selecione uma alternativa (A–E) na Questão ${qId} antes de conferir.`);
+        return;
+      }
+
+      state.checked[qId] = true;
+      state.flagged[qId] = false;
+      const isCorrect = chosen === q.answer;
+
+      const pillarTag = document.getElementById(`pillar-tag-${qId}`);
+      if (pillarTag) pillarTag.classList.remove('hidden');
+
+      const flagBtn = document.getElementById(`flag-btn-${qId}`);
+      if (flagBtn) flagBtn.classList.add('hidden');
+
+      q.options.forEach(opt => {
+        const btn = document.getElementById(`opt-btn-${qId}-${opt.letter}`);
+        const badge = document.getElementById(`opt-badge-${qId}-${opt.letter}`);
+        const elimBtn = document.getElementById(`elim-btn-${qId}-${opt.letter}`);
+
+        btn.classList.remove('option-eliminated', 'border-indigo-600', 'bg-indigo-50', 'ring-2', 'ring-indigo-200', 'hover:border-indigo-400', 'hover:bg-indigo-50/40');
+        elimBtn.disabled = true;
+        elimBtn.classList.add('opacity-30', 'cursor-not-allowed');
+
+        if (opt.letter === q.answer) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+          badge.className = 'flex-shrink-0 w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center border border-emerald-600';
+        } else if (opt.letter === chosen && !isCorrect) {
+          btn.classList.add('border-rose-500', 'bg-rose-50', 'ring-2', 'ring-rose-200');
+          badge.className = 'flex-shrink-0 w-7 h-7 rounded-lg bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center border border-rose-600';
+        } else {
+          btn.classList.add('border-slate-200', 'opacity-70');
+        }
+      });
+
+      const statusBadge = document.getElementById(`status-badge-${qId}`);
+      if (isCorrect) {
+        statusBadge.textContent = '✓ Acerto';
+        statusBadge.className = 'text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full';
+      } else if (!chosen) {
+        statusBadge.textContent = `Em branco (Gabarito: ${q.answer})`;
+        statusBadge.className = 'text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full';
+      } else {
+        statusBadge.textContent = `✕ Marcou ${chosen} (Gabarito: ${q.answer})`;
+        statusBadge.className = 'text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-full';
+      }
+
+      const checkBtn = document.getElementById(`check-btn-${qId}`);
+      if (checkBtn) {
+        checkBtn.classList.remove('hidden');
+        checkBtn.disabled = true;
+        checkBtn.textContent = 'Questão Corrigida';
+        checkBtn.className = 'bg-slate-200 text-slate-500 text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl cursor-not-allowed';
+      }
+
+      const feedback = document.getElementById(`feedback-${qId}`);
+      feedback.classList.remove('hidden');
+      feedback.className = `fade-in rounded-2xl p-5 border text-sm space-y-3 ${isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/60 border-rose-200'
+        }`;
+
+      const itemsHtml = q.options.map(opt => {
+        const isRightItem = opt.letter === q.answer;
+        return `
+                    <li class="p-2.5 rounded-xl ${isRightItem ? 'bg-emerald-100/80 border border-emerald-300 text-emerald-950 font-medium' : 'bg-white/80 border border-slate-200 text-slate-700'}">
+                        <strong class="${isRightItem ? 'text-emerald-800' : 'text-slate-800'}">${opt.letter})</strong> ${q.explanations[opt.letter]}
+                    </li>
+                `;
+      }).join('');
+
+      feedback.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="font-extrabold ${isCorrect ? 'text-emerald-900' : 'text-rose-900'}">
+                        ${isCorrect ? 'Excelente! Gabarito ' + q.answer : 'Gabarito oficial: Alternativa ' + q.answer}
+                    </p>
+                    <a href="./aula-1-4-teoria-fixacao.html#teoria" class="text-xs font-bold text-indigo-700 hover:underline">
+                        Revisar ${q.pillarLabel} na Teoria &rarr;
+                    </a>
+                </div>
+                <ul class="space-y-2 text-xs md:text-sm">${itemsHtml}</ul>
+            `;
+
+      updateProgress();
+      renderAnswerSheet();
+      renderDiagnosis();
+    }
+
+    function gradeAll() {
+      const unanswered = QUESTIONS.filter(q => !state.selected[q.id] && !state.checked[q.id]).length;
+      if (unanswered > 0 && !state.finished) {
+        const ok = confirm(`Você ainda tem ${unanswered} questão(ões) em branco. Deseja finalizar e corrigir o simulado mesmo assim?`);
+        if (!ok) return;
+      }
+
+      pauseTimer();
+      state.finished = true;
+
+      QUESTIONS.forEach(q => {
+        if (!state.checked[q.id]) {
+          checkQuestion(q.id, true);
+        }
+      });
+
+      const finishBtn = document.getElementById('finish-btn');
+      finishBtn.textContent = 'Simulado Corrigido — Ver Relatório Abaixo';
+      finishBtn.className = 'w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg transition text-base md:text-lg';
+
+      renderDiagnosis();
+      const diagEl = document.getElementById('diagnostico');
+      if (diagEl) diagEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetExam() {
+      state.finished = false;
+      state.selected = {};
+      state.checked = {};
+      state.eliminated = {};
+      state.flagged = {};
+      resetTimer();
+
+      const finishBtn = document.getElementById('finish-btn');
+      finishBtn.textContent = 'Finalizar Simulado e Gerar Relatório Completo';
+      finishBtn.className = 'w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg transition text-base md:text-lg';
+
+      renderQuiz();
+      updateProgress();
+      renderAnswerSheet();
+      renderDiagnosis();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ============================================================
+    // PROGRESSO E DIAGNÓSTICO POR PILAR (SEMPRE VISÍVEL)
+    // ============================================================
+    function updateProgress() {
+      const answeredCount = Object.keys(state.selected).length;
+      const total = QUESTIONS.length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      document.getElementById('header-progress').textContent = answeredCount;
+      document.getElementById('top-progress-bar').style.width = `${pct}%`;
+      document.getElementById('top-progress-pct').textContent = `${pct}%`;
+    }
+
+    function renderDiagnosis() {
+      const total = QUESTIONS.length;
+      const checkedIds = Object.keys(state.checked).map(Number);
+      let correctCount = 0;
+
+      checkedIds.forEach(id => {
+        const q = QUESTIONS.find(item => item.id === id);
+        if (state.selected[id] === q.answer) correctCount++;
+      });
+
+      const pct = checkedIds.length > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById('diag-score').textContent = `${correctCount}/${total}`;
+      document.getElementById('diag-pct').textContent = `${pct}%`;
+
+      const badge = document.getElementById('diag-badge');
+      const subtitle = document.getElementById('diag-subtitle');
+
+      if (checkedIds.length === 0) {
+        badge.textContent = 'Aguardando prova';
+        badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700';
+        subtitle.textContent = 'Finalize o simulado (ou confira questões no Modo Treino) para visualizar seu aproveitamento detalhado por habilidade.';
+      } else if (checkedIds.length < total) {
+        badge.textContent = `Parcial (${checkedIds.length}/${total})`;
+        badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700';
+        subtitle.textContent = `Você já corrigiu ${checkedIds.length} de ${total} questões. Complete o simulado para consolidar seu diagnóstico final.`;
+      } else if (pct >= 80) {
+        badge.textContent = 'Nível Aprovação';
+        badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        subtitle.textContent = `Excelente resultado (${correctCount}/${total} em ${formatTime(state.seconds)})! Você atingiu a meta IFPE / CAp-UPE e já pode avançar para o Tópico 1.5 (Sintaxe).`;
+      } else if (pct >= 60) {
+        badge.textContent = 'Quase na Meta';
+        badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+        subtitle.textContent = `Bom desempenho (${correctCount}/${total}), mas ainda abaixo dos 80%. Revise os pilares sinalizados em amarelo ou vermelho na Teoria 1.4 e tente bater a meta.`;
+      } else {
+        badge.textContent = 'Revisar Teoria';
+        badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800';
+        subtitle.textContent = `Você acertou ${correctCount}/${total}. Volte à ./aula-1-4-teoria-fixacao.html, releia os pilares com menor índice de acerto e refaça o simulado.`;
+      }
+
+      const grid = document.getElementById('pillar-grid');
+      grid.innerHTML = '';
+
+      PILLARS.forEach(p => {
+        const pillarQs = QUESTIONS.filter(q => q.pillar === p.id);
+        const pillarChecked = pillarQs.filter(q => state.checked[q.id]);
+        const pillarCorrect = pillarChecked.filter(q => state.selected[q.id] === q.answer).length;
+        const pillarTotal = pillarQs.length;
+        const pillarPct = pillarChecked.length > 0 ? Math.round((pillarCorrect / pillarTotal) * 100) : 0;
+
+        let barColor = 'bg-slate-300';
+        let statusText = 'Pendente';
+        let statusClass = 'text-slate-500 bg-slate-100';
+
+        if (pillarChecked.length > 0) {
+          if (pillarPct >= 80) {
+            barColor = 'bg-emerald-500';
+            statusText = 'Dominado';
+            statusClass = 'text-emerald-700 bg-emerald-100';
+          } else if (pillarPct >= 50) {
+            barColor = 'bg-amber-500';
+            statusText = 'Reforçar';
+            statusClass = 'text-amber-800 bg-amber-100';
+          } else {
+            barColor = 'bg-rose-500';
+            statusText = 'Prioridade';
+            statusClass = 'text-rose-700 bg-rose-100';
+          }
+        }
+
+        const qNumbers = pillarQs.map(q => `Q${q.id}`).join(', ');
+
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3';
+        card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-extrabold text-slate-900 text-sm">${p.name}</h3>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${statusClass}">${statusText}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">${p.short}</p>
+                        <p class="text-[11px] font-semibold text-slate-400 mt-1">Questões: ${qNumbers}</p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs font-bold text-slate-600">
+                            <span>Acertos: ${pillarCorrect}/${pillarTotal}</span>
+                            <span>${pillarChecked.length > 0 ? pillarPct + '%' : '—'}</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                            <div class="${barColor} h-2 rounded-full transition-all duration-300" style="width: ${pillarChecked.length > 0 ? Math.max(pillarPct, 8) : 0}%"></div>
+                        </div>
+                        <a href="./aula-1-4-teoria-fixacao.html#teoria" class="block text-center w-full mt-2 text-xs font-bold text-indigo-700 bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 py-1.5 rounded-xl transition">
+                            Revisar na Teoria 1.4 &rarr;
+                        </a>
+                    </div>
+                `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ============================================================
+    // INICIALIZAÇÃO
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderQuiz();
+      renderAnswerSheet();
+      updateProgress();
+      updateTimerUI();
+      renderDiagnosis();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tópico 1.5 (Parte 1) - Sintaxe: Período Simples e Composto | Teoria Completa + Fixação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.35s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] .chevron { transform: rotate(180deg); }
+        .chevron { transition: transform 0.25s ease; }
+        .tab-active {
+            background-color: #4f46e5;
+            color: #ffffff;
+            border-color: #4f46e5;
+        }
+        .tab-inactive {
+            background-color: #ffffff;
+            color: #334155;
+            border-color: #cbd5e1;
+        }
+        .tab-inactive:hover {
+            background-color: #eef2ff;
+            border-color: #818cf8;
+            color: #3730a3;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-16">
+
+    <!-- Header Padrão Dark Slate-900 -->
+    <header class="bg-slate-900 text-white p-6 md:p-8 shadow-xl rounded-b-3xl mb-6 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-48 h-48 bg-indigo-500 rounded-full opacity-30 blur-3xl"></div>
+        <div class="absolute left-1/3 -bottom-12 w-44 h-44 bg-emerald-500 rounded-full opacity-20 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto">
+            <div class="flex flex-wrap items-center gap-2.5 mb-6">
+                <a href="../index.html" class="inline-flex items-center text-slate-300 hover:text-white font-semibold transition-colors duration-200 text-xs md:text-sm bg-slate-800/80 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg border border-slate-700 w-fit">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Painel Inicial
+                </a>
+                <a href="./simulado-1-4-questoes-prova.html" class="inline-flex items-center text-slate-300 hover:text-white font-semibold transition-colors duration-200 text-xs md:text-sm bg-slate-800/80 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg border border-slate-700 w-fit">
+                    &larr; Simulado 1.4 (Morfologia)
+                </a>
+                <a href="./simulado-1-5-questoes-prova.html" class="inline-flex items-center text-emerald-300 hover:text-white font-semibold transition-colors duration-200 text-xs md:text-sm bg-slate-800/80 hover:bg-emerald-700 px-3.5 py-1.5 rounded-lg border border-slate-700 w-fit">
+                    Ir para Simulado 1.5 (Parte 2) &rarr;
+                </a>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Língua Portuguesa • 1.5</span>
+                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-2.5 py-1 rounded-full">Parte 1 de 2 • Teoria Completa + Fixação</span>
+                    </div>
+                    <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">Sintaxe: Período Simples e Período Composto</h1>
+                    <p class="text-slate-400 text-sm md:text-base font-medium mt-1">Guia Definitivo CAp/UPE &amp; IFPE • 6 Pilares Essenciais • Pegadinhas de Banca • 15 Questões de Fixação</p>
+                </div>
+
+                <div class="bg-slate-800/90 backdrop-blur border border-slate-700 px-4 py-3 rounded-2xl flex items-center gap-4 shadow-inner w-full md:w-auto justify-between md:justify-end">
+                    <div class="text-left md:text-right">
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Pilares Lidos</p>
+                        <p class="text-lg font-black text-amber-400"><span id="header-pillars-done">0</span>/6</p>
+                    </div>
+                    <div class="h-9 w-px bg-slate-700"></div>
+                    <div class="text-right">
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Fixação</p>
+                        <p class="text-lg font-black text-emerald-400"><span id="header-fix-score">0</span>/15</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra Sticky de Navegação -->
+    <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm mb-8">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5 text-xs md:text-sm font-semibold overflow-x-auto whitespace-nowrap">
+                <a href="#mapa-provas" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Mapa da Prova</a>
+                <a href="#pilar-1" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">1. Essenciais</a>
+                <a href="#pilar-2" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">2. Integrantes</a>
+                <a href="#pilar-3" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">3. Acessórios</a>
+                <a href="#pilar-4" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">4. Coordenação</a>
+                <a href="#pilar-5" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">5. Subst./Adjet.</a>
+                <a href="#pilar-6" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">6. Adverbiais</a>
+                <a href="#laboratorio" class="px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 transition">Duelos</a>
+                <a href="#fixacao" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-indigo-700 transition">Fixação (15)</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 space-y-10">
+
+        <!-- ===================================================== -->
+        <!-- INTRO: MAPA DO QUE MAIS CAI NAS PROVAS                -->
+        <!-- ===================================================== -->
+        <section id="mapa-provas" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Raio-X de Incidência • CAp/UPE, IFPE &amp; Concursos</span>
+                    <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mt-1">O que as bancas realmente cobram em Sintaxe?</h2>
+                    <p class="text-sm text-slate-600 mt-1">A sintaxe estuda a <strong>função que cada palavra ou oração desempenha dentro da frase</strong>. Enquanto a Morfologia pergunta <em>"o que a palavra é?"</em> (substantivo, pronome, verbo), a Sintaxe pergunta <em>"o que ela faz aqui?"</em> (sujeito, objeto, adjunto).</p>
+                </div>
+                <div class="bg-indigo-50 border border-indigo-200 rounded-2xl px-4 py-3 text-xs font-bold text-indigo-900 min-w-[230px]">
+                    <p class="uppercase tracking-wider text-[10px] text-indigo-600 mb-1">Regra de Ouro da Análise</p>
+                    <p>1º ache o <strong>VERBO</strong>.<br>2º ache o <strong>SUJEITO</strong>.<br>3º veja o que completa ou modifica!</p>
+                </div>
+            </div>
+
+            <!-- Cards de Alta Incidência -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+                    <span class="text-[11px] font-black uppercase bg-rose-600 text-white px-2 py-0.5 rounded-full">Altíssima incidência</span>
+                    <h3 class="font-extrabold text-slate-900 text-sm mt-2">Conectivos &amp; Valor Semântico</h3>
+                    <p class="text-xs text-slate-600 mt-1">Reescrita de frases mantendo sentido: <em>mas ↔ embora</em>, <em>porque ↔ visto que</em>, <em>pois</em> (explicativo vs. conclusivo), <em>à medida que</em> vs. <em>na medida em que</em>.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+                    <span class="text-[11px] font-black uppercase bg-rose-600 text-white px-2 py-0.5 rounded-full">Altíssima incidência</span>
+                    <h3 class="font-extrabold text-slate-900 text-sm mt-2">Sujeito, Concordância e Partícula "SE"</h3>
+                    <p class="text-xs text-slate-600 mt-1">Sujeito posposto ao verbo, oração sem sujeito (<em>haver/fazer</em>) e o duelo <em>Alugam-se casas</em> (PA) vs. <em>Precisa-se de técnicos</em> (IIS).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+                    <span class="text-[11px] font-black uppercase bg-amber-600 text-white px-2 py-0.5 rounded-full">Clássico de prova</span>
+                    <h3 class="font-extrabold text-slate-900 text-sm mt-2">Funções do "QUE" + Adjetivas</h3>
+                    <p class="text-xs text-slate-600 mt-1">Pronome relativo (oração adjetiva) vs. conjunção integrante (oração substantiva), além do efeito da vírgula em restritiva vs. explicativa.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+                    <span class="text-[11px] font-black uppercase bg-amber-600 text-white px-2 py-0.5 rounded-full">Clássico de prova</span>
+                    <h3 class="font-extrabold text-slate-900 text-sm mt-2">Adjunto Adnominal vs. Compl. Nominal</h3>
+                    <p class="text-xs text-slate-600 mt-1">Identificar se o termo preposicionado ligado a substantivo abstrato é agente/posse (AA) ou paciente/alvo (CN).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+                    <span class="text-[11px] font-black uppercase bg-indigo-600 text-white px-2 py-0.5 rounded-full">Sempre cai</span>
+                    <h3 class="font-extrabold text-slate-900 text-sm mt-2">Transitividade + Pronomes Oblíquos</h3>
+                    <p class="text-xs text-slate-600 mt-1">Distinguir OD, OI e predicativo; saber quando usar <em>o/a/lo/no</em> (OD) e quando usar <em>lhe</em> (OI).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+                    <span class="text-[11px] font-black uppercase bg-indigo-600 text-white px-2 py-0.5 rounded-full">Sempre cai</span>
+                    <h3 class="font-extrabold text-slate-900 text-sm mt-2">Aposto, Vocativo e Reduzidas</h3>
+                    <p class="text-xs text-slate-600 mt-1">Pontuação obrigatória no vocativo e no aposto explicativo; desdobrar orações reduzidas de gerúndio, infinitivo e particípio.</p>
+                </div>
+            </div>
+
+            <!-- Checklist interativo dos 6 Pilares -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Progresso de Estudo dos 6 Pilares (marque conforme concluir a leitura)</p>
+                    <span id="pillar-progress-label" class="text-xs font-bold text-indigo-700">0 de 6 concluídos</span>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+                    <label class="flex items-center gap-2 bg-white border border-slate-200 px-3 py-2 rounded-xl cursor-pointer hover:border-indigo-400 transition">
+                        <input type="checkbox" class="pillar-check accent-indigo-600 w-4 h-4" onchange="updatePillarProgress()">
+                        <span class="font-semibold text-slate-700">Pilar 1: Frase, Sujeito e Predicado</span>
+                    </label>
+                    <label class="flex items-center gap-2 bg-white border border-slate-200 px-3 py-2 rounded-xl cursor-pointer hover:border-indigo-400 transition">
+                        <input type="checkbox" class="pillar-check accent-indigo-600 w-4 h-4" onchange="updatePillarProgress()">
+                        <span class="font-semibold text-slate-700">Pilar 2: Termos Integrantes</span>
+                    </label>
+                    <label class="flex items-center gap-2 bg-white border border-slate-200 px-3 py-2 rounded-xl cursor-pointer hover:border-indigo-400 transition">
+                        <input type="checkbox" class="pillar-check accent-indigo-600 w-4 h-4" onchange="updatePillarProgress()">
+                        <span class="font-semibold text-slate-700">Pilar 3: Acessórios e Vocativo</span>
+                    </label>
+                    <label class="flex items-center gap-2 bg-white border border-slate-200 px-3 py-2 rounded-xl cursor-pointer hover:border-indigo-400 transition">
+                        <input type="checkbox" class="pillar-check accent-indigo-600 w-4 h-4" onchange="updatePillarProgress()">
+                        <span class="font-semibold text-slate-700">Pilar 4: Período Composto (Coord.)</span>
+                    </label>
+                    <label class="flex items-center gap-2 bg-white border border-slate-200 px-3 py-2 rounded-xl cursor-pointer hover:border-indigo-400 transition">
+                        <input type="checkbox" class="pillar-check accent-indigo-600 w-4 h-4" onchange="updatePillarProgress()">
+                        <span class="font-semibold text-slate-700">Pilar 5: Substantivas e Adjetivas</span>
+                    </label>
+                    <label class="flex items-center gap-2 bg-white border border-slate-200 px-3 py-2 rounded-xl cursor-pointer hover:border-indigo-400 transition">
+                        <input type="checkbox" class="pillar-check accent-indigo-600 w-4 h-4" onchange="updatePillarProgress()">
+                        <span class="font-semibold text-slate-700">Pilar 6: Adverbiais e Reduzidas</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- CONTAINER TEORIA (6 PILARES COMPLETOS)                -->
+        <!-- ===================================================== -->
+        <div id="teoria" class="space-y-8">
+
+            <!-- ================================================= -->
+            <!-- PILAR 1: FUNDAMENTOS + TERMOS ESSENCIAIS          -->
+            <!-- ================================================= -->
+            <section id="pilar-1" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Pilar 1 • Período Simples</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900 mt-2">1. Frase, Oração, Período e Termos Essenciais (Sujeito e Predicado)</h2>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400">Base de toda a sintaxe</span>
+                </div>
+
+                <!-- 1.1 Frase, Oração e Período -->
+                <div class="space-y-3">
+                    <h3 class="text-lg font-extrabold text-slate-900">1.1 Diferença entre Frase, Oração e Período</h3>
+                    <div class="grid md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <p class="font-extrabold text-indigo-700">FRASE</p>
+                            <p class="text-slate-600 mt-1 text-xs md:text-sm">Todo enunciado com <strong>sentido completo</strong>, com ou sem verbo.</p>
+                            <p class="mt-2 text-xs bg-white p-2 rounded-lg border border-slate-200"><em>"Silêncio!"</em> (Frase nominal)<br><em>"A aula começou."</em> (Frase verbal)</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <p class="font-extrabold text-indigo-700">ORAÇÃO</p>
+                            <p class="text-slate-600 mt-1 text-xs md:text-sm">Enunciado que gira em torno de um <strong>verbo ou locução verbal</strong>. Cada verbo/locução = 1 oração.</p>
+                            <p class="mt-2 text-xs bg-white p-2 rounded-lg border border-slate-200"><em>"Ele <strong>vai estudar</strong> hoje."</em> = 1 locução verbal → <strong>1 oração</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <p class="font-extrabold text-indigo-700">PERÍODO</p>
+                            <p class="text-slate-600 mt-1 text-xs md:text-sm">Frase organizada por uma ou mais orações, terminada por ponto, ! ou ?.</p>
+                            <p class="mt-2 text-xs bg-white p-2 rounded-lg border border-slate-200"><strong>Simples:</strong> 1 oração (oração absoluta).<br><strong>Composto:</strong> 2 ou mais orações.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.2 Tipos de Sujeito -->
+                <div class="space-y-3">
+                    <h3 class="text-lg font-extrabold text-slate-900">1.2 Sujeito: como achar e os 5 tipos que caem em prova</h3>
+                    <p class="text-sm text-slate-600">O sujeito é o termo sobre o qual o verbo declara algo e com o qual o verbo <strong>concorda em número e pessoa</strong>. Para achá-lo, pergunte <strong>"O que / Quem + verbo?"</strong> — e lembre-se: <strong>sujeito nunca vem regido de preposição</strong> (exceto em construções raras como "Apesar de <em>ele</em> estudar", onde não se contrai *dele*).</p>
+
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-left text-xs md:text-sm border-collapse">
+                            <thead class="bg-slate-900 text-white">
+                                <tr>
+                                    <th class="p-3 font-bold">Tipo de Sujeito</th>
+                                    <th class="p-3 font-bold">Como identificar na prova</th>
+                                    <th class="p-3 font-bold">Exemplos de Banca</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr>
+                                    <td class="p-3 font-extrabold text-indigo-700">1. Simples</td>
+                                    <td class="p-3">Apenas <strong>1 núcleo</strong> (mesmo no plural!).</td>
+                                    <td class="p-3"><em>"Os <strong>estudantes</strong> do IFPE venceram."</em><br><em>"Faltaram <strong>vagas</strong>."</em> (sujeito posposto!)</td>
+                                </tr>
+                                <tr class="bg-slate-50/70">
+                                    <td class="p-3 font-extrabold text-indigo-700">2. Composto</td>
+                                    <td class="p-3"><strong>2 ou mais núcleos</strong> explícitos ligados ao mesmo verbo.</td>
+                                    <td class="p-3"><em>"<strong>Disciplina</strong> e <strong>constância</strong> geram aprovação."</em></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-extrabold text-indigo-700">3. Desinencial (Oculto / Elíptico)</td>
+                                    <td class="p-3">Não aparece escrito, mas é identificado pela <strong>terminação verbal</strong> (eu, tu, ele, nós, vós) ou pelo contexto anterior.</td>
+                                    <td class="p-3"><em>"<strong>Resolvemos</strong> todo o simulado."</em> (Nós)<br><em>"Chegou cedo e <strong>revisou</strong> tudo."</em> (Ele/ela)</td>
+                                </tr>
+                                <tr class="bg-amber-50/50">
+                                    <td class="p-3 font-extrabold text-amber-800">4. Indeterminado</td>
+                                    <td class="p-3">Existe alguém praticando a ação, mas não se sabe ou não se quer dizer quem:<br><strong>Caso A:</strong> Verbo na 3ª pessoa do plural sem sujeito anterior.<br><strong>Caso B:</strong> Verbo <strong>VTI, VI ou VL + SE</strong> (IIS — verbo sempre na 3ª p. singular!).</td>
+                                    <td class="p-3"><strong>A:</strong> <em>"<strong>Ligaram</strong> para a escola ontem."</em><br><strong>B:</strong> <em>"<strong>Precisa-se</strong> de voluntários."</em> (VTI+SE)<br><em>"<strong>Vive-se</strong> bem no interior."</em> (VI+SE)</td>
+                                </tr>
+                                <tr class="bg-rose-50/50">
+                                    <td class="p-3 font-extrabold text-rose-800">5. Oração sem Sujeito (Inexistente)</td>
+                                    <td class="p-3">Verbos <strong>impessoais</strong> (ficam sempre na <strong>3ª pessoa do singular</strong>, exceto <em>ser</em>):<br>• Fenômenos da natureza (sentido literal);<br>• <strong>Haver</strong> = existir, acontecer ou tempo decorrido;<br>• <strong>Fazer</strong> = tempo decorrido ou clima;<br>• <strong>Ser</strong> = horas, datas, distâncias (concorda com o numeral!).</td>
+                                    <td class="p-3"><em>"<strong>Choveu</strong> muito em Recife."</em><br><em>"<strong>Havia</strong> muitos candidatos."</em> (≠ Existiam!)<br><em>"<strong>Faz</strong> três anos que estudo aqui."</em><br><em>"<strong>São</strong> duas horas."</em> / <em>"<strong>É</strong> uma hora."</em></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pegadinha de Ouro: SE (PA vs IIS) e Haver vs Existir -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs md:text-sm space-y-2">
+                        <p class="font-extrabold text-rose-800 uppercase text-xs tracking-wider">⚠️ Pegadinha #1: Partícula "SE" (PA vs. IIS)</p>
+                        <p><strong>VTD ou VTDI + SE = Partícula Apassivadora (PA):</strong> tem sujeito paciente e o verbo <strong>concorda com ele</strong>! Teste: passe para a passiva analítica.</p>
+                        <p class="bg-white p-2.5 rounded-xl border border-rose-200"><em>"Alugam-se <strong>casas</strong>."</em> (= Casas são alugadas → Sujeito Simples!)</p>
+                        <p><strong>VTI, VI ou VL + SE = Índice de Indeterminação (IIS):</strong> <strong>não</strong> vai para o plural e o sujeito é <strong>indeterminado</strong>.</p>
+                        <p class="bg-white p-2.5 rounded-xl border border-rose-200"><em>"Necessita-se <strong>de</strong> técnicos."</em> (Verbo no singular obrigatório!)</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs md:text-sm space-y-2">
+                        <p class="font-extrabold text-amber-900 uppercase text-xs tracking-wider">⚠️ Pegadinha #2: HAVER vs. EXISTIR</p>
+                        <p><strong>HAVER (= existir):</strong> é impessoal → fica sempre no <strong>singular</strong> e o termo seguinte é <strong>Objeto Direto</strong>.</p>
+                        <p class="bg-white p-2.5 rounded-xl border border-amber-200"><em>"<strong>Deve haver</strong> soluções."</em> (Sem sujeito; "soluções" = OD)</p>
+                        <p><strong>EXISTIR / OCORRER / ACONTECER:</strong> são pessoais → <strong>têm sujeito</strong> e concordam no plural!</p>
+                        <p class="bg-white p-2.5 rounded-xl border border-amber-200"><em>"<strong>Devem existir</strong> soluções."</em> ("soluções" = Sujeito!)</p>
+                    </div>
+                </div>
+
+                <!-- 1.3 Tipos de Predicado -->
+                <div class="space-y-3">
+                    <h3 class="text-lg font-extrabold text-slate-900">1.3 Predicado: Verbal, Nominal e Verbo-Nominal</h3>
+                    <p class="text-sm text-slate-600">Tudo aquilo que se declara sobre o sujeito (ou toda a oração, quando não há sujeito). O segredo é olhar o <strong>núcleo</strong> (a parte mais carregada de sentido):</p>
+                    <div class="grid md:grid-cols-3 gap-4 text-xs md:text-sm">
+                        <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-1.5">
+                            <p class="font-extrabold text-indigo-900">Predicado Verbal (PV)</p>
+                            <p class="text-slate-700"><strong>Núcleo:</strong> Verbo significativo (indica ação ou fenômeno). <strong>Não</strong> possui predicativo.</p>
+                            <p class="bg-white p-2 rounded-lg border border-indigo-100"><em>"A turma <strong>estudou</strong> a matéria."</em></p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-1.5">
+                            <p class="font-extrabold text-emerald-900">Predicado Nominal (PN)</p>
+                            <p class="text-slate-700"><strong>Estrutura:</strong> Verbo de Ligação (VL) + <strong>Predicativo do Sujeito (PS)</strong>. O núcleo é o <strong>nome/qualidade</strong>.</p>
+                            <p class="bg-white p-2 rounded-lg border border-emerald-100"><em>"A turma <strong>permaneceu focada</strong>."</em></p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+                            <p class="font-extrabold text-amber-900">Predicado Verbo-Nominal (PVN)</p>
+                            <p class="text-slate-700"><strong>2 núcleos:</strong> Verbo significativo (ação) + <strong>Predicativo</strong> (do sujeito ou do objeto).</p>
+                            <p class="bg-white p-2 rounded-lg border border-amber-100"><em>"A turma <strong>saiu</strong> da prova <strong>confiante</strong>."</em> (ação + estado!)<br><em>"O júri <strong>considerou</strong> o texto <strong>brilhante</strong>."</em> (PO)</p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-100 border border-slate-200 text-xs md:text-sm text-slate-700">
+                        <strong>Lista dos principais Verbos de Ligação (VL):</strong> <em>ser, estar, parecer, permanecer, ficar, continuar, andar, tornar-se, viver, virar</em> — <strong>desde que indiquem estado!</strong> Atenção: em <em>"Ele <strong>andava</strong> cansado"</em> (estado = VL); em <em>"Ele <strong>andava</strong> pelo parque"</em> (ação = VI).
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================= -->
+            <!-- PILAR 2: TERMOS INTEGRANTES                       -->
+            <!-- ================================================= -->
+            <section id="pilar-2" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Pilar 2 • Período Simples</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900 mt-2">2. Termos Integrantes da Oração</h2>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400">Completam verbos e nomes</span>
+                </div>
+
+                <p class="text-sm text-slate-600">Os termos integrantes são indispensáveis para completar o sentido de verbos transitivos ou de certos nomes (substantivos abstratos, adjetivos e advérbios). São quatro: <strong>Objeto Direto</strong>, <strong>Objeto Indireto</strong>, <strong>Complemento Nominal</strong> e <strong>Agente da Passiva</strong>.</p>
+
+                <!-- Tabela Transitividade e Complementos -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-xs md:text-sm border-collapse">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-3 font-bold">Termo Integrante</th>
+                                <th class="p-3 font-bold">O que completa?</th>
+                                <th class="p-3 font-bold">Preposição obrigatória?</th>
+                                <th class="p-3 font-bold">Exemplos &amp; Pergunta-chave</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-3 font-extrabold text-indigo-700">Objeto Direto (OD)</td>
+                                <td class="p-3">Verbo Transitivo Direto (VTD) ou Bitransitivo (VTDI)</td>
+                                <td class="p-3"><span class="font-bold text-emerald-700">Não</span> (salvo OD preposicionado especial)</td>
+                                <td class="p-3"><em>"Lemos <strong>o edital completo</strong>."</em> (Lemos <em>o quê?</em>)<br>OD preposicionado: <em>"Amar <strong>a Deus</strong>."</em> / <em>"Respeitar <strong>a todos</strong>."</em></td>
+                            </tr>
+                            <tr class="bg-slate-50/70">
+                                <td class="p-3 font-extrabold text-indigo-700">Objeto Indireto (OI)</td>
+                                <td class="p-3">Verbo Transitivo Indireto (VTI) ou Bitransitivo (VTDI)</td>
+                                <td class="p-3"><span class="font-bold text-rose-700">Sim</span> (a, de, em, com, por, para...)</td>
+                                <td class="p-3"><em>"Obedecemos <strong>às regras</strong>."</em> (Obedecemos <em>a quê?</em>)<br><em>"Entregamos a prova <strong>ao fiscal</strong>."</em> (OD + OI)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-extrabold text-emerald-700">Complemento Nominal (CN)</td>
+                                <td class="p-3"><strong>Nome</strong> (substantivo abstrato, adjetivo ou advérbio)</td>
+                                <td class="p-3"><span class="font-bold text-rose-700">Sempre sim</span></td>
+                                <td class="p-3"><em>"Temos orgulho <strong>da nossa equipe</strong>."</em> (subst. abstrato)<br><em>"Ele é apto <strong>ao cargo</strong>."</em> (adjetivo)<br><em>"Agiram favoravelmente <strong>ao projeto</strong>."</em> (advérbio)</td>
+                            </tr>
+                            <tr class="bg-slate-50/70">
+                                <td class="p-3 font-extrabold text-amber-800">Agente da Passiva</td>
+                                <td class="p-3">Verbo na <strong>voz passiva analítica</strong> (ser/estar + particípio)</td>
+                                <td class="p-3"><span class="font-bold text-rose-700">Sim</span> (<em>por, pelo, pela</em> ou <em>de</em>)</td>
+                                <td class="p-3"><em>"O texto foi revisado <strong>pela professora</strong>."</em><br>Na voz ativa, vira sujeito: <em>"<strong>A professora</strong> revisou o texto."</em></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pronomes Oblíquos Átonos como OD e OI -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 text-xs md:text-sm space-y-2">
+                        <p class="font-extrabold text-indigo-900">🔑 Macete de Prova: Pronomes Oblíquos na Sintaxe</p>
+                        <ul class="space-y-1.5 list-disc pl-4 text-slate-700">
+                            <li><strong>o, a, os, as (lo, la, no, na)</strong> → funcionam <strong>SEMPRE como Objeto Direto</strong>. Ex.: <em>"Encontrei-<strong>o</strong> na biblioteca."</em></li>
+                            <li><strong>lhe, lhes</strong> → funcionam como <strong>Objeto Indireto</strong> (= a ele / a ela). Ex.: <em>"Entreguei-<strong>lhe</strong> o caderno."</em> (Obs.: quando indica posse — <em>"Beijou-<strong>lhe</strong> o rosto"</em> [= o rosto dele] — é <strong>Adjunto Adnominal</strong>!).</li>
+                            <li><strong>me, te, se, nos, vos</strong> → podem ser OD ou OI, conforme o verbo!</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs md:text-sm space-y-2">
+                        <p class="font-extrabold text-emerald-900">🔄 Transitividade muda conforme o contexto!</p>
+                        <p class="text-slate-700">Nunca decore um verbo isolado. Olhe a frase inteira:</p>
+                        <ul class="space-y-1 text-slate-700">
+                            <li>• <em>"O paciente <strong>assistiu</strong> ao filme."</em> → VTI (ver/presenciar)</li>
+                            <li>• <em>"O médico <strong>assistiu</strong> o paciente."</em> → VTD (ajudar/prestar assistência)</li>
+                            <li>• <em>"Ela <strong>aspira</strong> o perfume."</em> (VTD = inalar) vs. <em>"Ela <strong>aspira</strong> ao cargo."</em> (VTI = desejar)</li>
+                            <li>• <em>"O menino <strong>caiu</strong>."</em> (VI — sentido completo; se houver lugar, ex.: <em>na calçada</em>, é adjunto adverbial!)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================= -->
+            <!-- PILAR 3: TERMOS ACESSÓRIOS E VOCATIVO             -->
+            <!-- ================================================= -->
+            <section id="pilar-3" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Pilar 3 • Período Simples</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900 mt-2">3. Termos Acessórios (Adjuntos e Aposto) e Vocativo</h2>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400">O duelo AA × CN e a vírgula</span>
+                </div>
+
+                <!-- 3.1 Adjunto Adnominal vs Complemento Nominal -->
+                <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-300 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base md:text-lg font-extrabold text-amber-950">⚔️ Duelo Campeão de Provas: Adjunto Adnominal (AA) vs. Complemento Nominal (CN)</h3>
+                        <span class="text-[11px] font-black uppercase bg-amber-600 text-white px-2.5 py-0.5 rounded-full">Cai todo ano</span>
+                    </div>
+                    <p class="text-xs md:text-sm text-amber-950">O <strong>Adjunto Adnominal</strong> caracteriza, especifica ou determina um substantivo (artigos, adjetivos, numerais, pronomes adjetivos e locuções adjetivas). A dúvida só surge quando há uma <strong>expressão com preposição</strong> ligada a um nome. Use o <strong>Algoritmo das 3 Perguntas</strong>:</p>
+                    <div class="grid md:grid-cols-3 gap-3 text-xs md:text-sm">
+                        <div class="bg-white p-3.5 rounded-xl border border-amber-200">
+                            <p class="font-extrabold text-indigo-700">1º Passo: A que classe se liga?</p>
+                            <p class="text-slate-700 mt-1">Se se ligar a <strong>Adjetivo</strong> (<em>útil à saúde</em>) ou <strong>Advérbio</strong> (<em>longe de casa</em>) → é <strong>100% Complemento Nominal</strong>!</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-amber-200">
+                            <p class="font-extrabold text-indigo-700">2º Passo: Substantivo concreto?</p>
+                            <p class="text-slate-700 mt-1">Se se ligar a <strong>Substantivo Concreto</strong> (<em>casa de pedra, livro do aluno</em>) → é <strong>100% Adjunto Adnominal</strong>!</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-amber-200">
+                            <p class="font-extrabold text-indigo-700">3º Passo: Substantivo abstrato?</p>
+                            <p class="text-slate-700 mt-1"><strong>Agente / Posse = AA</strong> (<em>O amor <strong>de mãe</strong></em> — a mãe ama).<br><strong>Paciente / Alvo = CN</strong> (<em>O amor <strong>à mãe</strong></em> — a mãe é amada).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3.2 Adjunto Adverbial -->
+                <div class="space-y-2">
+                    <h3 class="text-lg font-extrabold text-slate-900">3.1 Adjunto Adverbial (Circunstâncias)</h3>
+                    <p class="text-sm text-slate-600">Modifica um <strong>verbo</strong>, um <strong>adjetivo</strong> ou outro <strong>advérbio</strong>, indicando uma circunstância. Principais valores cobrados em prova:</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-xs">
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Tempo:</strong> <em>ontem, à noite</em></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Lugar:</strong> <em>no Recife, ali</em></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Modo:</strong> <em>com calma, bem</em></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Intensidade:</strong> <em>muito, bastante</em></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Causa:</strong> <em>morreu de frio</em></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Finalidade:</strong> <em>veio para ajudar</em></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Instrumento:</strong> <em>cortou com a faca</em></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Meio:</strong> <em>viajou de ônibus</em></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Companhia:</strong> <em>saiu com os amigos</em></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Concessão:</strong> <em>apesar da chuva</em></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Negação:</strong> <em>não, de modo algum</em></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Dúvida:</strong> <em>talvez, possivelmente</em></div>
+                    </div>
+                    <p class="text-xs text-slate-600 bg-indigo-50 border border-indigo-100 p-3 rounded-xl"><strong>Dica de Pontuação:</strong> Quando o adjunto adverbial é <strong>longo (3+ palavras)</strong> e vem deslocado no início ou no meio da frase, a vírgula é <strong>obrigatória</strong>: <em>"Na manhã fria daquele domingo, os candidatos chegaram cedo."</em></p>
+                </div>
+
+                <!-- 3.3 Aposto vs Vocativo -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs md:text-sm">
+                        <h3 class="text-base font-extrabold text-indigo-800">3.2 Aposto (Explica ou especifica um nome)</h3>
+                        <ul class="space-y-1.5 text-slate-700">
+                            <li>• <strong>Explicativo:</strong> explica um termo anterior (entre vírgulas, travessões ou parênteses). Ex.: <em>"Recife, <strong>capital de Pernambuco</strong>, é cortada por rios."</em></li>
+                            <li>• <strong>Enumerativo:</strong> lista elementos (geralmente após dois-pontos). Ex.: <em>"Comprei três livros: <strong>gramática, história e física</strong>."</em></li>
+                            <li>• <strong>Resumidor (recapitulativo):</strong> sintetiza termos com pronome indefinido (<em>tudo, nada, ninguém</em>). Ex.: <em>"Aulas, resumos, simulados, <strong>tudo</strong> ajudou."</em></li>
+                            <li>• <strong>Especificativo:</strong> individualiza um nome genérico <strong>SEM vírgula</strong>! Ex.: <em>"A Rua <strong>do Bom Jesus</strong>"</em>; <em>"O poeta <strong>Manuel Bandeira</strong>"</em>.</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2 text-xs md:text-sm">
+                        <h3 class="text-base font-extrabold text-emerald-900">3.3 Vocativo (Chamamento / Interpelação)</h3>
+                        <p class="text-slate-700">É um <strong>termo independente</strong> — não faz parte nem do sujeito nem do predicado! Serve para chamar ou invocar o interlocutor e vem <strong>SEMPRE isolado por vírgula</strong> (ou exclamação).</p>
+                        <div class="bg-white p-3 rounded-xl border border-emerald-200 space-y-1">
+                            <p><em>"<strong>Estudantes</strong>, revisem os conectivos antes da prova!"</em></p>
+                            <p><em>"Não se esqueça, <strong>meu amigo</strong>, de ler o texto com calma."</em></p>
+                        </div>
+                        <p class="text-xs font-bold text-rose-700">⚠️ Pegadinha: "Estudantes, revisem!" → "Estudantes" NÃO é o sujeito! É <strong>vocativo</strong> (o sujeito é oculto: <em>vocês</em>).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================= -->
+            <!-- PILAR 4: PERÍODO COMPOSTO POR COORDENAÇÃO         -->
+            <!-- ================================================= -->
+            <section id="pilar-4" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Pilar 4 • Período Composto</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900 mt-2">4. Período Composto por Coordenação</h2>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400">Orações sintaticamente independentes</span>
+                </div>
+
+                <p class="text-sm text-slate-600">Na <strong>coordenação</strong>, nenhuma oração funciona como termo sintático (sujeito, objeto, adjunto) da outra; elas são estruturalmente autônomas e ligadas apenas por sentido. Dividem-se em <strong>Assindéticas</strong> (sem conjunção, separadas por vírgula/ponto e vírgula: <em>"Chegou, abriu o caderno, começou a estudar"</em>) e <strong>Sindéticas</strong> (introduzidas por conjunção coordenativa — os 5 tipos abaixo).</p>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-xs md:text-sm border-collapse">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-3 font-bold">Classificação</th>
+                                <th class="p-3 font-bold">Ideia Expressa</th>
+                                <th class="p-3 font-bold">Principais Conjunções</th>
+                                <th class="p-3 font-bold">Exemplo + Atenção de Prova</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-3 font-extrabold text-emerald-700">1. Aditiva</td>
+                                <td class="p-3">Soma, acréscimo de fatos ou ideias</td>
+                                <td class="p-3"><em>e, nem (= e não), não só... mas também, não só... como também, bem como</em></td>
+                                <td class="p-3"><em>"Estudou teoria <strong>e</strong> resolveu questões."</em><br><em>"<strong>Não só</strong> leu o edital, <strong>mas também</strong> fez resumo."</em></td>
+                            </tr>
+                            <tr class="bg-rose-50/40">
+                                <td class="p-3 font-extrabold text-rose-700">2. Adversativa</td>
+                                <td class="p-3">Oposição, contraste, ressalva, quebra de expectativa</td>
+                                <td class="p-3"><em>mas, porém, contudo, todavia, entretanto, no entanto, não obstante</em></td>
+                                <td class="p-3"><em>"A prova era extensa, <strong>todavia</strong> foi justa."</em><br><strong>Dica:</strong> <em>mas</em> só inicia a oração; <em>porém/contudo/todavia</em> podem ir no meio, entre vírgulas!</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-extrabold text-indigo-700">3. Alternativa</td>
+                                <td class="p-3">Alternância ou exclusão de opções</td>
+                                <td class="p-3"><em>ou, ou... ou, ora... ora, já... já, quer... quer, seja... seja</em></td>
+                                <td class="p-3"><em>"<strong>Ora</strong> revisa português, <strong>ora</strong> pratica matemática."</em></td>
+                            </tr>
+                            <tr class="bg-amber-50/50">
+                                <td class="p-3 font-extrabold text-amber-800">4. Conclusiva</td>
+                                <td class="p-3">Conclusão ou consequência lógica do que foi dito antes</td>
+                                <td class="p-3"><em>logo, portanto, por isso, por conseguinte, assim, então, <strong>pois (após o verbo!)</strong></em></td>
+                                <td class="p-3"><em>"Treinou com disciplina; conquistará, <strong>pois</strong>, a vaga."</em><br><em>"Estava chovendo, <strong>portanto</strong> levamos guarda-chuva."</em></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-extrabold text-sky-700">5. Explicativa</td>
+                                <td class="p-3">Justificativa ou motivo de uma ordem, pedido ou afirmação anterior</td>
+                                <td class="p-3"><em>porque, que, porquanto, <strong>pois (antes do verbo!)</strong></em></td>
+                                <td class="p-3"><em>"Leia com atenção, <strong>porque</strong> há pegadinhas."</em><br><strong>Macete:</strong> Verbo no <strong>imperativo</strong> na 1ª oração → a 2ª com <em>que/porque/pois</em> é sempre <strong>explicativa</strong>!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pegadinhas de Coordenação -->
+                <div class="grid md:grid-cols-2 gap-4 text-xs md:text-sm">
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-1.5">
+                        <p class="font-extrabold text-rose-800 uppercase text-xs">⚠️ Pegadinha do "E" camaleão</p>
+                        <p>Nem todo <strong>"e"</strong> é aditivo! A banca adora cobrar o contexto:</p>
+                        <p>• <strong>Adversativo (= mas):</strong> <em>"Correu muito, <strong>e</strong> não alcançou o ônibus."</em></p>
+                        <p>• <strong>Conclusivo (= logo):</strong> <em>"Faltou energia, <strong>e</strong> a reunião foi adiada."</em></p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
+                        <p class="font-extrabold text-amber-900 uppercase text-xs">⚠️ Pegadinha do "POIS" (Posição manda!)</p>
+                        <p>• <strong>POIS antes do verbo (= porque):</strong> Explicativa.<br><em>"Apresse-se, <strong>pois</strong> o portão vai fechar."</em></p>
+                        <p>• <strong>POIS depois do verbo, entre vírgulas (= portanto):</strong> Conclusiva.<br><em>"O portão fechou; você chegou, <strong>pois</strong>, atrasado."</em></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================= -->
+            <!-- PILAR 5: SUBORDINADAS SUBSTANTIVAS E ADJETIVAS    -->
+            <!-- ================================================= -->
+            <section id="pilar-5" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Pilar 5 • Período Composto</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900 mt-2">5. Subordinação I: Orações Substantivas e Orações Adjetivas</h2>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400">O segredo do "QUE" na prova</span>
+                </div>
+
+                <p class="text-sm text-slate-600">Na <strong>subordinação</strong>, uma oração depende sintaticamente da outra (a <em>Oração Principal</em>), exercendo função de <strong>substantivo</strong>, <strong>adjetivo</strong> ou <strong>advérbio</strong>.</p>
+
+                <!-- 5.1 Substantivas -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-extrabold text-slate-900">5.1 Orações Subordinadas Substantivas (O Macete do "ISSO")</h3>
+                        <span class="text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1 rounded-full">Conectivos: QUE ou SE (Conjunção Integrante)</span>
+                    </div>
+                    <p class="text-sm text-slate-600">Toda oração subordinada substantiva pode ser substituída pelo pronome <strong>ISSO</strong> (ou <em>disso / nisso / a isso</em>). A função sintática que <strong>ISSO</strong> tiver na frase reduzida é exatamente o nome da oração!</p>
+
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-left text-xs md:text-sm border-collapse">
+                            <thead class="bg-slate-900 text-white">
+                                <tr>
+                                    <th class="p-3 font-bold">Tipo (6 funções)</th>
+                                    <th class="p-3 font-bold">Teste do "ISSO"</th>
+                                    <th class="p-3 font-bold">Exemplo Clássico de Prova</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr class="bg-indigo-50/40">
+                                    <td class="p-3 font-extrabold text-indigo-800">1. Subjetiva (Sujeito)</td>
+                                    <td class="p-3"><strong>ISSO</strong> é necessário / Convém <strong>ISSO</strong> / Sabe-se <strong>ISSO</strong></td>
+                                    <td class="p-3"><em>"É fundamental <strong>que você revise a matéria</strong>."</em><br><em>"Sabe-se <strong>que a prova será no domingo</strong>."</em> (Oração principal SEM sujeito!)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-extrabold text-indigo-800">2. Objetiva Direta (OD)</td>
+                                    <td class="p-3">Alguém sabe/quer/disse <strong>ISSO</strong> (sem preposição)</td>
+                                    <td class="p-3"><em>"A coordenação anunciou <strong>que o edital saiu</strong>."</em><br><em>"Não sei <strong>se haverá prorrogação</strong>."</em></td>
+                                </tr>
+                                <tr class="bg-slate-50/70">
+                                    <td class="p-3 font-extrabold text-indigo-800">3. Objetiva Indireta (OI)</td>
+                                    <td class="p-3">Verbo + preposição + <strong>ISSO</strong> (<em>disso, nisso, a isso</em>)</td>
+                                    <td class="p-3"><em>"A equipe precisa <strong>de que todos colaborem</strong>."</em><br><em>"Lembrei-me <strong>de que havia simulado hoje</strong>."</em></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-extrabold text-emerald-800">4. Completiva Nominal (CN)</td>
+                                    <td class="p-3"><strong>Nome</strong> (subst./adj./adv.) + preposição + <strong>ISSO</strong></td>
+                                    <td class="p-3"><em>"Tenho certeza <strong>de que seremos aprovados</strong>."</em> (<em>certeza</em> = nome!)<br><em>"Estou confiante <strong>em que tudo dará certo</strong>."</em></td>
+                                </tr>
+                                <tr class="bg-slate-50/70">
+                                    <td class="p-3 font-extrabold text-amber-800">5. Predicativa (PS)</td>
+                                    <td class="p-3">Sujeito + Verbo de Ligação (<em>ser</em>) + <strong>ISSO</strong></td>
+                                    <td class="p-3"><em>"O meu desejo é <strong>que você alcance a meta</strong>."</em> (Note o verbo <em>é</em> no meio!)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-extrabold text-slate-800">6. Apositiva (Aposto)</td>
+                                    <td class="p-3">Explica um termo anterior (quase sempre após <strong>:</strong>)</td>
+                                    <td class="p-3"><em>"Só peço uma coisa: <strong>que você não desista</strong>."</em></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 5.2 Adjetivas -->
+                <div class="space-y-3 pt-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg font-extrabold text-slate-900">5.2 Orações Subordinadas Adjetivas (Pronome Relativo)</h3>
+                        <span class="text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full">Conectivos: QUE (= o qual), QUEM, CUJO, ONDE</span>
+                    </div>
+                    <p class="text-sm text-slate-600">Funcionam como um <strong>adjetivo</strong>, caracterizando um substantivo/pronome antecedente. São introduzidas por um <strong>pronome relativo</strong> (que retoma o termo anterior). A diferença entre os dois tipos está na <strong>vírgula e no sentido</strong> — questão quase obrigatória no IFPE e CAp/UPE:</p>
+
+                    <div class="grid md:grid-cols-2 gap-4 text-xs md:text-sm">
+                        <div class="p-5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-2">
+                            <span class="text-[11px] font-black uppercase bg-indigo-600 text-white px-2.5 py-0.5 rounded-full">SEM VÍRGULA</span>
+                            <h4 class="font-extrabold text-indigo-950 text-base">Adjetiva Restritiva</h4>
+                            <p class="text-slate-700">Delimita/restringe apenas <strong>uma parte</strong> do conjunto (indispensável ao sentido exato).</p>
+                            <p class="bg-white p-3 rounded-xl border border-indigo-200"><em>"Os candidatos <strong>que revisaram sintaxe</strong> gabaritaram a prova."</em><br><span class="text-xs text-slate-500">→ Apenas os que revisaram gabaritaram (nem todos revisaram).</span></p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2">
+                            <span class="text-[11px] font-black uppercase bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">COM VÍRGULA</span>
+                            <h4 class="font-extrabold text-emerald-950 text-base">Adjetiva Explicativa</h4>
+                            <p class="text-slate-700">Acrescenta uma característica válida para <strong>todos os elementos</strong> do conjunto (funciona como um comentário extra).</p>
+                            <p class="bg-white p-3 rounded-xl border border-emerald-200"><em>"Os candidatos, <strong>que revisaram sintaxe</strong>, gabaritaram a prova."</em><br><span class="text-xs text-slate-500">→ TODOS os candidatos revisaram e TODOS gabaritaram!</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Resumo Prático QUE Integrante vs Relativo -->
+                    <div class="p-4 rounded-2xl bg-slate-900 text-white text-xs md:text-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-amber-300 font-extrabold uppercase text-xs tracking-wider mb-1">🎯 Teste Instantâneo do "QUE"</p>
+                            <p>1) Troque a oração inteira por <strong>ISSO</strong> → deu certo? É <strong>Conjunção Integrante</strong> (Oração Substantiva).</p>
+                            <p>2) Troque o <em>que</em> por <strong>O QUAL / A QUAL</strong> retomando um nome → deu certo? É <strong>Pronome Relativo</strong> (Oração Adjetiva).</p>
+                        </div>
+                        <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 text-xs min-w-[260px]">
+                            <p><em>"O livro <strong>que</strong> li é ótimo."</em> (= o qual → Adjetiva)</p>
+                            <p class="mt-1"><em>"Percebi <strong>que</strong> o livro é ótimo."</em> (= ISSO → Substantiva)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================= -->
+            <!-- PILAR 6: SUBORDINADAS ADVERBIAIS & REDUZIDAS      -->
+            <!-- ================================================= -->
+            <section id="pilar-6" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Pilar 6 • Período Composto</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900 mt-2">6. Subordinação II: Orações Adverbiais (6C + F + P + T) e Reduzidas</h2>
+                    </div>
+                    <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200">Tópico nº 1 em questões de reescrita</span>
+                </div>
+
+                <p class="text-sm text-slate-600">As orações subordinadas adverbiais exercem papel de <strong>adjunto adverbial</strong> da oração principal, indicando 9 circunstâncias. Use o mnemônico <strong>6C + F + P + T</strong> (Causa, Consequência, Condição, Concessão, Comparação, Conformidade + Finalidade + Proporção + Tempo):</p>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-xs md:text-sm border-collapse">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-3 font-bold">Tipo (9)</th>
+                                <th class="p-3 font-bold">Conectivos Campeões de Prova</th>
+                                <th class="p-3 font-bold">Exemplo + Dica de Banca</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr class="bg-rose-50/40">
+                                <td class="p-3 font-extrabold text-rose-700">1. Concessiva ⭐</td>
+                                <td class="p-3"><em>embora, ainda que, mesmo que, apesar de que, posto que, conquanto, se bem que, por mais que</em></td>
+                                <td class="p-3"><em>"<strong>Embora</strong> chovesse forte, todos compareceram."</em><br><strong>Fato contrário que NÃO impede a ação principal!</strong> (Exige verbo no subjuntivo!)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-extrabold text-indigo-700">2. Causal ⭐</td>
+                                <td class="p-3"><em>porque, já que, visto que, uma vez que, como (no início!), na medida em que, pois que</em></td>
+                                <td class="p-3"><em>"<strong>Como</strong> estudou todos os dias, passou com folga."</em><br>Motivo real que <strong>gera</strong> a consequência da principal.</td>
+                            </tr>
+                            <tr class="bg-slate-50/70">
+                                <td class="p-3 font-extrabold text-indigo-700">3. Consecutiva</td>
+                                <td class="p-3"><em>tão... que, tanto... que, tal... que, tamanho... que, de modo que, de sorte que</em></td>
+                                <td class="p-3"><em>"Estudou <strong>tanto que</strong> gabaritou português."</em><br>O efeito/resultado vem na oração introduzida por <em>que</em>.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-extrabold text-indigo-700">4. Condicional ⭐</td>
+                                <td class="p-3"><em>se, caso, contanto que, desde que, a menos que, salvo se, sem que</em></td>
+                                <td class="p-3"><em>"<strong>Caso</strong> surjam dúvidas, consulte o gabarito."</em><br>Hipótese ou requisito necessário.</td>
+                            </tr>
+                            <tr class="bg-slate-50/70">
+                                <td class="p-3 font-extrabold text-emerald-700">5. Final ⭐</td>
+                                <td class="p-3"><em>para que, a fim de que, que (= para que), porque (= para que)</em></td>
+                                <td class="p-3"><em>"Fizemos o resumo <strong>a fim de que</strong> você memorize tudo."</em><br>Objetivo, propósito da ação.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-extrabold text-emerald-700">6. Temporal</td>
+                                <td class="p-3"><em>quando, enquanto, assim que, logo que, mal, antes que, depois que, sempre que, desde que (tempo)</em></td>
+                                <td class="p-3"><em>"<strong>Mal</strong> terminou a leitura, marcou a correta."</em><br><em>Mal</em> (= assim que) é temporal!</td>
+                            </tr>
+                            <tr class="bg-amber-50/50">
+                                <td class="p-3 font-extrabold text-amber-800">7. Proporcional</td>
+                                <td class="p-3"><em>à proporção que, <strong>à medida que</strong>, ao passo que, quanto mais... (mais/menos)</em></td>
+                                <td class="p-3"><em>"<strong>À medida que</strong> pratica, sua velocidade aumenta."</em><br>⚠️ Não confunda com <strong>na medida em que</strong> (causal)!</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-extrabold text-slate-800">8. Conformativa</td>
+                                <td class="p-3"><em>conforme, segundo, consoante, como (= de acordo com)</em></td>
+                                <td class="p-3"><em>"<strong>Segundo</strong> anunciou o edital, a prova terá 20 questões."</em></td>
+                            </tr>
+                            <tr class="bg-slate-50/70">
+                                <td class="p-3 font-extrabold text-slate-800">9. Comparativa</td>
+                                <td class="p-3"><em>como, mais... (do) que, menos... (do) que, tão... quanto/como, assim como</em></td>
+                                <td class="p-3"><em>"Ele resolveu a questão rápido <strong>como um raio</strong> (resolve)."</em><br>Muitas vezes o 2º verbo fica subentendido (elipse)!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Reescrita Adversativa x Concessiva + Orações Reduzidas -->
+                <div class="grid md:grid-cols-2 gap-4 text-xs md:text-sm">
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-2">
+                        <p class="font-extrabold text-rose-800 uppercase text-xs">🔄 Reescrita Clássica: Concessiva ↔ Adversativa</p>
+                        <p class="text-slate-700">Ambas expressam oposição, mas <strong>em orações opostas</strong> e com <strong>modos verbais diferentes</strong>:</p>
+                        <div class="bg-white p-3 rounded-xl border border-rose-200 space-y-1.5">
+                            <p><strong>Concessiva:</strong> <em>"<strong>Embora</strong> estivesse cansado (subjuntivo), terminou o simulado."</em></p>
+                            <p><strong>Adversativa:</strong> <em>"Estava cansado (indicativo), <strong>mas / porém</strong> terminou o simulado."</em></p>
+                        </div>
+                        <p class="text-xs text-rose-800 font-semibold">⚠️ Nunca coloque <em>embora</em> e <em>mas</em> juntos na mesma frase!</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+                        <p class="font-extrabold text-indigo-900 uppercase text-xs">🧩 Orações Reduzidas (Sem Conectivo!)</p>
+                        <p class="text-slate-700">Têm verbo em forma nominal (<strong>Infinitivo, Gerúndio ou Particípio</strong>) e sem conjunção. <strong>Regra:</strong> desdobre mentalmente colocando o conectivo!</p>
+                        <ul class="space-y-1 bg-white p-3 rounded-xl border border-indigo-100">
+                            <li>• <strong>Infinitivo:</strong> <em>"<strong>Ao chegar</strong> em casa, jantou."</em> (= <em>Quando chegou</em> → Temporal)</li>
+                            <li>• <strong>Infinitivo:</strong> <em>"Estudou <strong>para passar</strong>."</em> (= <em>para que passasse</em> → Final)</li>
+                            <li>• <strong>Gerúndio:</strong> <em>"<strong>Treinando</strong> todo dia, você melhora."</em> (= <em>Se treinar</em> → Condicional)</li>
+                            <li>• <strong>Particípio:</strong> <em>"<strong>Terminada</strong> a prova, saiu."</em> (= <em>Assim que terminou</em> → Temporal)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Polissemia dos Conectivos -->
+                <div class="p-5 rounded-2xl bg-slate-100 border border-slate-200 space-y-2">
+                    <h3 class="text-sm md:text-base font-extrabold text-slate-900">🔎 Conectivos Polissêmicos (O mesmo conectivo com sentidos diferentes!)</h3>
+                    <div class="grid sm:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1">
+                            <p class="font-extrabold text-indigo-700">COMO (3 valores)</p>
+                            <p>• <strong>Causa</strong> (início): <em>"<strong>Como</strong> choveu, fiquei em casa."</em></p>
+                            <p>• <strong>Conformidade:</strong> <em>"Fiz <strong>como</strong> você orientou."</em></p>
+                            <p>• <strong>Comparação:</strong> <em>"Forte <strong>como</strong> um touro."</em></p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1">
+                            <p class="font-extrabold text-emerald-700">DESDE QUE (2 valores)</p>
+                            <p>• <strong>Condição</strong> (subjuntivo): <em>"Irei, <strong>desde que</strong> você vá."</em></p>
+                            <p>• <strong>Tempo</strong> (indicativo): <em>"Estudo aqui <strong>desde que</strong> me mudei."</em></p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1">
+                            <p class="font-extrabold text-rose-700">POSTO QUE / CONQUANTO</p>
+                            <p>• <strong>Concessão (= embora)!</strong> Muita gente acha que <em>posto que</em> é causa, mas na norma culta é <strong>concessivo</strong>: <em>"<strong>Posto que</strong> difícil, a prova foi vencida."</em></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- LABORATÓRIO INTERATIVO: OS 6 DUELOS QUE MAIS DERRUBAM -->
+        <!-- ===================================================== -->
+        <section id="laboratorio" class="bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-xl space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Treino Rápido de Memória Ativa</span>
+                    <h2 class="text-xl md:text-2xl font-extrabold mt-1">Laboratório dos 6 Duelos Sintáticos</h2>
+                    <p class="text-xs md:text-sm text-slate-300 mt-1">Clique nos cartões abaixo para testar seu reflexo nas 6 pegadinhas mais repetidas em provas antes de ir às questões.</p>
+                </div>
+            </div>
+
+            <div id="duels-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO DE FIXAÇÃO: 15 QUESTÕES INTERATIVAS             -->
+        <!-- ===================================================== -->
+        <section id="fixacao" class="space-y-6 pt-2">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-7 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Prática Guiada • Parte 1</span>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">15 Exercícios de Fixação por Pilar</h2>
+                        <p class="text-sm text-slate-600 mt-1">Questões diretas no estilo de concurso/seleção com correção instantânea e explicação detalhada. Filtre por pilar ou resolva todas na sequência.</p>
+                    </div>
+
+                    <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3">
+                        <div class="text-center">
+                            <p class="text-[10px] font-bold uppercase text-slate-500">Acertos</p>
+                            <p id="fix-score-display" class="text-xl font-black text-emerald-600">0/15</p>
+                        </div>
+                        <div class="h-8 w-px bg-slate-200"></div>
+                        <div class="text-center">
+                            <p class="text-[10px] font-bold uppercase text-slate-500">Progresso</p>
+                            <p id="fix-pct-display" class="text-xl font-black text-indigo-600">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filtros por Pilar -->
+                <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="filterFixation('all')" id="filter-all" class="tab-active px-3 py-1.5 rounded-xl border text-xs font-bold transition">Todas (15)</button>
+                    <button type="button" onclick="filterFixation(1)" id="filter-1" class="tab-inactive px-3 py-1.5 rounded-xl border text-xs font-bold transition">Pilar 1: Essenciais</button>
+                    <button type="button" onclick="filterFixation(2)" id="filter-2" class="tab-inactive px-3 py-1.5 rounded-xl border text-xs font-bold transition">Pilar 2: Integrantes</button>
+                    <button type="button" onclick="filterFixation(3)" id="filter-3" class="tab-inactive px-3 py-1.5 rounded-xl border text-xs font-bold transition">Pilar 3: Acessórios</button>
+                    <button type="button" onclick="filterFixation(4)" id="filter-4" class="tab-inactive px-3 py-1.5 rounded-xl border text-xs font-bold transition">Pilar 4: Coordenação</button>
+                    <button type="button" onclick="filterFixation(5)" id="filter-5" class="tab-inactive px-3 py-1.5 rounded-xl border text-xs font-bold transition">Pilar 5: Subst./Adjet.</button>
+                    <button type="button" onclick="filterFixation(6)" id="filter-6" class="tab-inactive px-3 py-1.5 rounded-xl border text-xs font-bold transition">Pilar 6: Adverbiais</button>
+                    <button type="button" onclick="resetFixation()" class="ml-auto px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:border-rose-400 hover:text-rose-700 transition">Reiniciar Fixação</button>
+                </div>
+            </div>
+
+            <!-- Container das 15 questões -->
+            <div id="fixation-container" class="space-y-5"></div>
+
+            <!-- Botão Corrigir Todas -->
+            <button type="button" onclick="gradeAllFixation()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg transition text-sm md:text-base">
+                Corrigir Todas as Questões de Fixação
+            </button>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- CARD DE PRÓXIMO PASSO: SIMULADO 1.5                   -->
+        <!-- ===================================================== -->
+        <section class="bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden">
+            <div class="absolute -right-12 -bottom-12 w-52 h-52 bg-indigo-500 rounded-full opacity-25 blur-3xl"></div>
+            <div class="absolute left-1/4 -top-12 w-44 h-44 bg-emerald-500 rounded-full opacity-20 blur-3xl"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Parte 2 de 2 • Simulado Oficial</span>
+                        <span class="text-xs font-semibold text-slate-400">Língua Portuguesa • Tópico 1.5</span>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-extrabold tracking-tight">Pronto para testar Sintaxe em nível de prova?</h3>
+                    <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                        Agora que você dominou o Período Simples e o Período Composto nos 6 pilares, avance para o <strong>Simulado 1.5 (20 Questões Padrão Banca A–E)</strong> com cronômetro, cartão-resposta e diagnóstico por habilidade.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[270px]">
+                    <a href="./simulado-1-5-questoes-prova.html" class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-4 rounded-2xl shadow-lg transition text-sm md:text-base text-center">
+                        Ir para Simulado 1.5 (Prova)
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </a>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="../index.html" class="text-center text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2.5 rounded-xl transition">
+                            Painel Inicial
+                        </a>
+                        <a href="./simulado-1-4-questoes-prova.html" class="text-center text-xs font-bold bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 px-3 py-2.5 rounded-xl transition">
+                            &larr; Simulado 1.4
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé Discreto -->
+    <footer class="max-w-5xl mx-auto px-4 mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p class="font-semibold text-slate-600">Língua Portuguesa • Tópico 1.5 — Sintaxe: Período Simples e Composto (Parte 1: Teoria + Fixação)</p>
+        <div class="flex flex-wrap items-center gap-4 font-semibold">
+            <a href="../index.html" class="hover:text-indigo-600 transition">Painel Inicial</a>
+            <a href="./simulado-1-4-questoes-prova.html" class="hover:text-indigo-600 transition">&larr; Simulado 1.4</a>
+            <a href="#teoria" class="hover:text-indigo-600 transition">Topo da Teoria</a>
+            <a href="./simulado-1-5-questoes-prova.html" class="text-indigo-600 hover:text-indigo-800 transition">Simulado 1.5 &rarr;</a>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // CHECKLIST DOS 6 PILARES
+        // ============================================================
+        function updatePillarProgress() {
+            const checks = document.querySelectorAll('.pillar-check');
+            const done = Array.from(checks).filter(c => c.checked).length;
+            document.getElementById('header-pillars-done').textContent = done;
+            document.getElementById('pillar-progress-label').textContent = `${done} de 6 concluídos`;
+        }
+
+        // ============================================================
+        // LABORATÓRIO DOS 6 DUELOS SINTÁTICOS (CARDS REVELÁVEIS)
+        // ============================================================
+        const DUELS = [
+            {
+                title: "Duelo 1 • Partícula SE",
+                prompt: "Compare: (A) \"Vendem-se livros usados.\" vs. (B) \"Confia-se em bons amigos.\"",
+                answer: "(A) VTD + SE = Partícula Apassivadora → 'livros usados' é Sujeito Simples (verbo no plural). (B) VTI + SE = Índice de Indeterminação → Sujeito Indeterminado (verbo no singular)."
+            },
+            {
+                title: "Duelo 2 • AA vs. CN",
+                prompt: "Compare: (A) \"A invenção do cientista\" vs. (B) \"A invenção da vacina\"",
+                answer: "Substantivo abstrato 'invenção': (A) o cientista INVENTOU (agente) = Adjunto Adnominal. (B) a vacina FOI INVENTADA (paciente) = Complemento Nominal."
+            },
+            {
+                title: "Duelo 3 • QUE Integrante vs. Relativo",
+                prompt: "Compare: (A) \"O filme que assistimos\" vs. (B) \"Sabemos que você venceu\"",
+                answer: "(A) 'que' = 'o qual' (retoma 'filme') → Pronome Relativo (Oração Adjetiva). (B) 'que você venceu' = 'ISSO' → Conjunção Integrante (Oração Substantiva OD)."
+            },
+            {
+                title: "Duelo 4 • Vírgula nas Adjetivas",
+                prompt: "Compare: (A) \"Os médicos que dormiram bem acertaram.\" vs. (B) \"Os médicos, que dormiram bem, acertaram.\"",
+                answer: "(A) Restritiva (sem vírgula): apenas parte dos médicos dormiu bem. (B) Explicativa (com vírgula): TODOS os médicos dormiram bem e todos acertaram."
+            },
+            {
+                title: "Duelo 5 • POIS (Posição!)",
+                prompt: "Compare: (A) \"Estude, pois a prova é amanhã.\" vs. (B) \"Estudou muito; passou, pois, em 1º lugar.\"",
+                answer: "(A) Antes do verbo (= porque) → Coordenada Explicativa. (B) Depois do verbo e entre vírgulas (= portanto) → Coordenada Conclusiva."
+            },
+            {
+                title: "Duelo 6 • À medida que vs. Na medida em que",
+                prompt: "Qual é proporcional e qual é causal?",
+                answer: "'À medida que' = Proporcional (= à proporção que). 'Na medida em que' = Causal (= porque / visto que). Nunca misture ('à medida em que' NÃO existe!)."
+            }
+        ];
+
+        function renderDuels() {
+            const grid = document.getElementById('duels-grid');
+            grid.innerHTML = DUELS.map((d, idx) => `
+                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                    <div>
+                        <p class="text-xs font-extrabold text-amber-400 uppercase tracking-wider">${d.title}</p>
+                        <p class="text-xs md:text-sm text-slate-200 mt-1.5 leading-snug">${d.prompt}</p>
+                    </div>
+                    <div>
+                        <button type="button" onclick="toggleDuel(${idx})" id="duel-btn-${idx}" class="w-full text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white py-2 rounded-xl transition">
+                            Revelar Resposta
+                        </button>
+                        <div id="duel-ans-${idx}" class="hidden fade-in mt-2.5 p-3 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-xs text-emerald-200 leading-relaxed">
+                            ${d.answer}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleDuel(idx) {
+            const box = document.getElementById(`duel-ans-${idx}`);
+            const btn = document.getElementById(`duel-btn-${idx}`);
+            const isHidden = box.classList.contains('hidden');
+            if (isHidden) {
+                box.classList.remove('hidden');
+                btn.textContent = 'Ocultar Resposta';
+                btn.className = 'w-full text-xs font-bold bg-slate-700 hover:bg-slate-600 text-slate-200 py-2 rounded-xl transition';
+            } else {
+                box.classList.add('hidden');
+                btn.textContent = 'Revelar Resposta';
+                btn.className = 'w-full text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white py-2 rounded-xl transition';
+            }
+        }
+
+        // ============================================================
+        // 15 QUESTÕES DE FIXAÇÃO (COBREM TODOS OS 6 PILARES)
+        // ============================================================
+        const FIXATION_QUESTIONS = [
+            // --- PILAR 1 (3 questões) ---
+            {
+                id: 1,
+                pillar: 1,
+                pillarTag: "Pilar 1 • Sujeito e Predicado",
+                stem: "Assinale a alternativa em que ocorre <strong>oração sem sujeito (sujeito inexistente)</strong>:",
+                options: [
+                    { letter: "A", text: "Existiam muitas vagas abertas no processo seletivo." },
+                    { letter: "B", text: "Precisa-se de técnicos em eletrônica na fábrica." },
+                    { letter: "C", text: "Havia muitos candidatos esperando a abertura dos portões." },
+                    { letter: "D", text: "Faltaram poucos detalhes para o término da obra." },
+                    { letter: "E", text: "Alugam-se apartamentos próximos ao campus." }
+                ],
+                answer: "C",
+                explanation: "Gabarito C! O verbo 'haver' no sentido de existir é impessoal → oração sem sujeito (fica sempre na 3ª pessoa do singular, e 'muitos candidatos' é objeto direto). Em A e D, os sujeitos são 'muitas vagas' e 'poucos detalhes'; em B, sujeito indeterminado (VTI+SE); em E, 'apartamentos' é sujeito paciente (VTD+SE)."
+            },
+            {
+                id: 2,
+                pillar: 1,
+                pillarTag: "Pilar 1 • Sujeito e Predicado",
+                stem: "Na frase <em>\"Os estudantes <strong>saíram da prova bastante aliviados</strong>\"</em>, o predicado classifica-se como:",
+                options: [
+                    { letter: "A", text: "Predicado verbal, pois há apenas um verbo de ação." },
+                    { letter: "B", text: "Predicado nominal, pois 'sair' é verbo de ligação." },
+                    { letter: "C", text: "Predicado verbo-nominal, pois apresenta verbo significativo ('saíram') e predicativo do sujeito ('aliviados')." },
+                    { letter: "D", text: "Predicado nominal com predicativo do objeto." },
+                    { letter: "E", text: "Predicado verbal com sujeito indeterminado." }
+                ],
+                answer: "C",
+                explanation: "Gabarito C! Há dois núcleos: a ação expressa pelo verbo intransitivo 'saíram' + o estado atribuído ao sujeito 'Os estudantes' por meio do adjetivo 'aliviados' (predicativo do sujeito) → Predicado Verbo-Nominal."
+            },
+            {
+                id: 3,
+                pillar: 1,
+                pillarTag: "Pilar 1 • Sujeito e Predicado",
+                stem: "Compare as orações: (I) <em>\"Consertam-se relógios antigos.\"</em> e (II) <em>\"Acredita-se em soluções criativas.\"</em> Quanto ao sujeito e à palavra <strong>SE</strong>, é correto afirmar que:",
+                options: [
+                    { letter: "A", text: "Em I o sujeito é indeterminado; em II o sujeito é 'soluções criativas'." },
+                    { letter: "B", text: "Em ambas o sujeito é indeterminado." },
+                    { letter: "C", text: "Em ambas a palavra 'se' é partícula apassivadora." },
+                    { letter: "D", text: "Em I, 'se' é partícula apassivadora e 'relógios antigos' é sujeito simples; em II, 'se' é índice de indeterminação e o sujeito é indeterminado." },
+                    { letter: "E", text: "Em I e II ocorrem orações sem sujeito." }
+                ],
+                answer: "D",
+                explanation: "Gabarito D! Em I, 'consertar' é VTD + SE (PA) = 'Relógios antigos são consertados' → 'relógios antigos' é o sujeito paciente! Em II, 'acreditar' é VTI (exige preposição 'em') + SE (IIS) → sujeito indeterminado, verbo obrigatório no singular."
+            },
+
+            // --- PILAR 2 (2 questões) ---
+            {
+                id: 4,
+                pillar: 2,
+                pillarTag: "Pilar 2 • Termos Integrantes",
+                stem: "Na frase <em>\"O professor entregou <strong>o caderno de questões</strong> <strong>aos candidatos</strong>\"</em>, caso os termos destacados sejam substituídos pelos pronomes oblíquos adequados segundo a norma-padrão, teremos respectivamente funções de:",
+                options: [
+                    { letter: "A", text: "Objeto direto ('o') e objeto indireto ('lhes')." },
+                    { letter: "B", text: "Objeto indireto ('lhe') e objeto direto ('os')." },
+                    { letter: "C", text: "Complemento nominal ('o') e agente da passiva ('lhes')." },
+                    { letter: "D", text: "Sujeito ('o') e adjunto adverbial ('lhes')." },
+                    { letter: "E", text: "Predicativo do sujeito ('o') e objeto direto ('lhes')." }
+                ],
+                answer: "A",
+                explanation: "Gabarito A! 'Entregar' é bitransitivo (VTDI): quem entrega, entrega ALGO ('o caderno de questões' = OD → pronome 'o') A ALGUÉM ('aos candidatos' = OI → pronome 'lhes')."
+            },
+            {
+                id: 5,
+                pillar: 2,
+                pillarTag: "Pilar 2 • Termos Integrantes",
+                stem: "Em <em>\"A ponte foi inaugurada <strong>pelo prefeito</strong> na manhã de sábado\"</em>, o termo destacado exerce a função sintática de:",
+                options: [
+                    { letter: "A", text: "Objeto indireto." },
+                    { letter: "B", text: "Complemento nominal." },
+                    { letter: "C", text: "Adjunto adverbial de instrumento." },
+                    { letter: "D", text: "Sujeito simples." },
+                    { letter: "E", text: "Agente da passiva." }
+                ],
+                answer: "E",
+                explanation: "Gabarito E! A oração está na voz passiva analítica ('foi inaugurada'). O termo preposicionado 'pelo prefeito' indica quem praticou a ação verbal → Agente da Passiva (na voz ativa: 'O prefeito inaugurou a ponte')."
+            },
+
+            // --- PILAR 3 (3 questões) ---
+            {
+                id: 6,
+                pillar: 3,
+                pillarTag: "Pilar 3 • Termos Acessórios e Vocativo",
+                stem: "Compare os termos destacados: (I) <em>\"A decisão <strong>do juiz</strong> surpreendeu a plateia.\"</em> e (II) <em>\"A construção <strong>da escola</strong> terminou ontem.\"</em> Eles exercem, respectivamente, as funções de:",
+                options: [
+                    { letter: "A", text: "Complemento nominal e complemento nominal." },
+                    { letter: "B", text: "Adjunto adnominal e adjunto adnominal." },
+                    { letter: "C", text: "Adjunto adnominal (agente) e complemento nominal (paciente)." },
+                    { letter: "D", text: "Complemento nominal (agente) e adjunto adnominal (paciente)." },
+                    { letter: "E", text: "Objeto indireto e agente da passiva." }
+                ],
+                answer: "C",
+                explanation: "Gabarito C! Ambos se ligam a substantivos abstratos ('decisão' e 'construção'). Em I, o juiz DECIDIU (agente) → Adjunto Adnominal. Em II, a escola FOI CONSTRUÍDA (paciente/alvo) → Complemento Nominal."
+            },
+            {
+                id: 7,
+                pillar: 3,
+                pillarTag: "Pilar 3 • Termos Acessórios e Vocativo",
+                stem: "No período <em>\"<strong>Jovens</strong>, não deixem de ler o texto-base duas vezes!\"</em>, a palavra destacada classifica-se sintaticamente como:",
+                options: [
+                    { letter: "A", text: "Sujeito simples." },
+                    { letter: "B", text: "Aposto explicativo." },
+                    { letter: "C", text: "Vocativo." },
+                    { letter: "D", text: "Objeto direto." },
+                    { letter: "E", text: "Adjunto adnominal." }
+                ],
+                answer: "C",
+                explanation: "Gabarito C! 'Jovens' é um chamamento/interpelação dirigido ao interlocutor, isolado obrigatoriamente por vírgula → Vocativo (termo independente que não integra sujeito nem predicado)."
+            },
+            {
+                id: 8,
+                pillar: 3,
+                pillarTag: "Pilar 3 • Termos Acessórios e Vocativo",
+                stem: "Em <em>\"Ariano Suassuna, <strong>autor do Auto da Compadecida</strong>, marcou a cultura nordestina\"</em> e em <em>\"A cidade <strong>do Recife</strong> é muito antiga\"</em>, os termos destacados são, respectivamente:",
+                options: [
+                    { letter: "A", text: "Vocativo e complemento nominal." },
+                    { letter: "B", text: "Aposto explicativo e aposto especificativo." },
+                    { letter: "C", text: "Aposto enumerativo e sujeito simples." },
+                    { letter: "D", text: "Predicativo do sujeito e objeto indireto." },
+                    { letter: "E", text: "Adjunto adverbial e aposto resumidor." }
+                ],
+                answer: "B",
+                explanation: "Gabarito B! 'autor do Auto da Compadecida' explica quem é Ariano Suassuna entre vírgulas (aposto explicativo); 'do Recife' individualiza o substantivo genérico 'cidade' sem vírgula (aposto especificativo)."
+            },
+
+            // --- PILAR 4 (2 questões) ---
+            {
+                id: 9,
+                pillar: 4,
+                pillarTag: "Pilar 4 • Coordenação",
+                stem: "Observe o emprego da conjunção <strong>\"pois\"</strong>: (I) <em>\"Revise a redação, <strong>pois</strong> há pequenos desvios.\"</em> e (II) <em>\"O prazo encerrou-se; a inscrição está, <strong>pois</strong>, cancelada.\"</em> As orações introduzidas por <em>pois</em> são, respectivamente, coordenadas sindéticas:",
+                options: [
+                    { letter: "A", text: "Conclusiva e explicativa." },
+                    { letter: "B", text: "Adversativa e conclusiva." },
+                    { letter: "C", text: "Explicativa e explicativa." },
+                    { letter: "D", text: "Explicativa e conclusiva." },
+                    { letter: "E", text: "Alternativa e aditiva." }
+                ],
+                answer: "D",
+                explanation: "Gabarito D! Em I, 'pois' vem antes do verbo (e após imperativo 'Revise') = 'porque' → Explicativa. Em II, 'pois' vem deslocado após o verbo e entre vírgulas = 'portanto' → Conclusiva."
+            },
+            {
+                id: 10,
+                pillar: 4,
+                pillarTag: "Pilar 4 • Coordenação",
+                stem: "No trecho <em>\"O time treinou durante meses, <strong>e</strong> não conseguiu a classificação\"</em>, a conjunção <strong>\"e\"</strong> afasta-se do seu valor prototípico de soma e assume valor semântico:",
+                options: [
+                    { letter: "A", text: "Adversativo (equivalente a 'mas / porém')." },
+                    { letter: "B", text: "Alternativo (equivalente a 'ou')." },
+                    { letter: "C", text: "Explicativo (equivalente a 'porque')." },
+                    { letter: "D", text: "Final (equivalente a 'para que')." },
+                    { letter: "E", text: "Conformativo (equivalente a 'segundo')." }
+                ],
+                answer: "A",
+                explanation: "Gabarito A! Há clara quebra de expectativa entre treinar meses e não se classificar: o 'e' equivale a 'mas/entretanto', atuando com valor adversativo."
+            },
+
+            // --- PILAR 5 (2 questões) ---
+            {
+                id: 11,
+                pillar: 5,
+                pillarTag: "Pilar 5 • Substantivas e Adjetivas",
+                stem: "Em <em>\"É essencial <strong>que todos dominem os conectivos</strong>\"</em> e <em>\"Tenho convicção <strong>de que você vai evoluir</strong>\"</em>, as orações subordinadas substantivas classificam-se, respectivamente, como:",
+                options: [
+                    { letter: "A", text: "Objetiva direta e objetiva indireta." },
+                    { letter: "B", text: "Subjetiva e completiva nominal." },
+                    { letter: "C", text: "Predicativa e objetiva indireta." },
+                    { letter: "D", text: "Subjetiva e apositiva." },
+                    { letter: "E", text: "Objetiva direta e completiva nominal." }
+                ],
+                answer: "B",
+                explanation: "Gabarito B! Teste do ISSO: (1) 'ISSO é essencial' → ISSO é o sujeito → Substantiva Subjetiva. (2) 'Tenho convicção DISSO' → 'convicção' é substantivo abstrato (nome), e não verbo → Substantiva Completiva Nominal."
+            },
+            {
+                id: 12,
+                pillar: 5,
+                pillarTag: "Pilar 5 • Substantivas e Adjetivas",
+                stem: "Considere a frase: <em>\"Os atletas, <strong>que se dedicaram nos treinos</strong>, conquistaram medalhas.\"</em> Caso as duas vírgulas sejam retiradas, o que acontece com a sintaxe e o sentido do período?",
+                options: [
+                    { letter: "A", text: "A frase torna-se gramaticalmente incorreta." },
+                    { letter: "B", text: "A oração passa de substantiva para adverbial causal." },
+                    { letter: "C", text: "Não ocorre nenhuma mudança de sentido, pois as vírgulas são facultativas." },
+                    { letter: "D", text: "A oração adjetiva passa de explicativa (todos os atletas se dedicaram) para restritiva (apenas os atletas que se dedicaram conquistaram medalhas)." },
+                    { letter: "E", text: "A palavra 'que' deixa de ser pronome relativo e passa a ser conjunção integrante." }
+                ],
+                answer: "D",
+                explanation: "Gabarito D! Com vírgulas = Adjetiva Explicativa (generaliza para TODOS os atletas). Sem vírgulas = Adjetiva Restritiva (delimita apenas a parcela que se dedicou). Ambas são corretas, mas com sentidos distintos!"
+            },
+
+            // --- PILAR 6 (3 questões) ---
+            {
+                id: 13,
+                pillar: 6,
+                pillarTag: "Pilar 6 • Adverbiais e Reduzidas",
+                stem: "Na frase <em>\"<strong>Conquanto</strong> o trânsito estivesse lento, chegamos antes de os portões fecharem\"</em>, a conjunção destacada introduz uma oração subordinada adverbial:",
+                options: [
+                    { letter: "A", text: "Causal (podendo ser substituída por 'visto que')." },
+                    { letter: "B", text: "Concessiva (podendo ser substituída por 'embora' ou 'ainda que')." },
+                    { letter: "C", text: "Condicional (podendo ser substituída por 'caso')." },
+                    { letter: "D", text: "Conformativa (podendo ser substituída por 'conforme')." },
+                    { letter: "E", text: "Proporcional (podendo ser substituída por 'à medida que')." }
+                ],
+                answer: "B",
+                explanation: "Gabarito B! 'Conquanto' é um dos conectivos concessivos mais cobrados em bancas (= embora, ainda que, mesmo que, posto que). O trânsito lento era um obstáculo que NÃO impediu a chegada."
+            },
+            {
+                id: 14,
+                pillar: 6,
+                pillarTag: "Pilar 6 • Adverbiais e Reduzidas",
+                stem: "Assinale a alternativa que apresenta corretamente a relação semântica das locuções <strong>\"à medida que\"</strong> e <strong>\"na medida em que\"</strong>:",
+                options: [
+                    { letter: "A", text: "Ambas são sinônimas perfeitas e indicam proporção." },
+                    { letter: "B", text: "'À medida que' indica causa e 'na medida em que' indica proporção." },
+                    { letter: "C", text: "'À medida que' indica proporção (= à proporção que) e 'na medida em que' indica causa (= porque / visto que)." },
+                    { letter: "D", text: "'À medida que' indica condição e 'na medida em que' indica finalidade." },
+                    { letter: "E", text: "Ambas são desvios gramaticais condenados pela norma-padrão." }
+                ],
+                answer: "C",
+                explanation: "Gabarito C! Regra de ouro que despenca em prova: 'à medida que' = proporcional; 'na medida em que' = causal. (E atenção: a mistura 'à medida em que' é erro gramatical!)"
+            },
+            {
+                id: 15,
+                pillar: 6,
+                pillarTag: "Pilar 6 • Adverbiais e Reduzidas",
+                stem: "Releia o período: <em>\"<strong>Revisando</strong> os erros do simulado, você evita repeti-los na prova oficial.\"</em> A oração reduzida de gerúndio destacada expressa, no contexto, ideia equivalente a uma oração subordinada adverbial:",
+                options: [
+                    { letter: "A", text: "Condicional ('Se você revisar os erros do simulado...')." },
+                    { letter: "B", text: "Concessiva ('Embora você revise os erros do simulado...')." },
+                    { letter: "C", text: "Comparativa ('Como você revisa os erros do simulado...')." },
+                    { letter: "D", text: "Consecutiva ('Tanto que você revisa os erros...')." },
+                    { letter: "E", text: "Conformativa ('Segundo você revisa os erros...')." }
+                ],
+                answer: "A",
+                explanation: "Gabarito A! Ao desdobrar a oração reduzida de gerúndio ('Revisando...'), percebemos claramente a condição necessária para o resultado: 'Se você revisar / Caso você revise os erros do simulado, evita repeti-los'."
+            }
+        ];
+
+        const fixState = {
+            filter: 'all',
+            selected: {},
+            checked: {}
+        };
+
+        function renderFixation() {
+            const container = document.getElementById('fixation-container');
+            container.innerHTML = '';
+
+            const list = fixState.filter === 'all'
+                ? FIXATION_QUESTIONS
+                : FIXATION_QUESTIONS.filter(q => q.pillar === fixState.filter);
+
+            list.forEach(q => {
+                const chosen = fixState.selected[q.id];
+                const isChecked = fixState.checked[q.id];
+                const isCorrect = isChecked && chosen === q.answer;
+
+                const card = document.createElement('div');
+                card.id = `fix-card-${q.id}`;
+                card.className = 'bg-white rounded-3xl border border-slate-200 shadow-sm p-5 md:p-6 space-y-4';
+
+                const optsHtml = q.options.map(opt => {
+                    let btnClass = 'w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 text-sm ';
+                    let badgeClass = 'flex-shrink-0 w-7 h-7 rounded-lg font-extrabold text-xs flex items-center justify-center border ';
+
+                    if (isChecked) {
+                        if (opt.letter === q.answer) {
+                            btnClass += 'border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200';
+                            badgeClass += 'bg-emerald-600 text-white border-emerald-600';
+                        } else if (opt.letter === chosen && !isCorrect) {
+                            btnClass += 'border-rose-500 bg-rose-50 ring-2 ring-rose-200';
+                            badgeClass += 'bg-rose-600 text-white border-rose-600';
+                        } else {
+                            btnClass += 'border-slate-200 opacity-65';
+                            badgeClass += 'bg-slate-100 text-slate-600 border-slate-200';
+                        }
+                    } else if (opt.letter === chosen) {
+                        btnClass += 'border-indigo-600 bg-indigo-50 ring-2 ring-indigo-200';
+                        badgeClass += 'bg-indigo-600 text-white border-indigo-600';
+                    } else {
+                        btnClass += 'border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40';
+                        badgeClass += 'bg-slate-100 text-slate-700 border-slate-200';
+                    }
+
+                    return `
+                        <button type="button" onclick="selectFixOption(${q.id}, '${opt.letter}')" ${isChecked ? 'disabled' : ''} class="${btnClass}">
+                            <span class="${badgeClass}">${opt.letter}</span>
+                            <span class="pt-0.5 text-slate-700 leading-snug">${opt.text}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                let statusHtml = '<span class="text-xs font-bold text-slate-400">Em aberto</span>';
+                if (isChecked) {
+                    if (isCorrect) statusHtml = '<span class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">✓ Acerto</span>';
+                    else if (!chosen) statusHtml = `<span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">Em branco (Gabarito: ${q.answer})</span>`;
+                    else statusHtml = `<span class="text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-full">✕ Marcou ${chosen} (Gabarito: ${q.answer})</span>`;
+                } else if (chosen) {
+                    statusHtml = `<span class="text-xs font-bold text-indigo-600">Marcada: ${chosen}</span>`;
+                }
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-slate-900 text-white text-xs font-black px-3 py-1 rounded-full">Fixação ${q.id}</span>
+                            <a href="#pilar-${q.pillar}" class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-full hover:bg-indigo-100 transition">${q.pillarTag}</a>
+                        </div>
+                        ${statusHtml}
+                    </div>
+                    <p class="text-sm md:text-base font-semibold text-slate-800 leading-relaxed">${q.stem}</p>
+                    <div class="space-y-2">${optsHtml}</div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        ${!isChecked
+                            ? `<button type="button" onclick="checkFixQuestion(${q.id})" class="bg-slate-900 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Conferir Resposta</button>`
+                            : `<span class="text-xs font-bold text-slate-400">Questão corrigida</span>`
+                        }
+                        <a href="#pilar-${q.pillar}" class="text-xs font-bold text-indigo-600 hover:underline">Rever teoria deste pilar &uarr;</a>
+                    </div>
+                    ${isChecked ? `
+                        <div class="fade-in rounded-2xl p-4 border text-xs md:text-sm leading-relaxed ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-rose-50 border-rose-200 text-rose-950'}">
+                            <strong>Comentário:</strong> ${q.explanation}
+                        </div>
+                    ` : ''}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectFixOption(qId, letter) {
+            if (fixState.checked[qId]) return;
+            fixState.selected[qId] = letter;
+            renderFixation();
+        }
+
+        function checkFixQuestion(qId, silent = false) {
+            if (!fixState.selected[qId] && !silent) {
+                alert(`Escolha uma alternativa na Fixação ${qId} antes de conferir.`);
+                return;
+            }
+            fixState.checked[qId] = true;
+            updateFixScore();
+            renderFixation();
+        }
+
+        function gradeAllFixation() {
+            FIXATION_QUESTIONS.forEach(q => {
+                fixState.checked[q.id] = true;
+            });
+            updateFixScore();
+            renderFixation();
+        }
+
+        function resetFixation() {
+            fixState.selected = {};
+            fixState.checked = {};
+            updateFixScore();
+            renderFixation();
+        }
+
+        function filterFixation(val) {
+            fixState.filter = val;
+            ['all', 1, 2, 3, 4, 5, 6].forEach(k => {
+                const btn = document.getElementById(`filter-${k}`);
+                if (!btn) return;
+                btn.className = (k === val ? 'tab-active' : 'tab-inactive') + ' px-3 py-1.5 rounded-xl border text-xs font-bold transition';
+            });
+            renderFixation();
+        }
+
+        function updateFixScore() {
+            const total = FIXATION_QUESTIONS.length;
+            let correct = 0;
+            let checkedCount = 0;
+            FIXATION_QUESTIONS.forEach(q => {
+                if (fixState.checked[q.id]) {
+                    checkedCount++;
+                    if (fixState.selected[q.id] === q.answer) correct++;
+                }
+            });
+            const pct = checkedCount > 0 ? Math.round((correct / total) * 100) : 0;
+            document.getElementById('header-fix-score').textContent = correct;
+            document.getElementById('fix-score-display').textContent = `${correct}/${total}`;
+            document.getElementById('fix-pct-display').textContent = `${pct}%`;
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDuels();
+            renderFixation();
+            updateFixScore();
+        });
+    </script>
+</body>
+</html>

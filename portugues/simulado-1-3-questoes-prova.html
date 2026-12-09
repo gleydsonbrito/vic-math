@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tópico 1.3 (Parte 2) - Simulado de Coesão e Coerência Textual | Questões Padrão Prova (A–E)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.35s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-eliminated {
+            opacity: 0.45;
+            text-decoration: line-through;
+            background-color: #f8fafc;
+        }
+        .mode-active {
+            background-color: #4f46e5;
+            color: #ffffff;
+            border-color: #4f46e5;
+        }
+        .mode-inactive {
+            background-color: #ffffff;
+            color: #334155;
+            border-color: #cbd5e1;
+        }
+        .mode-inactive:hover {
+            background-color: #eef2ff;
+            border-color: #818cf8;
+            color: #3730a3;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-16">
+
+    <!-- Header Padrão Dark Slate-900 -->
+    <header class="bg-slate-900 text-white p-6 md:p-8 shadow-xl rounded-b-3xl mb-6 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-44 h-44 bg-indigo-500 rounded-full opacity-30 blur-3xl"></div>
+        <div class="absolute left-1/3 -bottom-12 w-40 h-40 bg-emerald-500 rounded-full opacity-20 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto">
+            <div class="flex flex-wrap items-center gap-2.5 mb-6">
+                <a href="../index.html" class="inline-flex items-center text-slate-300 hover:text-white font-semibold transition-colors duration-200 text-xs md:text-sm bg-slate-800/80 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg border border-slate-700 w-fit">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Painel Inicial
+                </a>
+                <a href="aula-1-3-teoria-fixacao.html" class="inline-flex items-center text-indigo-300 hover:text-white font-semibold transition-colors duration-200 text-xs md:text-sm bg-slate-800/80 hover:bg-indigo-700 px-3.5 py-1.5 rounded-lg border border-slate-700 w-fit">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    Revisar Teoria 1.3 (Parte 1)
+                </a>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Língua Portuguesa • 1.3</span>
+                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-2.5 py-1 rounded-full">Parte 2 de 2 • Simulado Oficial</span>
+                    </div>
+                    <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">Simulado de Coesão e Coerência Textual — Questões de Prova</h1>
+                    <p class="text-slate-400 text-sm md:text-base font-medium mt-1">20 Questões Inéditas Padrão Banca (A–E) • Tempo Sugerido: 40 min • Gabarito Comentado</p>
+                </div>
+
+                <div class="bg-slate-800/90 backdrop-blur border border-slate-700 px-4 py-3 rounded-2xl flex items-center gap-4 shadow-inner w-full md:w-auto justify-between md:justify-end">
+                    <div class="text-left md:text-right">
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Cronômetro</p>
+                        <p id="header-timer" class="text-lg font-black text-amber-400 tabular-nums">00:00</p>
+                    </div>
+                    <div class="h-9 w-px bg-slate-700"></div>
+                    <div class="text-right">
+                        <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Respondidas</p>
+                        <p class="text-lg font-black text-emerald-400"><span id="header-progress">0</span>/20</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra Sticky de Controle do Simulado -->
+    <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm mb-8">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs md:text-sm font-semibold overflow-x-auto whitespace-nowrap">
+                <a href="#painel-controle" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Cartão-Resposta</a>
+                <a href="#simulado-questoes" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">Prova (Q1–Q20)</a>
+                <a href="#diagnostico" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">Relatório &amp; Próximo Passo</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-xl">
+                    <span id="sticky-timer" class="text-xs font-extrabold text-slate-800 tabular-nums">00:00</span>
+                    <button type="button" id="timer-toggle-btn" onclick="toggleTimer()" class="text-[11px] font-bold text-indigo-700 hover:text-indigo-900 bg-white border border-slate-200 px-2 py-0.5 rounded-lg transition">
+                        Iniciar
+                    </button>
+                    <button type="button" onclick="resetTimer()" title="Zerar cronômetro" class="text-[11px] font-bold text-slate-500 hover:text-rose-600 px-1 transition">
+                        ↺
+                    </button>
+                </div>
+
+                <div class="hidden sm:flex items-center gap-2 min-w-[120px]">
+                    <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                        <div id="top-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="top-progress-pct" class="text-xs font-bold text-slate-600">0%</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 space-y-8">
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 1: PAINEL DE MODO + CARTÃO-RESPOSTA NAVEGÁVEL   -->
+        <!-- ===================================================== -->
+        <section id="painel-controle" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-7 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Ambiente de Prova • CAp/UPE &amp; IFPE</span>
+                    <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mt-1">Configuração e Cartão-Resposta</h2>
+                    <p id="mode-description" class="text-xs md:text-sm text-slate-600 mt-1">
+                        <strong>Modo Prova Real:</strong> os pilares ficam ocultos para evitar pistas e o gabarito comentado é liberado ao clicar em <em>Finalizar e Corrigir Simulado</em>.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-mode-exam" onclick="setMode('exam')" class="mode-active px-3.5 py-2 rounded-xl border text-xs font-bold transition">
+                        Modo Prova Real
+                    </button>
+                    <button type="button" id="btn-mode-study" onclick="setMode('study')" class="mode-inactive px-3.5 py-2 rounded-xl border text-xs font-bold transition">
+                        Modo Treino (Conferir 1 a 1)
+                    </button>
+                    <button type="button" onclick="resetExam()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:border-rose-400 hover:text-rose-700 text-xs font-bold text-slate-600 transition">
+                        Reiniciar Tudo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grade 1-20 do Cartão-Resposta -->
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="font-bold text-slate-700 uppercase tracking-wider">Navegação Rápida (Clique no número para ir à questão)</span>
+                    <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-500">
+                        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Em branco</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-indigo-600"></span> Marcada</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400"></span> Revisar</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500"></span> Acerto</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500"></span> Erro</span>
+                    </div>
+                </div>
+                <div id="answer-sheet-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 2: TEXTOS-BASE + 20 QUESTÕES DO SIMULADO        -->
+        <!-- ===================================================== -->
+        <section id="simulado-questoes" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Caderno de Questões • Padrão Oficial (A–E)</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">20 Questões de Coesão e Coerência Textual</h2>
+                    <p class="text-sm text-slate-600 mt-1">Distribuídas em 5 textos-base diversificados, cobrindo todos os 6 pilares do Tópico 1.3. Use <strong>Riscar</strong> e <strong>Revisar</strong> como na prova impressa.</p>
+                </div>
+                <span class="text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-full w-fit">Meta de aprovação: ≥ 16/20 (80%)</span>
+            </div>
+
+            <!-- Container dinâmico dos textos e questões -->
+            <div id="quiz-container" class="space-y-8"></div>
+
+            <!-- Botão de Correção Final -->
+            <div class="pt-2">
+                <button type="button" id="finish-btn" onclick="gradeAll()" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg transition text-base md:text-lg">
+                    Finalizar Simulado e Gerar Relatório Completo
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 3: RELATÓRIO FINAL + DIAGNÓSTICO POR PILAR      -->
+        <!-- (SEMPRE VISÍVEL LOGO AO CARREGAR A PÁGINA)            -->
+        <!-- ===================================================== -->
+        <section id="diagnostico" class="space-y-6 pt-2">
+            <!-- Painel de Desempenho -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Relatório Oficial • Simulado 1.3</span>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">Diagnóstico por Pilar de Coesão e Coerência</h2>
+                        <p id="diag-subtitle" class="text-sm text-slate-600 mt-1">Finalize o simulado (ou confira questões no Modo Treino) para visualizar seu aproveitamento detalhado por habilidade.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-4 w-full md:w-auto">
+                        <div class="text-center px-2">
+                            <p class="text-[11px] font-bold uppercase text-slate-500">Acertos</p>
+                            <p id="diag-score" class="text-2xl font-black text-indigo-600">0/20</p>
+                        </div>
+                        <div class="hidden sm:block h-10 w-px bg-slate-200"></div>
+                        <div class="text-center px-2">
+                            <p class="text-[11px] font-bold uppercase text-slate-500">Nota</p>
+                            <p id="diag-pct" class="text-2xl font-black text-emerald-600">0%</p>
+                        </div>
+                        <div class="hidden sm:block h-10 w-px bg-slate-200"></div>
+                        <div class="text-center px-2">
+                            <p class="text-[11px] font-bold uppercase text-slate-500">Tempo</p>
+                            <p id="diag-time" class="text-xl font-black text-slate-700 tabular-nums">00:00</p>
+                        </div>
+                        <div class="hidden sm:block h-10 w-px bg-slate-200"></div>
+                        <div class="text-center px-2">
+                            <p class="text-[11px] font-bold uppercase text-slate-500">Status</p>
+                            <span id="diag-badge" class="inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">Aguardando prova</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid dos 6 Pilares (Sempre Renderizado) -->
+                <div id="pillar-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
+            </div>
+
+            <!-- Card de Próximo Passo + Link Direto para o Tópico 1.4 -->
+            <div class="bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden">
+                <div class="absolute -right-12 -bottom-12 w-52 h-52 bg-indigo-500 rounded-full opacity-25 blur-3xl"></div>
+                <div class="absolute left-1/4 -top-12 w-44 h-44 bg-emerald-500 rounded-full opacity-20 blur-3xl"></div>
+
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Próximo Módulo • Tópico 1.4</span>
+                            <span class="text-xs font-semibold text-slate-400">Língua Portuguesa • Morfologia</span>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-extrabold tracking-tight">Dominou Coesão e Coerência? Avance para Morfologia!</h3>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                            Com o domínio das articulações referenciais, sequenciais e lógicas do texto, você está pronto para aprofundar a <strong>Morfologia (Formação e Classes de Palavras)</strong> no Tópico 1.4 — ou revisar algum pilar na Parte 1 antes de seguir.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[270px]">
+                        <a href="aula-1-4-teoria-fixacao.html" class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-4 rounded-2xl shadow-lg transition text-sm md:text-base text-center">
+                            Avançar para Tópico 1.4 (Teoria)
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </a>
+
+                        <div class="grid grid-cols-3 gap-2">
+                            <a href="aula-1-3-teoria-fixacao.html" class="text-center text-xs font-bold bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 px-3 py-2.5 rounded-xl transition">
+                                Teoria 1.3
+                            </a>
+                            <a href="../index.html" class="text-center text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2.5 rounded-xl transition">
+                                Painel Inicial
+                            </a>
+                            <button type="button" onclick="resetExam()" class="text-center text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-3 py-2.5 rounded-xl transition">
+                                Refazer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé Discreto -->
+    <footer class="max-w-5xl mx-auto px-4 mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p class="font-semibold text-slate-600">Língua Portuguesa • Tópico 1.3 — Coesão e Coerência Textual (Parte 2: Simulado de Questões de Prova)</p>
+        <div class="flex flex-wrap items-center gap-4 font-semibold">
+            <a href="../index.html" class="hover:text-indigo-600 transition">Painel Inicial</a>
+            <a href="./aula-1-3-teoria-fixacao.html" class="hover:text-indigo-600 transition">&larr; Teoria 1.3</a>
+            <a href="#painel-controle" class="hover:text-indigo-600 transition">Cartão-Resposta</a>
+            <a href="./aula-1-4-teoria-fixacao.html" class="text-indigo-600 hover:text-indigo-800 transition">Tópico 1.4 (Morfologia) &rarr;</a>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // METADADOS DOS 6 PILARES DE COESÃO E COERÊNCIA TEXTUAL
+        // ============================================================
+        const PILLARS = [
+            { id: 1, name: "1. Coesão Referencial", short: "Anáfora, catáfora e retomada pronominal" },
+            { id: 2, name: "2. Coesão Lexical e Elipse", short: "Sinônimos, hiperônimos, nominalização e elipse" },
+            { id: 3, name: "3. Coesão Sequencial", short: "Conectivos, conjunções e operadores argumentativos" },
+            { id: 4, name: "4. Coerência Interna", short: "Não contradição, causa/efeito e progressão temática" },
+            { id: 5, name: "5. Coerência Externa e Implícitos", short: "Pressupostos, subentendidos e adequação pragmática" },
+            { id: 6, name: "6. Ambiguidade, Paralelismo e Reescrita", short: "Clareza estrutural, simetria e paráfrase fiel" }
+        ];
+
+        // ============================================================
+        // 5 TEXTOS-BASE DIVERSIFICADOS (PADRÃO IFPE / CAp-UPE)
+        // ============================================================
+        const TEXT_BLOCKS = [
+            {
+                id: "T1",
+                tag: "TEXTO I • Para as questões 1 a 4",
+                title: "Mobilidade ativa e o direito à cidade",
+                source: "Artigo de opinião inédito elaborado em estilo de prova oficial (IFPE / CAp-UPE).",
+                paragraphs: [
+                    "Durante décadas, o planejamento das grandes metrópoles brasileiras priorizou o automóvel particular, alargando avenidas e reduzindo espaços de convivência. <strong>Esse modelo</strong>, no entanto, intensificou os congestionamentos, elevou a poluição sonora e tornou os deslocamentos diários mais exaustivos para a população.",
+                    "Diante desse cenário, urbanistas defendem <strong>isto</strong> com firmeza: devolver as ruas às pessoas por meio de calçadas acessíveis, ciclovias integradas e arborização contínua. Caminhadas curtas, viagens de bicicleta e uso de patinetes vêm ganhando espaço nas capitais, pois <strong>esses modais sustentáveis</strong> reduzem a emissão de gases poluentes e melhoram a saúde cardiovascular dos moradores.",
+                    "<strong>Embora</strong> a implantação de faixas exclusivas para ciclistas enfrente resistência inicial de parte dos motoristas, estudos de mobilidade comprovam que ruas mais seguras também fortalecem o comércio local e valorizam os bairros."
+                ]
+            },
+            {
+                id: "T2",
+                tag: "TEXTO II • Para as questões 5 a 8",
+                title: "A biblioteca do bairro que virou ponto de encontro",
+                source: "Crônica inédita para análise de coesão, elipse e coerência interna.",
+                paragraphs: [
+                    "Quando a antiga casa de esquina foi reformada pela associação de moradores, poucos imaginavam que o salão de leitura ganharia tanta vida. A bibliotecária voluntária organizou oficinas semanais de contação de histórias e convidou estudantes do ensino médio para <strong>ajudá-la</strong> na catalogação dos volumes doados.",
+                    "Aos sábados pela manhã, o movimento se divide em pequenas rodas. Os adolescentes procuram quadrinhos e romances de aventura; as crianças menores, livros ilustrados de histórias fantásticas. O espaço, <strong>cujo</strong> acervo começou com menos de duzentos títulos, hoje ultrapassa três mil exemplares.",
+                    "<strong>À medida que</strong> novos leitores passaram a frequentar o local, o silêncio rígido deu lugar a debates respeitosos, clubes do livro e trocas de recomendações entre vizinhos de diferentes idades."
+                ]
+            },
+            {
+                id: "T3",
+                tag: "TEXTO III • Para as questões 9 a 12",
+                title: "O silêncio dos corais no litoral nordestino",
+                source: "Texto de divulgação científica inédito (padrão IFPE / CAp-UPE).",
+                paragraphs: [
+                    "Os recifes de coral funcionam como verdadeiros berçários marinhos e protegem a linha costeira contra a força das marés. Quando a temperatura dos oceanos sobe acima da média histórica por semanas seguidas, os corais expulsam as microalgas que lhes fornecem cor e nutrientes — <strong>o que</strong> desencadeia o fenômeno conhecido como branqueamento.",
+                    "<strong>Esse aquecimento prolongado</strong>, somado ao descarte irregular de plásticos e esgoto sem tratamento, fragiliza ecossistemas inteiros. Sem os recifes saudáveis, peixes pequenos perdem abrigo e alimento, reduzindo drasticamente a biodiversidade e a renda de famílias que vivem da pesca artesanal.",
+                    "Ainda assim, há sinais de esperança. Em uma reserva marinha de Pernambuco, após um ano de oficinas educativas e instalação de boias de sinalização, os pescadores locais <strong>deixaram de</strong> ancorar embarcações diretamente sobre as formações rochosas."
+                ]
+            },
+            {
+                id: "T4",
+                tag: "TEXTO IV • Para as questões 13 a 16",
+                title: "Entre algoritmos e escolhas: quem decide o que lemos?",
+                source: "Editorial inédito elaborado para análise de operadores argumentativos e coerência.",
+                paragraphs: [
+                    "Ao abrir uma rede social, o usuário raramente percebe que a sequência de notícias e vídeos exibida na tela não é aleatória. Os sistemas de recomendação priorizam conteúdos capazes de reter a atenção por mais tempo, <strong>visto que</strong> o modelo de negócio das plataformas depende diretamente da permanência diante da tela; <strong>portanto</strong>, postagens que despertam indignação imediata costumam circular muito mais rápido do que análises ponderadas.",
+                    "O resultado desse mecanismo é a formação das chamadas bolhas informativas. Quando um leitor interage apenas com opiniões idênticas às suas, perde o contato com argumentos divergentes e empobrece sua capacidade de avaliar problemas complexos.",
+                    "Numa palestra recente sobre letramento digital, um jornalista conversou com um pesquisador sobre <strong>seu</strong> artigo a respeito de desinformação e defendeu que a escola tem papel decisivo na formação de leitores críticos."
+                ]
+            },
+            {
+                id: "T5",
+                tag: "TEXTO V • Para as questões 17 a 20",
+                title: "Do cordel impresso às redes digitais",
+                source: "Reportagem cultural inédita (padrão CAp-UPE / IFPE).",
+                paragraphs: [
+                    "Nascida nas feiras do Nordeste e reconhecida como Patrimônio Cultural do Brasil, a literatura de cordel atravessa gerações combinando métrica rigorosa, humor afiado e crônica social. <strong>Apesar de</strong> enfrentar a concorrência dos vídeos curtos na internet, o folheto em versos conquistou novos públicos em podcasts, perfis literários e projetos escolares.",
+                    "Jovens cordelistas passaram a publicar sextilhas sobre ciência, meio ambiente e cotidiano urbano sem abandonar a xilogravura tradicional nas capas. A cada feira literária, o festival busca valorizar os poetas populares, incentivar a leitura nas escolas públicas e <strong>que os estudantes conheçam</strong> as oficinas de gravação em madeira.",
+                    "Para os organizadores, a sobrevivência do cordel prova que tradição e tecnologia não são inimigas: <strong>uma vez que</strong> a poesia encontra novos suportes, ela amplia seu alcance sem perder suas raízes."
+                ]
+            }
+        ];
+
+        // ============================================================
+        // 20 QUESTÕES INÉDITAS PADRÃO BANCA (A–E)
+        // ============================================================
+        const QUESTIONS = [
+            // ---------- TEXTO I (Q1 a Q4) ----------
+            {
+                id: 1,
+                textId: "T1",
+                pillar: 1,
+                pillarLabel: "Pilar 1 • Coesão Referencial",
+                stem: "No 1º parágrafo do Texto I, a expressão destacada <strong>\"Esse modelo\"</strong> atua como mecanismo de coesão referencial anafórica. O referente retomado por essa expressão no texto é:",
+                options: [
+                    { letter: "A", text: "O aumento dos congestionamentos nas capitais brasileiras." },
+                    { letter: "B", text: "O planejamento urbano que priorizou o automóvel particular, alargando avenidas e reduzindo espaços de convivência." },
+                    { letter: "C", text: "A implantação de ciclovias integradas e calçadas acessíveis." },
+                    { letter: "D", text: "A redução da emissão de gases poluentes pelos modais sustentáveis." },
+                    { letter: "E", text: "O fortalecimento do comércio local nos bairros arborizados." }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. Os congestionamentos são apresentados como CONSEQUÊNCIA de 'Esse modelo', e não como seu referente.",
+                    B: "Correta! 'Esse modelo' encapsula e retoma toda a ideia do período anterior: o planejamento metropolitano voltado ao carro particular em detrimento dos espaços de convivência.",
+                    C: "Incorreta. Ciclovias e calçadas acessíveis aparecem apenas no 2º parágrafo, como alternativa contrária a 'Esse modelo'.",
+                    D: "Incorreta. Trata-se de um benefício posterior dos modais sustentáveis, não do referente de 'Esse modelo'.",
+                    E: "Incorreta. Essa informação aparece apenas no 3º parágrafo."
+                }
+            },
+            {
+                id: 2,
+                textId: "T1",
+                pillar: 1,
+                pillarLabel: "Pilar 1 • Coesão Referencial",
+                stem: "Observe o emprego do pronome demonstrativo destacado no 2º parágrafo do Texto I: <em>\"urbanistas defendem <strong>isto</strong> com firmeza: devolver as ruas às pessoas por meio de calçadas acessíveis, ciclovias integradas e arborização contínua.\"</em> Quanto ao mecanismo coesivo utilizado, afirma-se corretamente que <strong>\"isto\"</strong> estabelece uma:",
+                options: [
+                    { letter: "A", text: "Anáfora, pois retoma a expressão 'deslocamentos diários' do parágrafo anterior." },
+                    { letter: "B", text: "Catáfora, pois anuncia e antecipa uma informação que será explicitada logo após os dois-pontos." },
+                    { letter: "C", text: "Elipse, pois omite um termo que já havia sido citado no início do período." },
+                    { letter: "D", text: "Substituição lexical por hiperonímia, pois troca uma palavra por outra mais abrangente." },
+                    { letter: "E", text: "Incoerência referencial, pois a norma-padrão proíbe o uso de 'isto' antes de dois-pontos." }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. Anáfora aponta para trás; aqui, 'isto' aponta para a frente (o que vem depois dos dois-pontos).",
+                    B: "Correta! O pronome demonstrativo de 1ª pessoa ('isto') realiza coesão catafórica ao antecipar a proposta dos urbanistas apresentada na sequência ('devolver as ruas às pessoas...').",
+                    C: "Incorreta. Elipse é a omissão de um termo subentendido, não o uso de um pronome antecipador.",
+                    D: "Incorreta. 'Isto' é um recurso gramatical/pronominal, não substituição lexical por hiperônimo.",
+                    E: "Incorreta. Pelo contrário: a norma-padrão recomenda justamente 'este/esta/isto' para referências catafóricas (o que ainda será dito)."
+                }
+            },
+            {
+                id: 3,
+                textId: "T1",
+                pillar: 2,
+                pillarLabel: "Pilar 2 • Coesão Lexical e Elipse",
+                stem: "No 2º parágrafo do Texto I, o autor evita repetir os termos <em>\"Caminhadas curtas, viagens de bicicleta e uso de patinetes\"</em> empregando a expressão <strong>\"esses modais sustentáveis\"</strong>. Esse recurso de coesão lexical denomina-se retomada por:",
+                options: [
+                    { letter: "A", text: "Antonímia, pois opõe sentidos contrários no mesmo período." },
+                    { letter: "B", text: "Hiponímia, pois substitui um termo geral por um exemplo mais específico." },
+                    { letter: "C", text: "Hiperonímia, pois substitui itens específicos por uma categoria mais abrangente que os engloba." },
+                    { letter: "D", text: "Catáfora pronominal, pois antecipa exemplos que ainda não apareceram no texto." },
+                    { letter: "E", text: "Pleonasmo vicioso, pois repete desnecessariamente a mesma ideia sem função coesiva." }
+                ],
+                answer: "C",
+                explanations: {
+                    A: "Incorreta. Antonímia envolve oposição de significados (ex.: claro/escuro), o que não ocorre aqui.",
+                    B: "Incorreta. O movimento foi do específico (caminhadas, bicicleta, patinetes) para o geral (modais sustentáveis), e não o inverso.",
+                    C: "Correta! 'Modais sustentáveis' é um hiperônimo (termo de sentido amplo) que engloba e retoma os hipônimos citados antes (caminhadas, bicicleta e patinetes).",
+                    D: "Incorreta. A retomada aponta para termos já mencionados antes (movimento anafórico, não catafórico).",
+                    E: "Incorreta. Trata-se de um recurso estilístico e coesivo valorizado, pois evita repetição e acrescenta a avaliação 'sustentáveis'."
+                }
+            },
+            {
+                id: 4,
+                textId: "T1",
+                pillar: 3,
+                pillarLabel: "Pilar 3 • Coesão Sequencial",
+                stem: "No 3º parágrafo do Texto I — <em>\"<strong>Embora</strong> a implantação de faixas exclusivas para ciclistas enfrente resistência inicial de parte dos motoristas, estudos de mobilidade comprovam que ruas mais seguras também fortalecem o comércio local\"</em> —, o conectivo destacado pode ser substituído, <strong>mantendo exatamente a mesma relação lógica e a correção gramatical sem alterar o verbo</strong>, por:",
+                options: [
+                    { letter: "A", text: "Portanto" },
+                    { letter: "B", text: "Ainda que" },
+                    { letter: "C", text: "Visto que" },
+                    { letter: "D", text: "Contudo" },
+                    { letter: "E", text: "Caso" }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. 'Portanto' indica conclusão, não concessão.",
+                    B: "Correta! 'Embora' e 'Ainda que' são conectivos concessivos equivalentes e ambos regem o verbo no modo subjuntivo ('enfrente').",
+                    C: "Incorreta. 'Visto que' indica causa (= porque/já que), alterando completamente o sentido do período.",
+                    D: "Incorreta. 'Contudo' é conjunção coordenativa adversativa (= mas) e não pode iniciar essa oração subordinada com o verbo no subjuntivo ('enfrente').",
+                    E: "Incorreta. 'Caso' indica condição/hipótese, e não concessão (fato real que não impede a tese principal)."
+                }
+            },
+
+            // ---------- TEXTO II (Q5 a Q8) ----------
+            {
+                id: 5,
+                textId: "T2",
+                pillar: 1,
+                pillarLabel: "Pilar 1 • Coesão Referencial",
+                stem: "No Texto II, analise os pronomes destacados: <em>\"convidou estudantes do ensino médio para <strong>ajudá-la</strong>\"</em> (1º parágrafo) e <em>\"O espaço, <strong>cujo</strong> acervo começou com menos de duzentos títulos\"</em> (2º parágrafo). Os referentes retomados por <strong>\"-la\"</strong> e <strong>\"cujo\"</strong> são, respectivamente:",
+                options: [
+                    { letter: "A", text: "A associação de moradores — os livros ilustrados." },
+                    { letter: "B", text: "A bibliotecária voluntária — o espaço (a biblioteca)." },
+                    { letter: "C", text: "A antiga casa de esquina — os adolescentes." },
+                    { letter: "D", text: "A contação de histórias — a bibliotecária voluntária." },
+                    { letter: "E", text: "A bibliotecária voluntária — os duzentos títulos." }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. Quem organizou as oficinas e convidou os estudantes para ajudá-la foi a bibliotecária voluntária, não a associação de moradores.",
+                    B: "Correta! '-la' retoma 'a bibliotecária voluntária' (ajudar a bibliotecária) e 'cujo' liga 'acervo' ao possuidor 'O espaço' (= o acervo do espaço).",
+                    C: "Incorreta. Não se convida estudantes para 'ajudar a casa', nem o acervo pertence aos adolescentes.",
+                    D: "Incorreta. '-la' não retoma 'contação de histórias', e 'cujo' refere-se a 'O espaço'.",
+                    E: "Incorreta. 'Cujo' retoma o antecedente 'O espaço', concordando em gênero/número com 'acervo'."
+                }
+            },
+            {
+                id: 6,
+                textId: "T2",
+                pillar: 2,
+                pillarLabel: "Pilar 2 • Coesão Lexical e Elipse",
+                stem: "Releia o seguinte período do 2º parágrafo do Texto II: <em>\"Os adolescentes procuram quadrinhos e romances de aventura; as crianças menores, livros ilustrados de histórias fantásticas.\"</em> A vírgula colocada logo após <strong>\"menores\"</strong> sinaliza um recurso coesivo muito usado para evitar repetição desnecessária. Trata-se da:",
+                options: [
+                    { letter: "A", text: "Elipse (zeugma) do verbo 'procuram', recuperável pelo contexto anterior." },
+                    { letter: "B", text: "Catáfora da expressão 'livros ilustrados', antecipada pelo ponto e vírgula." },
+                    { letter: "C", text: "Substituição de um substantivo concreto por um abstrato (nominalização)." },
+                    { letter: "D", text: "Omissão do sujeito 'as crianças menores', tornando a oração sem sujeito." },
+                    { letter: "E", text: "Quebra de paralelismo sintático que compromete a compreensão do trecho." }
+                ],
+                answer: "A",
+                explanations: {
+                    A: "Correta! A vírgula marca a elipse (especificamente zeugma) do verbo 'procuram' ('as crianças menores [procuram] livros ilustrados...'), mantendo a frase concisa e coesa.",
+                    B: "Incorreta. Não há antecipação catafórica, mas omissão de um verbo já expresso anteriormente.",
+                    C: "Incorreta. Não ocorre transformação de verbo em substantivo (nominalização).",
+                    D: "Incorreta. O sujeito 'as crianças menores' está explícito na frase; o termo omitido é o verbo 'procuram'.",
+                    E: "Incorreta. Pelo contrário, há paralelismo claro entre as duas orações coordenadas."
+                }
+            },
+            {
+                id: 7,
+                textId: "T2",
+                pillar: 4,
+                pillarLabel: "Pilar 4 • Coerência Interna",
+                stem: "Considerando o princípio da <strong>coerência interna (não contradição)</strong> e o sentido global do Texto II, assinale a frase que, se acrescentada ao final do 3º parágrafo, <strong>quebraria a coerência do texto</strong>:",
+                options: [
+                    { letter: "A", text: "Assim, o antigo imóvel consolidou-se como referência cultural e afetiva para toda a vizinhança." },
+                    { letter: "B", text: "Com o apoio contínuo de voluntários, a programação pretende incluir saraus de poesia nos próximos meses." },
+                    { letter: "C", text: "Por isso, a biblioteca permaneceu permanentemente vazia e rejeitada pelos moradores desde a inauguração." },
+                    { letter: "D", text: "Essa integração provou que ler pode ser, ao mesmo tempo, uma experiência individual e coletiva." },
+                    { letter: "E", text: "Hoje, novos doadores continuam ampliando o acervo com obras literárias e paradidáticas." }
+                ],
+                answer: "C",
+                explanations: {
+                    A: "Incorreta (mantém a coerência). Conclui harmonicamente o papel comunitário descrito nos três parágrafos.",
+                    B: "Incorreta (mantém a coerência). Dá continuidade lógica ao trabalho voluntário iniciado no texto.",
+                    C: "Correta (quebra a coerência)! Todo o texto mostra o crescimento do acervo (de 200 para mais de 3 mil livros) e a intensa participação de crianças, adolescentes e vizinhos. Afirmar que ficou 'permanentemente vazia e rejeitada' gera contradição direta.",
+                    D: "Incorreta (mantém a coerência). Sintetiza os debates e clubes do livro mencionados no 3º parágrafo.",
+                    E: "Incorreta (mantém a coerência). Continua a progressão sobre a expansão do acervo."
+                }
+            },
+            {
+                id: 8,
+                textId: "T2",
+                pillar: 3,
+                pillarLabel: "Pilar 3 • Coesão Sequencial",
+                stem: "No 3º parágrafo do Texto II, a locução conjuntiva destacada em <em>\"<strong>À medida que</strong> novos leitores passaram a frequentar o local, o silêncio rígido deu lugar a debates respeitosos\"</em> estabelece uma relação lógico-semântica de:",
+                options: [
+                    { letter: "A", text: "Condição, podendo ser substituída por 'caso' sem alteração de sentido." },
+                    { letter: "B", text: "Proporcionalidade, indicando que os dois processos evoluem simultânea e gradativamente." },
+                    { letter: "C", text: "Finalidade, indicando o objetivo principal da reforma do imóvel." },
+                    { letter: "D", text: "Concessão, indicando um obstáculo que não impediu os debates." },
+                    { letter: "E", text: "Alternância, apresentando duas situações mutuamente excludentes." }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. 'Caso' expressa hipótese/condição, não evolução simultânea.",
+                    B: "Correta! 'À medida que' (equivalente a 'à proporção que') é locução conjuntiva proporcional: quanto mais leitores chegavam, mais o espaço se transformava em ambiente de diálogo. (Atenção: não confundir com 'na medida em que', que tem valor causal!)",
+                    C: "Incorreta. Finalidade seria expressa por 'para que' ou 'a fim de que'.",
+                    D: "Incorreta. Concessão seria expressa por 'embora' ou 'apesar de'.",
+                    E: "Incorreta. Alternância seria expressa por 'ou... ou', 'ora... ora'."
+                }
+            },
+
+            // ---------- TEXTO III (Q9 a Q12) ----------
+            {
+                id: 9,
+                textId: "T3",
+                pillar: 1,
+                pillarLabel: "Pilar 1 • Coesão Referencial",
+                stem: "Releia o final do 1º parágrafo do Texto III: <em>\"os corais expulsam as microalgas que lhes fornecem cor e nutrientes — <strong>o que</strong> desencadeia o fenômeno conhecido como branqueamento.\"</em> Nessa construção, a expressão coesiva <strong>\"o que\"</strong> retoma:",
+                options: [
+                    { letter: "A", text: "Apenas o substantivo 'nutrientes'." },
+                    { letter: "B", text: "Apenas a expressão 'a linha costeira'." },
+                    { letter: "C", text: "Todo o fato expresso na oração anterior (a expulsão das microalgas pelos corais)." },
+                    { letter: "D", text: "A expressão 'berçários marinhos', citada no período inicial." },
+                    { letter: "E", text: "O termo posterior 'branqueamento', caracterizando uma catáfora." }
+                ],
+                answer: "C",
+                explanations: {
+                    A: "Incorreta. Não são os 'nutrientes' que desencadeiam o branqueamento, e sim a perda das microalgas.",
+                    B: "Incorreta. 'Linha costeira' está no primeiro período e não tem relação direta com o desencadeamento do branqueamento.",
+                    C: "Correta! Quando 'o que' equivale a 'fato que / coisa que', funciona como retomada oracional, sintetizando toda a ação anterior ('expulsar as microalgas').",
+                    D: "Incorreta. 'Berçários marinhos' descreve a função ecológica dos recifes, não a causa do branqueamento.",
+                    E: "Incorreta. 'O que' é anafórico (retoma a oração anterior) e atua como sujeito de 'desencadeia'."
+                }
+            },
+            {
+                id: 10,
+                textId: "T3",
+                pillar: 2,
+                pillarLabel: "Pilar 2 • Coesão Lexical e Elipse",
+                stem: "No início do 2º parágrafo do Texto III, o autor emprega a expressão <strong>\"Esse aquecimento prolongado\"</strong> para retomar a oração do 1º parágrafo <em>\"Quando a temperatura dos oceanos sobe acima da média histórica por semanas seguidas\"</em>. Esse mecanismo de coesão, que transforma um processo verbal anterior em um substantivo encapsulador, é chamado de:",
+                options: [
+                    { letter: "A", text: "Nominalização (encapsulamento lexical)." },
+                    { letter: "B", text: "Coesão sequencial por conjunção conclusiva." },
+                    { letter: "C", text: "Elipse de termo acessório." },
+                    { letter: "D", text: "Ambiguidade referencial por excesso de pronomes." },
+                    { letter: "E", text: "Inversão da ordem lógica entre causa e consequência." }
+                ],
+                answer: "A",
+                explanations: {
+                    A: "Correta! A nominalização transforma uma ação/processo expresso por verbo ('a temperatura sobe... por semanas seguidas') em um grupo nominal ('Esse aquecimento prolongado'), garantindo progressão fluida e elegante entre parágrafos.",
+                    B: "Incorreta. Não há conjunção conclusiva ('portanto', 'logo') conectando os parágrafos.",
+                    C: "Incorreta. Não houve omissão (elipse), mas síntese por meio de um substantivo.",
+                    D: "Incorreta. O referente é totalmente claro e inequívoco.",
+                    E: "Incorreta. A relação lógica permanece perfeitamente preservada."
+                }
+            },
+            {
+                id: 11,
+                textId: "T3",
+                pillar: 4,
+                pillarLabel: "Pilar 4 • Coerência Interna",
+                stem: "Com base nas relações lógicas de <strong>causa e consequência</strong> construídas nos 1º e 2º parágrafos do Texto III, assinale a afirmação <strong>coerente</strong> com o texto:",
+                options: [
+                    { letter: "A", text: "A queda na renda dos pescadores artesanais é a causa direta da elevação da temperatura dos oceanos." },
+                    { letter: "B", text: "O branqueamento dos corais ocorre porque os peixes pequenos abandonam as formações rochosas." },
+                    { letter: "C", text: "O aquecimento prolongado da água e a poluição fragilizam os recifes, o que gera perda de abrigo para peixes e redução da renda da pesca artesanal." },
+                    { letter: "D", text: "As microalgas expulsam os corais do litoral sempre que há instalação de boias de sinalização." },
+                    { letter: "E", text: "Os recifes de coral deixaram de proteger a linha costeira por causa das oficinas educativas." }
+                ],
+                answer: "C",
+                explanations: {
+                    A: "Incorreta. Inverte causa e efeito: a queda na renda é consequência da degradação dos recifes, não causa do aquecimento oceânico.",
+                    B: "Incorreta. O branqueamento decorre da expulsão das microalgas provocada pela alta temperatura da água.",
+                    C: "Correta! Reproduz fielmente a cadeia causal apresentada no texto: aquecimento + poluição → degradação dos recifes → perda de abrigo/alimento dos peixes → queda na biodiversidade e na renda da pesca artesanal.",
+                    D: "Incorreta. São os corais que expulsam as microalgas, e as boias de sinalização são medida de preservação, não de dano.",
+                    E: "Incorreta. As oficinas educativas produziram efeito positivo (proteção dos recifes), não negativo."
+                }
+            },
+            {
+                id: 12,
+                textId: "T3",
+                pillar: 5,
+                pillarLabel: "Pilar 5 • Coerência Externa e Implícitos",
+                stem: "Analise a frase final do Texto III: <em>\"após um ano de oficinas educativas e instalação de boias de sinalização, os pescadores locais <strong>deixaram de</strong> ancorar embarcações diretamente sobre as formações rochosas.\"</em> A locução verbal destacada ativa um <strong>pressuposto linguístico</strong> indiscutível. Qual é esse pressuposto?",
+                options: [
+                    { letter: "A", text: "Os pescadores abandonaram definitivamente a atividade pesqueira na região." },
+                    { letter: "B", text: "Antes das oficinas educativas e das boias, os pescadores costumavam ancorar embarcações sobre as formações rochosas." },
+                    { letter: "C", text: "As boias de sinalização impedem qualquer barco de navegar próximo ao litoral pernambucano." },
+                    { letter: "D", text: "O branqueamento dos corais já foi completamente revertido em todo o Nordeste." },
+                    { letter: "E", text: "Os pescadores nunca haviam passado perto dos recifes antes da campanha." }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. Eles deixaram de ancorar sobre as rochas, não deixaram de pescar.",
+                    B: "Correta! Verbos que indicam mudança de estado ou interrupção de hábito (como 'deixar de', 'parar de') trazem como pressuposto lógico obrigatório que a ação ocorria antes.",
+                    C: "Incorreta. Extrapola o texto; boias orientam o fundeio seguro, não proíbem a navegação.",
+                    D: "Incorreta. O texto fala apenas em 'sinais de esperança' em uma reserva marinha, não em reversão total no Nordeste.",
+                    E: "Incorreta. Contradiz diretamente o pressuposto ativado por 'deixaram de'."
+                }
+            },
+
+            // ---------- TEXTO IV (Q13 a Q16) ----------
+            {
+                id: 13,
+                textId: "T4",
+                pillar: 3,
+                pillarLabel: "Pilar 3 • Coesão Sequencial",
+                stem: "No 1º parágrafo do Texto IV, os conectivos destacados em <em>\"priorizam conteúdos capazes de reter a atenção por mais tempo, <strong>visto que</strong> o modelo de negócio das plataformas depende diretamente da permanência diante da tela; <strong>portanto</strong>, postagens que despertam indignação imediata costumam circular muito mais rápido\"</em> introduzem, respectivamente, ideias de:",
+                options: [
+                    { letter: "A", text: "Consequência e oposição." },
+                    { letter: "B", text: "Finalidade e concessão." },
+                    { letter: "C", text: "Causa e conclusão." },
+                    { letter: "D", text: "Condição e explicação." },
+                    { letter: "E", text: "Tempo e adição." }
+                ],
+                answer: "C",
+                explanations: {
+                    A: "Incorreta. 'Visto que' não introduz consequência, mas o motivo (causa); e 'portanto' não opõe ideias.",
+                    B: "Incorreta. Nem finalidade ('para que') nem concessão ('embora') correspondem aos conectivos destacados.",
+                    C: "Correta! 'Visto que' (= porque / já que) introduz a CAUSA de os sistemas priorizarem conteúdos que retêm atenção; 'portanto' (= logo / por conseguinte) introduz a CONCLUSÃO lógica desse funcionamento.",
+                    D: "Incorreta. 'Visto que' apresenta um fato real como causa, não uma hipótese condicional.",
+                    E: "Incorreta. Nenhum dos dois conectivos indica relação temporal ou simples soma."
+                }
+            },
+            {
+                id: 14,
+                textId: "T4",
+                pillar: 5,
+                pillarLabel: "Pilar 5 • Coerência Externa e Implícitos",
+                stem: "Releia o 1º e o 2º parágrafos do Texto IV. Que <strong>inferência (informação implícita coerente)</strong> pode ser validamente construída a partir da articulação entre o texto e o conhecimento de mundo sobre redes sociais?",
+                options: [
+                    { letter: "A", text: "Os usuários escolhem cada notícia com total neutralidade, sem qualquer influência dos sistemas digitais." },
+                    { letter: "B", text: "Análises ponderadas e equilibradas tendem a gerar menor engajamento imediato nos algoritmos do que conteúdos polarizadores." },
+                    { letter: "C", text: "As redes sociais proíbem expressamente que estudantes leiam textos longos ou notícias jornalísticas." },
+                    { letter: "D", text: "O letramento digital consiste em abandonar definitivamente o uso de computadores e celulares nas escolas." },
+                    { letter: "E", text: "Opiniões divergentes tornam o leitor incapaz de compreender qualquer problema social." }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. Contradiz o 1º parágrafo, que afirma justamente que a sequência exibida na tela não é aleatória.",
+                    B: "Correta! Se o algoritmo prioriza retenção de atenção e postagens de indignação imediata circulam muito mais rápido do que análises ponderadas, infere-se logicamente que conteúdos equilibrados tendem a ter menor alcance algorítmico imediato.",
+                    C: "Incorreta. Não há proibição; há priorização algorítmica baseada em engajamento.",
+                    D: "Incorreta. Letramento digital significa uso crítico e consciente, não proibição de tecnologia.",
+                    E: "Incorreta. O texto defende o oposto: perder contato com opiniões divergentes é o que empobrece a avaliação crítica."
+                }
+            },
+            {
+                id: 15,
+                textId: "T4",
+                pillar: 4,
+                pillarLabel: "Pilar 4 • Coerência Interna",
+                stem: "Para garantir uma boa <strong>progressão temática</strong> (manter o tema central e acrescentar informação nova, sem repetir o óbvio nem fugir do assunto), qual período abaixo daria a melhor continuidade ao 2º parágrafo do Texto IV (sobre bolhas informativas)?",
+                options: [
+                    { letter: "A", text: "As bolhas informativas são bolhas de informações que deixam o leitor dentro de bolhas digitais." },
+                    { letter: "B", text: "Além disso, os smartphones modernos possuem câmeras com lentes cada vez mais potentes para fotografias noturnas." },
+                    { letter: "C", text: "Para romper esse isolamento, especialistas recomendam diversificar fontes jornalísticas e checar dados antes de compartilhar qualquer publicação." },
+                    { letter: "D", text: "Por outro lado, a prática regular de natação traz benefícios comprovados para a postura da coluna." },
+                    { letter: "E", text: "Em resumo, bolhas informativas formam bolhas porque os usuários ficam em bolhas o tempo todo." }
+                ],
+                answer: "C",
+                explanations: {
+                    A: "Incorreta. Erro de tautologia (circularidade): repete a mesma ideia com as mesmas palavras sem avançar o conteúdo.",
+                    B: "Incorreta. Quebra de continuidade temática (fuga do tema): muda abruptamente para câmeras de celular.",
+                    C: "Correta! Retoma o tema anterior por encapsulamento ('esse isolamento') e introduz informação nova e pertinente (soluções práticas: diversificar fontes e checar dados).",
+                    D: "Incorreta. Fuga total do assunto (natação).",
+                    E: "Incorreta. Novamente há redundância circular sem progressão de sentido."
+                }
+            },
+            {
+                id: 16,
+                textId: "T4",
+                pillar: 6,
+                pillarLabel: "Pilar 6 • Ambiguidade, Paralelismo e Reescrita",
+                stem: "Observe o 3º parágrafo do Texto IV: <em>\"um jornalista conversou com um pesquisador sobre <strong>seu</strong> artigo a respeito de desinformação\"</em>. O pronome possessivo <strong>\"seu\"</strong> produz <strong>ambiguidade</strong>, pois não deixa claro se o artigo é do jornalista ou do pesquisador. Assinale a reescrita que <strong>elimina totalmente a ambiguidade</strong>, deixando inequívoco que o artigo pertence ao pesquisador:",
+                options: [
+                    { letter: "A", text: "Um jornalista conversou com um pesquisador sobre o seu próprio artigo a respeito de desinformação." },
+                    { letter: "B", text: "Um jornalista conversou com um pesquisador sobre o artigo deste a respeito de desinformação." },
+                    { letter: "C", text: "Um pesquisador conversou com um jornalista sobre seu artigo a respeito de desinformação." },
+                    { letter: "D", text: "Sobre seu artigo a respeito de desinformação, um jornalista conversou com um pesquisador." },
+                    { letter: "E", text: "Um jornalista conversou sobre seu artigo com um pesquisador a respeito de desinformação." }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. 'Seu próprio' ainda deixa margem de dúvida e, na verdade, tende a remeter ao sujeito ('o jornalista').",
+                    B: "Correta! Substituir o possessivo ambíguo 'seu' pelo demonstrativo 'deste' retoma de forma precisa o termo citado mais recentemente ('um pesquisador'), eliminando o duplo sentido.",
+                    C: "Incorreta. Apenas inverteu a ordem dos sujeitos, mantendo o mesmo possessivo ambíguo 'seu'.",
+                    D: "Incorreta. Antecipar o adjunto com 'seu' mantém a dúvida sobre quem é o autor do artigo.",
+                    E: "Incorreta. Continua empregando 'seu' com dois possíveis referentes na 3ª pessoa."
+                }
+            },
+
+            // ---------- TEXTO V (Q17 a Q20) ----------
+            {
+                id: 17,
+                textId: "T5",
+                pillar: 3,
+                pillarLabel: "Pilar 3 • Coesão Sequencial",
+                stem: "Releia o 1º parágrafo do Texto V: <em>\"<strong>Apesar de</strong> enfrentar a concorrência dos vídeos curtos na internet, o folheto em versos conquistou novos públicos em podcasts, perfis literários e projetos escolares.\"</em> Na articulação argumentativa desse período, o uso da locução concessiva <strong>\"Apesar de\"</strong> indica que o argumento que o autor deseja fazer <strong>prevalecer (tese mais forte)</strong> é:",
+                options: [
+                    { letter: "A", text: "A concorrência dos vídeos curtos impediu a sobrevivência do folheto em versos." },
+                    { letter: "B", text: "A literatura de cordel perdeu completamente espaço nas escolas e na internet." },
+                    { letter: "C", text: "A conquista de novos públicos pelo folheto em versos, mesmo diante da concorrência dos vídeos curtos." },
+                    { letter: "D", text: "A necessidade de proibir vídeos curtos para salvar os podcasts literários." },
+                    { letter: "E", text: "A equivalência exata entre os dois argumentos, sem qualquer hierarquia argumentativa." }
+                ],
+                answer: "C",
+                explanations: {
+                    A: "Incorreta. O texto afirma justamente o contrário: a concorrência não impediu o avanço do cordel.",
+                    B: "Incorreta. O trecho diz que o cordel conquistou novos públicos em projetos escolares e perfis literários.",
+                    C: "Correta! Na estrutura concessiva ('Apesar de X, Y'), o autor admite o obstáculo X (concorrência dos vídeos curtos) apenas para dar mais força argumentativa à oração principal Y (o cordel conquistou novos públicos).",
+                    D: "Incorreta. Não há qualquer defesa de proibição no texto.",
+                    E: "Incorreta. Conectivos concessivos e adversativos estabelecem hierarquia argumentativa: a ideia não introduzida pelo concessivo é a que prevalece."
+                }
+            },
+            {
+                id: 18,
+                textId: "T5",
+                pillar: 5,
+                pillarLabel: "Pilar 5 • Coerência Externa e Implícitos",
+                stem: "Considere a relação teórica entre <strong>coesão</strong> e <strong>coerência</strong> estudada no Tópico 1.3. Observe o seguinte enunciado inspirado no tema do Texto V:<br><span class='block mt-2 pl-3 border-l-2 border-indigo-300 text-slate-600 text-xs md:text-sm italic'>\"O cordel ganhou enorme sucesso nas plataformas digitais; <strong>por isso</strong>, ninguém mais lê nem conhece esse gênero no Brasil, <strong>embora</strong> a xilogravura seja um tipo de instrumento musical de sopro.\"</span><br>Sobre esse enunciado, assinale a análise <strong>correta</strong>:",
+                options: [
+                    { letter: "A", text: "É totalmente coerente porque emprega conectivos formais da norma-padrão ('por isso' e 'embora')." },
+                    { letter: "B", text: "Apresenta mecanismos de coesão sequencial na superfície, mas falha gravemente na coerência interna (contradição) e externa (conhecimento de mundo)." },
+                    { letter: "C", text: "É coerente do ponto de vista lógico, apresentando apenas um problema de pontuação." },
+                    { letter: "D", text: "Comprova que todo texto que usa conjunções corretas torna-se automaticamente coerente." },
+                    { letter: "E", text: "Apresenta incoerência apenas por misturar literatura de cordel com plataformas digitais." }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. A presença de conectivos (coesão superficial) NÃO garante coerência se as ideias se contradizem ou violam a realidade.",
+                    B: "Correta! O enunciado usa conectivos válidos ('por isso', 'embora'), mas viola a coerência interna (conclui que 'ninguém mais lê' a partir de 'ganhou enorme sucesso') e a coerência externa (chama xilogravura — gravação em madeira — de 'instrumento musical de sopro').",
+                    C: "Incorreta. O problema central é lógico-semântico e factual, não de pontuação.",
+                    D: "Incorreta. É justamente o contrário: a coesão ajuda a construir a coerência, mas não a garante sozinha.",
+                    E: "Incorreta. Relacionar cordel e plataformas digitais é perfeitamente coerente com a realidade atual (como mostra o próprio Texto V)."
+                }
+            },
+            {
+                id: 19,
+                textId: "T5",
+                pillar: 6,
+                pillarLabel: "Pilar 6 • Ambiguidade, Paralelismo e Reescrita",
+                stem: "Releia o final do 2º parágrafo do Texto V: <em>\"o festival busca <strong>valorizar</strong> os poetas populares, <strong>incentivar</strong> a leitura nas escolas públicas e <strong>que os estudantes conheçam</strong> as oficinas de gravação em madeira.\"</em> Há uma <strong>quebra de paralelismo sintático</strong> no terceiro elemento da enumeração. Assinale a reescrita que corrige esse problema com elegância e simetria:",
+                options: [
+                    { letter: "A", text: "o festival busca valorizar os poetas populares, incentivar a leitura nas escolas públicas e que haja conhecimento das oficinas de gravação em madeira." },
+                    { letter: "B", text: "o festival busca a valorização dos poetas populares, incentivar a leitura nas escolas públicas e conhecerem as oficinas." },
+                    { letter: "C", text: "o festival busca valorizar os poetas populares, incentivar a leitura nas escolas públicas e aproximar os estudantes das oficinas de gravação em madeira." },
+                    { letter: "D", text: "o festival busca valorizando os poetas populares, incentivar a leitura nas escolas públicas e apresentar as oficinas de gravação em madeira." },
+                    { letter: "E", text: "o festival busca valorizar os poetas populares, o incentivo da leitura nas escolas públicas e que os estudantes conheçam as oficinas." }
+                ],
+                answer: "C",
+                explanations: {
+                    A: "Incorreta. Mantém a quebra de paralelismo: dois verbos no infinitivo ('valorizar', 'incentivar') seguidos de oração desenvolvida ('que haja...').",
+                    B: "Incorreta. Mistura substantivo ('a valorização'), infinitivo impessoal ('incentivar') e infinitivo flexionado sem sujeito claro ('conhecerem').",
+                    C: "Correta! Restabelece o paralelismo sintático perfeito usando três verbos no infinitivo impessoal ligados ao mesmo verbo 'busca': 'valorizar...', 'incentivar...' e 'aproximar...'.",
+                    D: "Incorreta. Mistura gerúndio ('valorizando') com infinitivos ('incentivar', 'apresentar').",
+                    E: "Incorreta. Quebra o paralelismo já no segundo item (infinitivo + substantivo + oração com 'que')."
+                }
+            },
+            {
+                id: 20,
+                textId: "T5",
+                pillar: 6,
+                pillarLabel: "Pilar 6 • Ambiguidade, Paralelismo e Reescrita",
+                stem: "Observe o trecho final do Texto V: <em>\"<strong>uma vez que</strong> a poesia encontra novos suportes, ela amplia seu alcance sem perder suas raízes.\"</em> Assinale a alternativa que reescreve esse período <strong>preservando integralmente o sentido causal original e a correção gramatical</strong>:",
+                options: [
+                    { letter: "A", text: "Embora a poesia encontre novos suportes, ela amplia seu alcance sem perder suas raízes." },
+                    { letter: "B", text: "Como a poesia encontra novos suportes, amplia seu alcance sem perder suas raízes." },
+                    { letter: "C", text: "A poesia encontra novos suportes, porém amplia seu alcance sem perder suas raízes." },
+                    { letter: "D", text: "Caso a poesia encontrasse novos suportes, ampliaria seu alcance sem perder suas raízes." },
+                    { letter: "E", text: "A poesia encontra novos suportes, a fim de que perca suas raízes ao ampliar seu alcance." }
+                ],
+                answer: "B",
+                explanations: {
+                    A: "Incorreta. 'Embora' muda a relação de CAUSA para CONCESSÃO (oposição).",
+                    B: "Correta! 'Como' no início do período tem valor causal (= uma vez que / já que), e a elipse do pronome 'ela' antes de 'amplia' mantém o sujeito perfeitamente recuperável, preservando sentido e correção.",
+                    C: "Incorreta. 'Porém' introduz contraste/oposição (adversativa), alterando a relação de causa original.",
+                    D: "Incorreta. Transforma um fato real em hipótese improvável (condicional no imperfeito do subjuntivo + futuro do pretérito).",
+                    E: "Incorreta. Além de trocar causa por finalidade ('a fim de que'), contradiz o texto ao afirmar que a poesia perderia suas raízes."
+                }
+            }
+        ];
+
+        // ============================================================
+        // ESTADO GLOBAL DO SIMULADO
+        // ============================================================
+        const state = {
+            mode: 'exam',       // 'exam' | 'study'
+            finished: false,
+            selected: {},       // { qId: "A" }
+            checked: {},        // { qId: true }
+            eliminated: {},     // { "1-A": true }
+            flagged: {},        // { qId: true }
+            seconds: 0,
+            timerRunning: false,
+            timerInterval: null
+        };
+
+        // ============================================================
+        // CRONÔMETRO
+        // ============================================================
+        function formatTime(totalSec) {
+            const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+            const s = String(totalSec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function updateTimerUI() {
+            const formatted = formatTime(state.seconds);
+            document.getElementById('header-timer').textContent = formatted;
+            document.getElementById('sticky-timer').textContent = formatted;
+            document.getElementById('diag-time').textContent = formatted;
+        }
+
+        function startTimer() {
+            if (state.timerRunning) return;
+            state.timerRunning = true;
+            document.getElementById('timer-toggle-btn').textContent = 'Pausar';
+            state.timerInterval = setInterval(() => {
+                state.seconds++;
+                updateTimerUI();
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            if (!state.timerRunning) return;
+            state.timerRunning = false;
+            clearInterval(state.timerInterval);
+            state.timerInterval = null;
+            document.getElementById('timer-toggle-btn').textContent = 'Retomar';
+        }
+
+        function toggleTimer() {
+            if (state.timerRunning) pauseTimer();
+            else startTimer();
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            state.seconds = 0;
+            document.getElementById('timer-toggle-btn').textContent = 'Iniciar';
+            updateTimerUI();
+        }
+
+        // ============================================================
+        // MODO DE PROVA (PROVA REAL vs TREINO)
+        // ============================================================
+        function setMode(newMode) {
+            state.mode = newMode;
+            const examBtn = document.getElementById('btn-mode-exam');
+            const studyBtn = document.getElementById('btn-mode-study');
+            const desc = document.getElementById('mode-description');
+
+            if (newMode === 'exam') {
+                examBtn.className = 'mode-active px-3.5 py-2 rounded-xl border text-xs font-bold transition';
+                studyBtn.className = 'mode-inactive px-3.5 py-2 rounded-xl border text-xs font-bold transition';
+                desc.innerHTML = '<strong>Modo Prova Real:</strong> os pilares ficam ocultos para evitar pistas e o gabarito comentado é liberado ao finalizar o simulado.';
+            } else {
+                studyBtn.className = 'mode-active px-3.5 py-2 rounded-xl border text-xs font-bold transition';
+                examBtn.className = 'mode-inactive px-3.5 py-2 rounded-xl border text-xs font-bold transition';
+                desc.innerHTML = '<strong>Modo Treino:</strong> você vê o pilar de cada questão e pode conferir o gabarito comentado questão por questão.';
+            }
+
+            QUESTIONS.forEach(q => {
+                const checkBtn = document.getElementById(`check-btn-${q.id}`);
+                const pillarTag = document.getElementById(`pillar-tag-${q.id}`);
+                if (checkBtn) {
+                    if (newMode === 'study' && !state.checked[q.id]) {
+                        checkBtn.classList.remove('hidden');
+                    } else if (newMode === 'exam' && !state.checked[q.id]) {
+                        checkBtn.classList.add('hidden');
+                    }
+                }
+                if (pillarTag) {
+                    if (newMode === 'study' || state.checked[q.id]) {
+                        pillarTag.classList.remove('hidden');
+                    } else {
+                        pillarTag.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // RENDERIZAÇÃO DO CARTÃO-RESPOSTA (1 A 20)
+        // ============================================================
+        function renderAnswerSheet() {
+            const grid = document.getElementById('answer-sheet-grid');
+            grid.innerHTML = '';
+
+            QUESTIONS.forEach(q => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => {
+                    const card = document.getElementById(`question-card-${q.id}`);
+                    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                };
+
+                const chosen = state.selected[q.id];
+                const isChecked = state.checked[q.id];
+                const isFlagged = state.flagged[q.id];
+
+                let classes = 'h-10 rounded-xl border text-xs font-extrabold transition flex flex-col items-center justify-center leading-none relative ';
+                let sub = chosen ? chosen : '—';
+
+                if (isChecked) {
+                    if (chosen === q.answer) {
+                        classes += 'bg-emerald-500 text-white border-emerald-600 shadow-sm';
+                    } else {
+                        classes += 'bg-rose-500 text-white border-rose-600 shadow-sm';
+                    }
+                } else if (isFlagged) {
+                    classes += 'bg-amber-100 text-amber-950 border-amber-400 ring-2 ring-amber-200';
+                } else if (chosen) {
+                    classes += 'bg-indigo-600 text-white border-indigo-700 shadow-sm';
+                } else {
+                    classes += 'bg-slate-50 text-slate-600 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50';
+                }
+
+                btn.className = classes;
+                btn.innerHTML = `
+                    <span>${q.id}</span>
+                    <span class="text-[10px] opacity-80 mt-0.5">${sub}</span>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        // ============================================================
+        // RENDERIZAÇÃO DOS TEXTOS-BASE E 20 QUESTÕES
+        // ============================================================
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            TEXT_BLOCKS.forEach(tb => {
+                const textCard = document.createElement('article');
+                textCard.className = 'bg-slate-100/90 border border-slate-200 rounded-3xl p-6 md:p-7 space-y-3';
+                textCard.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-slate-900 text-white px-3 py-1 rounded-full">${tb.tag}</span>
+                        <span class="text-xs text-slate-500 font-medium">${tb.source}</span>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-extrabold text-slate-900">${tb.title}</h3>
+                    <div class="space-y-2.5 text-sm md:text-[15px] text-slate-700 leading-relaxed bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        ${tb.paragraphs.map(p => `<p>${p}</p>`).join('')}
+                    </div>
+                `;
+                container.appendChild(textCard);
+
+                const blockQuestions = QUESTIONS.filter(q => q.textId === tb.id);
+                blockQuestions.forEach(q => {
+                    const qCard = document.createElement('div');
+                    qCard.id = `question-card-${q.id}`;
+                    qCard.className = 'bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-7 space-y-5 transition';
+
+                    const optionsHtml = q.options.map(opt => `
+                        <div id="opt-wrap-${q.id}-${opt.letter}" class="flex items-stretch gap-2">
+                            <button
+                                type="button"
+                                onclick="selectOption(${q.id}, '${opt.letter}')"
+                                id="opt-btn-${q.id}-${opt.letter}"
+                                class="flex-1 text-left p-3.5 rounded-2xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition flex items-start gap-3 text-sm"
+                            >
+                                <span id="opt-badge-${q.id}-${opt.letter}" class="flex-shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center border border-slate-200">${opt.letter}</span>
+                                <span class="pt-0.5 text-slate-700 leading-snug">${opt.text}</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="toggleEliminate(${q.id}, '${opt.letter}')"
+                                id="elim-btn-${q.id}-${opt.letter}"
+                                title="Riscar alternativa eliminada"
+                                class="px-3 rounded-2xl border border-slate-200 text-xs font-bold text-slate-400 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50 transition flex-shrink-0"
+                            >
+                                Riscar
+                            </button>
+                        </div>
+                    `).join('');
+
+                    qCard.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="bg-indigo-600 text-white text-xs font-black px-3 py-1 rounded-full">Questão ${q.id}</span>
+                                <span id="pillar-tag-${q.id}" class="${state.mode === 'study' ? '' : 'hidden'} text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-full">${q.pillarLabel}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onclick="toggleFlag(${q.id})"
+                                    id="flag-btn-${q.id}"
+                                    class="text-xs font-bold px-2.5 py-1 rounded-lg border border-slate-200 text-slate-500 hover:border-amber-400 hover:text-amber-700 hover:bg-amber-50 transition"
+                                >
+                                    ⚑ Revisar
+                                </button>
+                                <span id="status-badge-${q.id}" class="text-xs font-bold text-slate-400">Em branco</span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm md:text-base font-semibold text-slate-800 leading-relaxed">${q.stem}</p>
+
+                        <div class="space-y-2.5">
+                            ${optionsHtml}
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <button
+                                type="button"
+                                onclick="checkQuestion(${q.id})"
+                                id="check-btn-${q.id}"
+                                class="${state.mode === 'study' ? '' : 'hidden'} bg-slate-900 hover:bg-indigo-700 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-sm"
+                            >
+                                Conferir Questão ${q.id}
+                            </button>
+                            <a href="#painel-controle" class="text-xs font-bold text-slate-400 hover:text-indigo-700 transition ml-auto">
+                                Voltar ao Cartão-Resposta &uarr;
+                            </a>
+                        </div>
+
+                        <!-- Gabarito Comentado -->
+                        <div id="feedback-${q.id}" class="hidden fade-in rounded-2xl p-5 border text-sm space-y-3"></div>
+                    `;
+
+                    container.appendChild(qCard);
+                });
+            });
+        }
+
+        // ============================================================
+        // INTERAÇÕES DAS QUESTÕES
+        // ============================================================
+        function selectOption(qId, letter) {
+            if (state.checked[qId]) return;
+
+            if (!state.timerRunning && state.seconds === 0) {
+                startTimer();
+            }
+
+            state.selected[qId] = letter;
+
+            const elimKey = `${qId}-${letter}`;
+            if (state.eliminated[elimKey]) {
+                state.eliminated[elimKey] = false;
+                updateEliminateUI(qId, letter);
+            }
+
+            const q = QUESTIONS.find(item => item.id === qId);
+            q.options.forEach(opt => {
+                const btn = document.getElementById(`opt-btn-${qId}-${opt.letter}`);
+                const badge = document.getElementById(`opt-badge-${qId}-${opt.letter}`);
+                if (opt.letter === letter) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-indigo-600', 'bg-indigo-50', 'ring-2', 'ring-indigo-200');
+                    badge.classList.remove('bg-slate-100', 'text-slate-700', 'border-slate-200');
+                    badge.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+                } else {
+                    btn.classList.remove('border-indigo-600', 'bg-indigo-50', 'ring-2', 'ring-indigo-200');
+                    btn.classList.add('border-slate-200');
+                    badge.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+                    badge.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
+                }
+            });
+
+            const statusBadge = document.getElementById(`status-badge-${qId}`);
+            statusBadge.textContent = `Marcada: ${letter}`;
+            statusBadge.className = 'text-xs font-bold text-indigo-600';
+
+            updateProgress();
+            renderAnswerSheet();
+        }
+
+        function toggleEliminate(qId, letter) {
+            if (state.checked[qId]) return;
+            const key = `${qId}-${letter}`;
+            state.eliminated[key] = !state.eliminated[key];
+
+            if (state.eliminated[key] && state.selected[qId] === letter) {
+                delete state.selected[qId];
+                const btn = document.getElementById(`opt-btn-${qId}-${letter}`);
+                const badge = document.getElementById(`opt-badge-${qId}-${letter}`);
+                btn.classList.remove('border-indigo-600', 'bg-indigo-50', 'ring-2', 'ring-indigo-200');
+                btn.classList.add('border-slate-200');
+                badge.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+                badge.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
+
+                const statusBadge = document.getElementById(`status-badge-${qId}`);
+                statusBadge.textContent = 'Em branco';
+                statusBadge.className = 'text-xs font-bold text-slate-400';
+                updateProgress();
+                renderAnswerSheet();
+            }
+
+            updateEliminateUI(qId, letter);
+        }
+
+        function updateEliminateUI(qId, letter) {
+            const key = `${qId}-${letter}`;
+            const btn = document.getElementById(`opt-btn-${qId}-${letter}`);
+            const elimBtn = document.getElementById(`elim-btn-${qId}-${letter}`);
+            if (state.eliminated[key]) {
+                btn.classList.add('option-eliminated');
+                elimBtn.textContent = 'Desfazer';
+                elimBtn.classList.add('bg-rose-50', 'text-rose-600', 'border-rose-300');
+            } else {
+                btn.classList.remove('option-eliminated');
+                elimBtn.textContent = 'Riscar';
+                elimBtn.classList.remove('bg-rose-50', 'text-rose-600', 'border-rose-300');
+            }
+        }
+
+        function toggleFlag(qId) {
+            if (state.checked[qId]) return;
+            state.flagged[qId] = !state.flagged[qId];
+            const btn = document.getElementById(`flag-btn-${qId}`);
+            if (state.flagged[qId]) {
+                btn.textContent = '⚑ Marcada';
+                btn.className = 'text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-400 bg-amber-100 text-amber-900 transition';
+            } else {
+                btn.textContent = '⚑ Revisar';
+                btn.className = 'text-xs font-bold px-2.5 py-1 rounded-lg border border-slate-200 text-slate-500 hover:border-amber-400 hover:text-amber-700 hover:bg-amber-50 transition';
+            }
+            renderAnswerSheet();
+        }
+
+        function checkQuestion(qId, silent = false) {
+            const q = QUESTIONS.find(item => item.id === qId);
+            const chosen = state.selected[qId];
+
+            if (!chosen && !silent) {
+                alert(`Selecione uma alternativa (A–E) na Questão ${qId} antes de conferir.`);
+                return;
+            }
+
+            state.checked[qId] = true;
+            state.flagged[qId] = false;
+            const isCorrect = chosen === q.answer;
+
+            const pillarTag = document.getElementById(`pillar-tag-${qId}`);
+            if (pillarTag) pillarTag.classList.remove('hidden');
+
+            const flagBtn = document.getElementById(`flag-btn-${qId}`);
+            if (flagBtn) flagBtn.classList.add('hidden');
+
+            q.options.forEach(opt => {
+                const btn = document.getElementById(`opt-btn-${qId}-${opt.letter}`);
+                const badge = document.getElementById(`opt-badge-${qId}-${opt.letter}`);
+                const elimBtn = document.getElementById(`elim-btn-${qId}-${opt.letter}`);
+
+                btn.classList.remove('option-eliminated', 'border-indigo-600', 'bg-indigo-50', 'ring-2', 'ring-indigo-200', 'hover:border-indigo-400', 'hover:bg-indigo-50/40');
+                elimBtn.disabled = true;
+                elimBtn.classList.add('opacity-30', 'cursor-not-allowed');
+
+                if (opt.letter === q.answer) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+                    badge.className = 'flex-shrink-0 w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center border border-emerald-600';
+                } else if (opt.letter === chosen && !isCorrect) {
+                    btn.classList.add('border-rose-500', 'bg-rose-50', 'ring-2', 'ring-rose-200');
+                    badge.className = 'flex-shrink-0 w-7 h-7 rounded-lg bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center border border-rose-600';
+                } else {
+                    btn.classList.add('border-slate-200', 'opacity-70');
+                }
+            });
+
+            const statusBadge = document.getElementById(`status-badge-${qId}`);
+            if (isCorrect) {
+                statusBadge.textContent = '✓ Acerto';
+                statusBadge.className = 'text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full';
+            } else if (!chosen) {
+                statusBadge.textContent = `Em branco (Gabarito: ${q.answer})`;
+                statusBadge.className = 'text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full';
+            } else {
+                statusBadge.textContent = `✕ Marcou ${chosen} (Gabarito: ${q.answer})`;
+                statusBadge.className = 'text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-full';
+            }
+
+            const checkBtn = document.getElementById(`check-btn-${qId}`);
+            if (checkBtn) {
+                checkBtn.classList.remove('hidden');
+                checkBtn.disabled = true;
+                checkBtn.textContent = 'Questão Corrigida';
+                checkBtn.className = 'bg-slate-200 text-slate-500 text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl cursor-not-allowed';
+            }
+
+            const feedback = document.getElementById(`feedback-${qId}`);
+            feedback.classList.remove('hidden');
+            feedback.className = `fade-in rounded-2xl p-5 border text-sm space-y-3 ${
+                isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/60 border-rose-200'
+            }`;
+
+            const itemsHtml = q.options.map(opt => {
+                const isRightItem = opt.letter === q.answer;
+                return `
+                    <li class="p-2.5 rounded-xl ${isRightItem ? 'bg-emerald-100/80 border border-emerald-300 text-emerald-950 font-medium' : 'bg-white/80 border border-slate-200 text-slate-700'}">
+                        <strong class="${isRightItem ? 'text-emerald-800' : 'text-slate-800'}">${opt.letter})</strong> ${q.explanations[opt.letter]}
+                    </li>
+                `;
+            }).join('');
+
+            feedback.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="font-extrabold ${isCorrect ? 'text-emerald-900' : 'text-rose-900'}">
+                        ${isCorrect ? 'Excelente! Gabarito ' + q.answer : 'Gabarito oficial: Alternativa ' + q.answer}
+                    </p>
+                    <a href="aula-1-3-teoria-fixacao.html#teoria" class="text-xs font-bold text-indigo-700 hover:underline">
+                        Revisar ${q.pillarLabel} na Teoria &rarr;
+                    </a>
+                </div>
+                <ul class="space-y-2 text-xs md:text-sm">${itemsHtml}</ul>
+            `;
+
+            updateProgress();
+            renderAnswerSheet();
+            renderDiagnosis();
+        }
+
+        function gradeAll() {
+            const unanswered = QUESTIONS.filter(q => !state.selected[q.id] && !state.checked[q.id]).length;
+            if (unanswered > 0 && !state.finished) {
+                const ok = confirm(`Você ainda tem ${unanswered} questão(ões) em branco. Deseja finalizar e corrigir o simulado mesmo assim?`);
+                if (!ok) return;
+            }
+
+            pauseTimer();
+            state.finished = true;
+
+            QUESTIONS.forEach(q => {
+                if (!state.checked[q.id]) {
+                    checkQuestion(q.id, true);
+                }
+            });
+
+            const finishBtn = document.getElementById('finish-btn');
+            finishBtn.textContent = 'Simulado Corrigido — Ver Relatório Abaixo';
+            finishBtn.className = 'w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg transition text-base md:text-lg';
+
+            renderDiagnosis();
+            const diagEl = document.getElementById('diagnostico');
+            if (diagEl) diagEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetExam() {
+            state.finished = false;
+            state.selected = {};
+            state.checked = {};
+            state.eliminated = {};
+            state.flagged = {};
+            resetTimer();
+
+            const finishBtn = document.getElementById('finish-btn');
+            finishBtn.textContent = 'Finalizar Simulado e Gerar Relatório Completo';
+            finishBtn.className = 'w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg transition text-base md:text-lg';
+
+            renderQuiz();
+            updateProgress();
+            renderAnswerSheet();
+            renderDiagnosis();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // PROGRESSO E DIAGNÓSTICO POR PILAR (SEMPRE VISÍVEL)
+        // ============================================================
+        function updateProgress() {
+            const answeredCount = Object.keys(state.selected).length;
+            const total = QUESTIONS.length;
+            const pct = Math.round((answeredCount / total) * 100);
+
+            document.getElementById('header-progress').textContent = answeredCount;
+            document.getElementById('top-progress-bar').style.width = `${pct}%`;
+            document.getElementById('top-progress-pct').textContent = `${pct}%`;
+        }
+
+        function renderDiagnosis() {
+            const total = QUESTIONS.length;
+            const checkedIds = Object.keys(state.checked).map(Number);
+            let correctCount = 0;
+
+            checkedIds.forEach(id => {
+                const q = QUESTIONS.find(item => item.id === id);
+                if (state.selected[id] === q.answer) correctCount++;
+            });
+
+            const pct = checkedIds.length > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+            document.getElementById('diag-score').textContent = `${correctCount}/${total}`;
+            document.getElementById('diag-pct').textContent = `${pct}%`;
+
+            const badge = document.getElementById('diag-badge');
+            const subtitle = document.getElementById('diag-subtitle');
+
+            if (checkedIds.length === 0) {
+                badge.textContent = 'Aguardando prova';
+                badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700';
+                subtitle.textContent = 'Finalize o simulado (ou confira questões no Modo Treino) para visualizar seu aproveitamento detalhado por habilidade.';
+            } else if (checkedIds.length < total) {
+                badge.textContent = `Parcial (${checkedIds.length}/${total})`;
+                badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700';
+                subtitle.textContent = `Você já corrigiu ${checkedIds.length} de ${total} questões. Complete o simulado para consolidar seu diagnóstico final.`;
+            } else if (pct >= 80) {
+                badge.textContent = 'Nível Aprovação';
+                badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+                subtitle.textContent = `Excelente resultado (${correctCount}/${total} em ${formatTime(state.seconds)})! Você atingiu a meta IFPE / CAp-UPE e já pode avançar para o Tópico 1.4 (Morfologia).`;
+            } else if (pct >= 60) {
+                badge.textContent = 'Quase na Meta';
+                badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+                subtitle.textContent = `Bom desempenho (${correctCount}/${total}), mas ainda abaixo dos 80%. Revise os pilares sinalizados em amarelo ou vermelho na Teoria 1.3 e tente bater a meta.`;
+            } else {
+                badge.textContent = 'Revisar Teoria';
+                badge.className = 'inline-block mt-1 text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800';
+                subtitle.textContent = `Você acertou ${correctCount}/${total}. Volte à aula-1-3-teoria-fixacao.html, releia os pilares com menor índice de acerto e refaça o simulado.`;
+            }
+
+            const grid = document.getElementById('pillar-grid');
+            grid.innerHTML = '';
+
+            PILLARS.forEach(p => {
+                const pillarQs = QUESTIONS.filter(q => q.pillar === p.id);
+                const pillarChecked = pillarQs.filter(q => state.checked[q.id]);
+                const pillarCorrect = pillarChecked.filter(q => state.selected[q.id] === q.answer).length;
+                const pillarTotal = pillarQs.length;
+                const pillarPct = pillarChecked.length > 0 ? Math.round((pillarCorrect / pillarTotal) * 100) : 0;
+
+                let barColor = 'bg-slate-300';
+                let statusText = 'Pendente';
+                let statusClass = 'text-slate-500 bg-slate-100';
+
+                if (pillarChecked.length > 0) {
+                    if (pillarPct >= 80) {
+                        barColor = 'bg-emerald-500';
+                        statusText = 'Dominado';
+                        statusClass = 'text-emerald-700 bg-emerald-100';
+                    } else if (pillarPct >= 50) {
+                        barColor = 'bg-amber-500';
+                        statusText = 'Reforçar';
+                        statusClass = 'text-amber-800 bg-amber-100';
+                    } else {
+                        barColor = 'bg-rose-500';
+                        statusText = 'Prioridade';
+                        statusClass = 'text-rose-700 bg-rose-100';
+                    }
+                }
+
+                const qNumbers = pillarQs.map(q => `Q${q.id}`).join(', ');
+
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-extrabold text-slate-900 text-sm">${p.name}</h3>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${statusClass}">${statusText}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">${p.short}</p>
+                        <p class="text-[11px] font-semibold text-slate-400 mt-1">Questões: ${qNumbers}</p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs font-bold text-slate-600">
+                            <span>Acertos: ${pillarCorrect}/${pillarTotal}</span>
+                            <span>${pillarChecked.length > 0 ? pillarPct + '%' : '—'}</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                            <div class="${barColor} h-2 rounded-full transition-all duration-300" style="width: ${pillarChecked.length > 0 ? Math.max(pillarPct, 8) : 0}%"></div>
+                        </div>
+                        <a href="aula-1-3-teoria-fixacao.html#teoria" class="block text-center w-full mt-2 text-xs font-bold text-indigo-700 bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 py-1.5 rounded-xl transition">
+                            Revisar na Teoria 1.3 &rarr;
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ============================================================
+        // INICIALIZAÇÃO
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            renderAnswerSheet();
+            updateProgress();
+            updateTimerUI();
+            renderDiagnosis();
+        });
+    </script>
+</body>
+</html>
